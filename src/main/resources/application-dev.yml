@@ -11,7 +11,7 @@ spring:
 
 logging:
   level.web: DEBUG
-  level.app.agribusiness.agribusiness: DEBUG
+  level.app.adi.authorization: DEBUG
 
 adi:
   security:

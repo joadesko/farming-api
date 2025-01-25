@@ -28,6 +28,6 @@ logging:
   level.app.agribusiness.agribusiness: INFO
 springdoc:
   api-docs:
-    path: /agribusiness
+    path: /adi-authorization-service
   swagger-ui:
-    path: /agribusiness/swagger-ui.html
+    path: /adi-authorization-service/swagger-ui.html

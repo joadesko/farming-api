@@ -1,13 +1,13 @@
 adi:
   security:
-    jwt-secret: e1JsN0qGutNqxmUcvPKuBoyCAaJlC27kz/LnDGffx7HwhnqiYRhlTvbh3geoaD8jR5EP3yNUon6lunDmmpsS6J43shqj6Z6gyg1SHn5oMERh0fPsOXrnpyUkzxfgQnQsXTRTLJPcSVIH4x5FDTUpuNtUdu+nygo+MFmJIIkl/9jQiiI+oAIy8s0WaTaOBBvRsr3pNIE7Ig3XE9aLdlfMayrRe/012GUPCDSbEg==%
-    jwt-token-expiration: 86400000
+    jwt-secret: ${TOKEN_SECRET}
+    jwt-token-expiration: ${TOKEN_EXPIRATION}
     jwt-token-prefix: Bearer
     jwt-token-header: Authorization
-    jwt-token-issuer: ADI
+    jwt-token-issuer: ${TOKEN_ISSUER}
 logging:
   level.web: INFO
-  level.app.agribusiness.agribusiness: INFO
+  level.app.adi.authorization: INFO
 
 
 

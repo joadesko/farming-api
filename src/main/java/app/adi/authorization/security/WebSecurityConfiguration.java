@@ -36,8 +36,8 @@ public class WebSecurityConfiguration {
 			// public endpoint
 			"/login",
 			"/account",
-			"/agribusiness/**",
-			"/agribusiness.yaml"
+			"/adi-authorization-service/**",
+			"/adi-authorization-service.yaml"
 	};
 	
 	@Bean
@@ -54,10 +54,9 @@ public class WebSecurityConfiguration {
 		httpSecurity
 				.csrf(AbstractHttpConfigurer::disable)
 				.cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
-				.authorizeHttpRequests(authorizeRequests -> {
+				.authorizeHttpRequests(authorizeRequests ->
 					authorizeRequests.requestMatchers(AUTH_WHITELIST).permitAll()
-							.anyRequest().authenticated();
-				})
+							.anyRequest().authenticated())
 				.exceptionHandling(exception -> exception.authenticationEntryPoint(this.jwtAuthenticationEntryPoint))
 				.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 		httpSecurity.addFilterBefore(jwtAuthorizationFilter, UsernamePasswordAuthenticationFilter.class);
