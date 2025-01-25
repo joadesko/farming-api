@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - logicalFilePath: 0002-db.changelog-root-data.yaml
+  - changeSet:
+      id: 1705804800001-1
+      author: ADI
+      changes:
+        - sqlFile:
+            path: '../scripts/1.0.0/initialData.sql'
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: '../scripts/1.0.0/rollbackInitialData.sql'
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 1705804800001-2
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.0.0
+
+
+

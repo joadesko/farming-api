@@ -1,0 +1,33 @@
+spring:
+  application:
+   name: adi-authorization-service
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 5
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    database: postgresql
+  liquibase:
+    contexts: dev
+    change-log: 'classpath:/db.changelog-master.yaml'
+
+  main:
+    banner-mode: off
+
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+logging:
+  level.web: INFO
+  level.app.agribusiness.agribusiness: INFO
+springdoc:
+  api-docs:
+    path: /agribusiness
+  swagger-ui:
+    path: /agribusiness/swagger-ui.html

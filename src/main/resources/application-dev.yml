@@ -1,0 +1,24 @@
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/adi_authorization
+    username: postgres
+    password:
+
+logging:
+  level.web: DEBUG
+  level.app.agribusiness.agribusiness: DEBUG
+
+adi:
+  security:
+    jwt-secret: e1JsN0qGutNqxmUcvPKuBoyCAaJlC27kz/LnDGffx7HwhnqiYRhlTvbh3geoaD8jR5EP3yNUon6lunDmmpsS6J43shqj6Z6gyg1SHn5oMERh0fPsOXrnpyUkzxfgQnQsXTRTLJPcSVIH4x5FDTUpuNtUdu+nygo+MFmJIIkl/9jQiiI+oAIy8s0WaTaOBBvRsr3pNIE7Ig3XE9aLdlfMayrRe/012GUPCDSbEg==%
+    jwt-token-expiration: 86400000
+    jwt-token-prefix: Bearer
+    jwt-token-header: Authorization
+    jwt-token-issuer: ADI
+
+
