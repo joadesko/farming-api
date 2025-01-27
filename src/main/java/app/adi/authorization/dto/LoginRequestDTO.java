@@ -13,7 +13,7 @@ import lombok.Setter;
 @Setter
 public class LoginRequestDTO {
 	@NotBlank
-    private String accountName;
+    private String username;
     @NotBlank
     private String password;
 }

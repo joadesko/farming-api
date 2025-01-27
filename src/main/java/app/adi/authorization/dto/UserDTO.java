@@ -20,6 +20,7 @@ public class UserDTO implements Serializable {
 	private String middleName;
 	private String lastName;
 	private LocalDate dateOfBirth;
+	private String placeOfBirth;
 	private String cni;
 	private ContactDTO contact;
 	private AddressDTO address;

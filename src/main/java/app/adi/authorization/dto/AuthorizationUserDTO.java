@@ -30,7 +30,7 @@ public class AuthorizationUserDTO implements UserDetails {
 	
 	@Override
 	public String getUsername() {
-		return this.account.getAccountName();
+		return this.account.getUsername();
 	}
 	
 	@Override

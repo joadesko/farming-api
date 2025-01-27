@@ -23,7 +23,7 @@ public class AccountService {
 	public MessageResponseDTO activateAccount(ActivateAccountDTO activateAccountDTO) {
 		UserEntity user = userRepository.findUserByMainMobilePhoneAndCni(activateAccountDTO.getMainMobilePhone(), activateAccountDTO.getCni()).orElseThrow(() ->new NotFoundException("User not found"));
 		AccountEntity account = AccountEntity.builder()
-				.accountName(activateAccountDTO.getMainMobilePhone())
+				.username(activateAccountDTO.getMainMobilePhone())
 				.userId(user.getUserId())
 				.password(this.passwordEncoder.encode(activateAccountDTO.getNewPassword()))
 				.build();

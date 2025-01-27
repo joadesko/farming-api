@@ -37,7 +37,7 @@ public class AuthenticationController {
 	
 	private Authentication authenticate(LoginRequestDTO loginRequestDTO) {
 		try {
-			return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequestDTO.getAccountName(), loginRequestDTO.getPassword()));
+			return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequestDTO.getUsername(), loginRequestDTO.getPassword()));
 		} catch (BadCredentialsException badCredentialsException) {
 			throw new InvalidCredentialException("INVALID_CREDENTIALS");
 		}

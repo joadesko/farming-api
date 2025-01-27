@@ -7,7 +7,7 @@ public class AccountMapper {
 	public static AccountDTO toAccountDTO(AccountEntity entity) {
 		return AccountDTO.builder()
 				.accountId(entity.getAccountId())
-				.accountName(entity.getAccountName())
+				.username(entity.getUsername())
 				.userId(entity.getUserId())
 				.accountLocked(entity.isAccountLocked())
 				.build();

@@ -30,7 +30,7 @@ public class AccountController {
 					@ApiResponse(responseCode = "500", description = "Technical error")
 			}
 	)
-	@PostMapping("/account")
+	@PostMapping("/sign-up")
 	public ResponseEntity<MessageResponseDTO> activateAccount(@RequestBody ActivateAccountDTO dto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.accountService.activateAccount(dto));
 	}

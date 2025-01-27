@@ -1,0 +1,149 @@
+databaseChangeLog:
+  - logicalFilePath: 0003-db.changelog-registration.yaml
+  - changeSet:
+      id: 1705804800002-1
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: registration_primary_key
+                 name: id
+                 type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: registered_user
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: type
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: agent_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: unfinished
+                  type: BOOLEAN
+              - column:
+                  name: started
+                  type: TIMESTAMP
+              - column:
+                  name: ended
+                  type: TIMESTAMP
+            tableName: registration
+      rollback:
+        - dropTable:
+            tableName: registration
+
+  - changeSet:
+      id: 1705804800002-2
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: field_primary_key
+                  name: id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  name: area
+                  type: JSONB
+              - column:
+                  constraints:
+                    nullable: false
+                  name: verified
+                  type: BOOLEAN
+              - column:
+                  constraints:
+                    nullable: false
+                  name: field_owner
+                  type: VARCHAR
+            tableName: field
+      rollback:
+        - dropTable:
+            tableName: field
+
+  - changeSet:
+      id: 1705804800002-3
+      author: ADI
+      changes:
+        - modifyDataType:
+            columnName: address
+            newDataType: JSONB
+            tableName: organization
+      rollback:
+        - modifyDataType:
+            columnName: address
+            newDataType: JSON
+            tableName: organization
+
+  - changeSet:
+      id: 1705804800002-4
+      author: ADI
+      changes:
+        - modifyDataType:
+            columnName: address
+            newDataType: JSONB
+            tableName: user_info
+      rollback:
+        - modifyDataType:
+            columnName: address
+            newDataType: JSON
+            tableName: user_info
+
+  - changeSet:
+      id: 1705804800002-5
+      author: ADI
+      changes:
+        - addColumn:
+            tableName: user_info
+            columns:
+              - column:
+                  name: place_of_birth
+                  type: VARCHAR
+      rollback:
+        - dropColumn:
+            tableName: user_info
+            columns:
+              - column:
+                  name: place_of_birth
+            columnName: address
+
+  - changeSet:
+      id: 1705804800002-6
+      author: ADI
+      changes:
+        - renameColumn:
+            columnDataType: VARCHAR
+            newColumnName: username
+            oldColumnName: account_name
+            tableName: account
+      rollback:
+        - renameColumn:
+            columnDataType: VARCHAR
+            newColumnName: account_name
+            oldColumnName: username
+            tableName: account
+  - changeSet:
+      id: 1705804800002-7
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.1.0

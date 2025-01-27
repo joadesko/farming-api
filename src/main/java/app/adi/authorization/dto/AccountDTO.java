@@ -13,7 +13,7 @@ import java.io.Serializable;
 public class AccountDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 2L;
 	private Long accountId;
-	private String accountName;
+	private String username;
 	private String userId;
 	private boolean accountLocked;
 	

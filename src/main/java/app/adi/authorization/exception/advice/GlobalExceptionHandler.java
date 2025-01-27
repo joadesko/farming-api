@@ -2,10 +2,7 @@ package app.adi.authorization.exception.advice;
 
 
 import app.adi.authorization.dto.ResponseErrorDTO;
-import app.adi.authorization.exception.InvalidCredentialException;
-import app.adi.authorization.exception.InvalidEmailException;
-import app.adi.authorization.exception.NoContactsFoundException;
-import app.adi.authorization.exception.NotFoundException;
+import app.adi.authorization.exception.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -58,5 +55,12 @@ public class GlobalExceptionHandler {
 		error.setTimestamp(LocalDateTime.now());
 		error.setStatus((HttpStatus.BAD_REQUEST.value()));
 		return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+	}
+	@ExceptionHandler(value = NotSupportedRegistrationTypeException.class)
+	public ResponseEntity<ResponseErrorDTO> handleNotSupportedException(NotSupportedRegistrationTypeException e) {
+		ResponseErrorDTO error = new ResponseErrorDTO("Registration type not supported", e.getMessage());
+		error.setTimestamp(LocalDateTime.now());
+		error.setStatus((HttpStatus.NOT_ACCEPTABLE.value()));
+		return new ResponseEntity<>(error, HttpStatus.NOT_ACCEPTABLE);
 	}
 }

@@ -22,54 +22,19 @@ public class UserController {
 	private final UserService userService;
 	
 	@Operation(
-			summary = "Create Organization admin for organization",
+			summary = "Create user",
 			responses = {
-					@ApiResponse(responseCode = "201", description = "Admin has created"),
+					@ApiResponse(responseCode = "201", description = "User has created"),
 					@ApiResponse(responseCode = "500", description = "Technical error")
 			}
 	)
-	@PostMapping("/admin")
-	public ResponseEntity<UserDTO> createAdmin(@RequestBody UserDTO userDTO) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createAdmin(userDTO));
+	@PostMapping("/users")
+	public ResponseEntity<UserDTO> createUser(@RequestHeader("userType") Integer userType,  @RequestBody UserDTO userDTO) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createUser(userDTO, userType));
 	}
-	
-	@Operation(
-			summary = "Create agent",
-			description = "This operation create agent and return userDTO model",
-			responses = {
-					@ApiResponse(responseCode = "201", description = "Agent has created"),
-					@ApiResponse(responseCode = "500", description = "Technical error")
-			}
-	)
-	@PostMapping("/agent")
-	public ResponseEntity<UserDTO> createAgent(@RequestBody UserDTO userDTO) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createAgent(userDTO));
-	}
-	
-	@Operation(
-			summary = "Create one producer",
-			description = "This operation create agent and return userDTO model",
-			responses = {
-					@ApiResponse(responseCode = "201", description = "Producer has created"),
-					@ApiResponse(responseCode = "500", description = "Technical error")
-			}
-	)
-	@PostMapping("/producer")
-	public ResponseEntity<UserDTO> createProducer(@RequestBody UserDTO userDTO) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createProducer(userDTO));
-	}
-	
-	@Operation(
-			summary = "Create list of producers",
-			description = "This operation create agent and return userDTO model",
-			responses = {
-					@ApiResponse(responseCode = "201", description = "Producers have created"),
-					@ApiResponse(responseCode = "500", description = "Technical error")
-			}
-	)
-	@PostMapping("/producers")
-	public ResponseEntity<List<UserDTO>> saveProducers(@RequestBody List<UserDTO> producers) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createProducers(producers));
+	@PutMapping("/users/{userId}")
+	public ResponseEntity<UserDTO> updateUser(@PathVariable String userId, @RequestBody UserDTO userDTO) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.updateUser(userId, userDTO));
 	}
 	
 	@GetMapping("/agents")

@@ -26,6 +26,7 @@ public class UserEntity {
 	private String middleName;
 	private String lastName;
 	private LocalDate dateOfBirth;
+	private String placeOfBirth;
 	private String cni;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private ContactDTO contact;

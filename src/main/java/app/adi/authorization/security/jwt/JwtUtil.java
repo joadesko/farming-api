@@ -33,7 +33,7 @@ public class JwtUtil {
 				.compact();
 	}
 
-	public String getAccountName(String token) {
+	public String getUsername(String token) {
 		Claims  claims = this.extractAllClaims(token);
 		return claims.getSubject();
 	}
