@@ -35,7 +35,7 @@ public class WebSecurityConfiguration {
 	private static final String[] AUTH_WHITELIST = {
 			// public endpoint
 			"/login",
-			"/account",
+			"/sign-up",
 			"/adi-authorization-service/**",
 			"/adi-authorization-service.yaml"
 	};
