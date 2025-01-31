@@ -13,4 +13,12 @@ public class FieldMapper {
 				.fieldOwner(fieldOwner)
 				.build();
 	}
+	public static FieldDTO toFieldDTO(FieldEntity fieldEntity) {
+		return FieldDTO.builder()
+				.uuid(fieldEntity.getId())
+				.name(fieldEntity.getName())
+				.area(fieldEntity.getArea())
+				.verified(fieldEntity.isVerified())
+				.build();
+	}
 }

@@ -1,5 +1,6 @@
 package app.adi.authorization.rest;
 
+import app.adi.authorization.dto.ProducerDTO;
 import app.adi.authorization.dto.UserDTO;
 import app.adi.authorization.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -46,4 +47,10 @@ public class UserController {
 	public ResponseEntity<List<UserDTO>> retrieveProducers() {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducers());
 	}
+	
+	@GetMapping("/producers/{producerId}")
+	public ResponseEntity<ProducerDTO> retrieveProducer(@PathVariable String producerId) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducer(producerId));
+	}
+	
 }

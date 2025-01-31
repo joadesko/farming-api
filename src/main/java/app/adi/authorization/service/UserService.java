@@ -1,11 +1,16 @@
 package app.adi.authorization.service;
 
 import app.adi.authorization.constant.ProfileCodeConstant;
+import app.adi.authorization.dto.ProducerDTO;
 import app.adi.authorization.dto.UserDTO;
+import app.adi.authorization.entity.FieldEntity;
 import app.adi.authorization.entity.UserEntity;
 import app.adi.authorization.entity.UserProfileEntity;
 import app.adi.authorization.exception.NotFoundException;
+import app.adi.authorization.mapper.FieldMapper;
+import app.adi.authorization.mapper.ProducerMapper;
 import app.adi.authorization.mapper.UserMapper;
+import app.adi.authorization.repository.FieldRepository;
 import app.adi.authorization.repository.UserProfileRepository;
 import app.adi.authorization.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -22,6 +27,7 @@ public class UserService {
 	private final UserRepository userRepository;
 	private final UserProfileRepository userProfileRepository;
 	private final ProfileService profileService;
+	private final FieldRepository fieldRepository;
 	
 	
 	public UserDTO createUser(UserDTO userDTO, Integer userType) {
@@ -54,6 +60,16 @@ public class UserService {
 	public List<UserDTO> getProducers() {
 		log.info("Retrieving all producers");
 		return userRepository.getAllUserByProfileCode(ProfileCodeConstant.PRODUCER);
+	}
+	
+	public ProducerDTO getProducer(String producerId) {
+		log.info("Get producer with id [{}]", producerId);
+		UserEntity userEntity = this.userRepository.findById(producerId).orElseThrow(() -> new NotFoundException("Producer not found"));
+		List<FieldEntity> fields = this.fieldRepository.findByFieldOwner(userEntity.getUserId());
+		
+		ProducerDTO producerDTO = ProducerMapper.toProducerDTO(userEntity);
+		producerDTO.setFields(fields.stream().map(FieldMapper::toFieldDTO).toList());
+		return producerDTO;
 	}
 	
 }
