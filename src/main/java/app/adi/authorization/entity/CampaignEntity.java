@@ -1,0 +1,27 @@
+package app.adi.authorization.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "campaign")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Setter
+@Getter
+public class CampaignEntity {
+	@Id
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "campaign_id")
+	@SequenceGenerator(name = "campaign_id", allocationSize = 1)
+	private Long campaignId;
+	private String name;
+	private Integer status;
+	private String description;
+	private LocalDateTime startedOn;
+	private LocalDateTime endedOn;
+	private String createdBy;
+	private String updatedBy;
+}

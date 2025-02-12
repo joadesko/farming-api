@@ -19,5 +19,4 @@ public class ProducerDTO extends UserDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 50L;
 	private List<FieldDTO> fields;
 	
-
 }

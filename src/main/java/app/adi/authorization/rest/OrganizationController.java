@@ -32,14 +32,7 @@ public class OrganizationController {
 	public ResponseEntity<OrganizationDTO> createOrganization(@RequestBody OrganizationDTO dto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.organizationService.createOrganization(dto));
 	}
-	@Operation(
-			summary = "Create one producer",
-			description = "This operation create agent and return userDTO model",
-			responses = {
-					@ApiResponse(responseCode = "201", description = "Producer has created"),
-					@ApiResponse(responseCode = "500", description = "Technical error")
-			}
-	)
+
 	@GetMapping("/organizations/{organizationId}")
 	public ResponseEntity<OrganizationDTO> retrieveOrganization(@PathVariable Integer organizationId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.organizationService.findOrganizationById(organizationId));
