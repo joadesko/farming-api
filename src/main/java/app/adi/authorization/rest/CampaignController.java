@@ -35,7 +35,7 @@ public class CampaignController {
 	}
 
 	@PutMapping("/campaigns/{campaignId}")
-	public ResponseEntity<CampaignDTO> updateCampaign(@PathVariable Long campaignId, @RequestBody CampaignDTO dto) {
+	public ResponseEntity<CampaignDTO> updateCampaign(@PathVariable Integer campaignId, @RequestBody CampaignDTO dto) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.updateCampaign(campaignId, dto));
 	}
 	

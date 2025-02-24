@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Setter
 @SuperBuilder
 public class BaseCampaignDTO {
-	private Long campaignId;
+	private Integer campaignId;
 	private String name;
 	private String description;
 	private LocalDateTime startedOn;

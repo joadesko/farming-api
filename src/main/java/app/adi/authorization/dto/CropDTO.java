@@ -7,7 +7,8 @@ import lombok.*;
 @Getter
 @Setter
 @Builder
-public class FertilizerTypeDTO {
+public class CropDTO {
 	private Integer id;
 	private String name;
+	private Integer type;
 }

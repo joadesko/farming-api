@@ -1,4 +1,4 @@
--- Empty profile tab;e
+-- Empty profile table
 DELETE FROM profile;
 -- Empty user_info table
 DELETE FROM user_info;

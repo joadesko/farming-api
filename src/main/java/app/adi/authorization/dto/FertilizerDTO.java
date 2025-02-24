@@ -10,6 +10,6 @@ import lombok.*;
 public class FertilizerDTO {
 	private Integer id;
 	private String name;
-	private String description;
-	private FertilizerTypeDTO fertilizerType;
+	private Integer type;
+	private String unit;
 }

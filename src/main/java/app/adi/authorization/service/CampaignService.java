@@ -1,6 +1,5 @@
 package app.adi.authorization.service;
 
-import app.adi.authorization.constant.CampaignConstant;
 import app.adi.authorization.dto.BaseCampaignDTO;
 import app.adi.authorization.dto.CampaignDTO;
 import app.adi.authorization.entity.CampaignEntity;
@@ -33,11 +32,11 @@ public class CampaignService {
 	}
 	public List<BaseCampaignDTO> getOpenedCampaigns() {
 		log.info("Retrieve all opened campaigns for mobile needs");
-		List<CampaignEntity> campaignEntities = this.campaignRepository.findCampaignEntitiesByStatus(CampaignConstant.OPEN);
+		List<CampaignEntity> campaignEntities = this.campaignRepository.findCampaignEntitiesByEndedOnIsNull();
 		return campaignEntities.stream().map(CampaignMapper::toBaseCampaignDTO).toList();
 	}
 	
-	public CampaignDTO updateCampaign(Long campaignId, CampaignDTO campaignDTO)  {
+	public CampaignDTO updateCampaign(Integer campaignId, CampaignDTO campaignDTO)  {
 		CampaignEntity campaign = this.campaignRepository.findById(campaignId)
 				.orElseThrow(()->new NotFoundException("Campaign not found"));
 		campaignDTO.setCampaignId(campaign.getCampaignId());

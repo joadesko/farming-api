@@ -7,6 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface CampaignRepository extends JpaRepository<CampaignEntity, Long> {
-	List<CampaignEntity> findCampaignEntitiesByStatus(Integer status);
+public interface CampaignRepository extends JpaRepository<CampaignEntity, Integer> {
+	List<CampaignEntity> findCampaignEntitiesByEndedOnIsNull();
 }

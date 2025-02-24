@@ -31,7 +31,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 	public UserDetails loadUserByUsername(String username) {
 		Optional<AccountEntity> accountEntity = accountRepository.findByUsername(username);
 		if (accountEntity.isPresent()) {
-			log.info("Retrieved user by accountName: [{}]", username);
+			log.info("Retrieved user by username: [{}]", username);
 			AccountEntity account = accountEntity.get();
 			UserProfileEntity userProfileEntity = this.userProfileRepository.findByUser(UserEntity.builder().userId(account.getUserId()).build());
 			UserProfileDTO userProfileDTO = UserProfileDTO.builder()
@@ -40,7 +40,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 					.build();
 			return new AuthorizationUserDTO(account, userProfileDTO);
 		}
-		throw new NotFoundException(String.format("User with accountName [%s] does not exist", username));
+		throw new NotFoundException(String.format("User with username [%s] does not exist", username));
 		
 
 	}

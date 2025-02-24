@@ -16,9 +16,8 @@ public class CampaignEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "campaign_id")
 	@SequenceGenerator(name = "campaign_id", allocationSize = 1)
-	private Long campaignId;
+	private Integer campaignId;
 	private String name;
-	private Integer status;
 	private String description;
 	private LocalDateTime startedOn;
 	private LocalDateTime endedOn;

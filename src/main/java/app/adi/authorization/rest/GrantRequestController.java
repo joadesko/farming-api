@@ -1,0 +1,37 @@
+package app.adi.authorization.rest;
+
+import app.adi.authorization.dto.GrantRequestDTO;
+import app.adi.authorization.dto.MessageResponseDTO;
+import app.adi.authorization.service.GrantRequestService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@Slf4j
+@AllArgsConstructor
+@Tag(name = "Grant request API")
+@RequestMapping
+public class GrantRequestController {
+	private final GrantRequestService grantRequestService;
+	@Operation(
+			summary = "Grant request for campaign",
+			description = "This operation saves grant request",
+			responses = {
+					@ApiResponse(responseCode = "201", description = "grant request saved"),
+					@ApiResponse(responseCode = "500", description = "Technical error")
+			}
+	)
+	@PostMapping("/grant-request")
+	public ResponseEntity<MessageResponseDTO> saveGrantRequest(@RequestBody GrantRequestDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.grantRequestService.saveGrantRequest(dto));
+	}
+}

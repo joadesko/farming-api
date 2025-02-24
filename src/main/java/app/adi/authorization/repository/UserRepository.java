@@ -14,8 +14,8 @@ public interface UserRepository extends JpaRepository<UserEntity, String> {
 	@Query(value =
 	"SELECT new app.adi.authorization.dto.UserDTO(us.userId, us.firstName, us.middleName, us.lastName, us.dateOfBirth, us.placeOfBirth, us.cni, " +
 			"us.contact, us.address, us.created, us.createdBy, us.lastModified, us.organizationId ) FROM UserEntity us " +
-			"JOIN UserProfileEntity usp " +
-			"JOIN ProfileEntity p " +
+			"JOIN UserProfileEntity usp ON us.userId = usp.user.userId " +
+			"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
 			"WHERE p.profileCode = :profileCode")
 	List<UserDTO> getAllUserByProfileCode(String profileCode);
 	

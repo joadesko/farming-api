@@ -16,27 +16,18 @@ import java.util.List;
 @RestController
 @Slf4j
 @AllArgsConstructor
-@Tag(name = "fertilizer API")
+@Tag(name = "Fertilizer API")
 @RequestMapping
 public class FertilizerController {
 	private final FertilizerService fertilizerService;
 	@Operation(
-			summary = "Create fertilizer",
-			description = "This operation creates fertilizer",
+			summary = "Get all fertilizers",
+			description = "This operation retrieves fertilizer",
 			responses = {
-					@ApiResponse(responseCode = "201", description = "fertilizer has created"),
+					@ApiResponse(responseCode = "200", description = "All fertilizers have been retrieved"),
 					@ApiResponse(responseCode = "500", description = "Technical error")
 			}
 	)
-	@PostMapping("/fertilizers")
-	public ResponseEntity<FertilizerDTO> createFertilizer(@RequestBody FertilizerDTO dto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.fertilizerService.createFertilizer(dto));
-	}
-
-	@PutMapping("/fertilizers/{fertilizerId}")
-	public ResponseEntity<FertilizerDTO> updateFertilizer(@PathVariable Integer fertilizerId, @RequestBody FertilizerDTO dto) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.fertilizerService.updateFertilizer(fertilizerId, dto));
-	}
 	
 	@GetMapping("/fertilizers")
 	public ResponseEntity<List<FertilizerDTO>> retrieveFertilizers() {
