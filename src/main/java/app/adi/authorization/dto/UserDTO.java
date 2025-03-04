@@ -30,6 +30,7 @@ public class UserDTO implements Serializable {
 	private AddressDTO address;
 	private LocalDateTime created;
 	private String createdBy;
+	private String updatedBy;
 	private LocalDateTime lastModified;
 	private Integer organizationId;
 }

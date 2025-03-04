@@ -6,17 +6,19 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
 @Getter
 @Setter
-public class GrantRequestResponseDTO {
+public class GrantResponseMobileDTO {
 	private String id;
-	private LocalDate approvalDate;
-	private String approvedBy;
-	private ApprovalDataDTO approvalData;
-	private GrantRequestDTO grantRequest;
+	private LocalDateTime date;
+	private String processedBy;
+	private GrantApprovalDTO approval;
+	private String reason;
+	private String hash;
+	private String grantRequestId;
 }

@@ -11,11 +11,11 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class ApprovalDataDTO implements Serializable {
+public class GrantApprovalDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 50L;
 	private Set<GrantedFertilizerDTO> fertilizers;
 	private float acceptedArea;
 	private float paymentAmount;
 	private Set<PaymentMethodDTO>  paymentMethods;
-	private OfficeDTO storageLocation;
+	private OfficeDTO pickup;
 }

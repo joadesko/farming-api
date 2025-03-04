@@ -1,6 +1,6 @@
 package app.adi.authorization.service;
 
-import app.adi.authorization.dto.GrantRequestDTO;
+import app.adi.authorization.dto.GrantRequestMobileDTO;
 import app.adi.authorization.dto.MessageResponseDTO;
 import app.adi.authorization.mapper.GrantRequestMapper;
 import app.adi.authorization.repository.GrantRequestRepository;
@@ -14,9 +14,9 @@ import org.springframework.stereotype.Service;
 public class GrantRequestService {
 	private final GrantRequestRepository grantRequestRepository;
 	
-	public MessageResponseDTO saveGrantRequest(GrantRequestDTO grantRequestDTO) {
-		log.info("Save Grant request");
-		this.grantRequestRepository.save(GrantRequestMapper.toGrantRequestEntity(grantRequestDTO));
+	public MessageResponseDTO saveGrantRequest(GrantRequestMobileDTO grantRequestMobileDTO) {
+		log.info("Save Grant request from mobile grantRequestId : [{}]", grantRequestMobileDTO.getId());
+		this.grantRequestRepository.save(GrantRequestMapper.toGrantRequestEntity(grantRequestMobileDTO));
 		return new MessageResponseDTO("Grant request successful saved!");
 		
 	}

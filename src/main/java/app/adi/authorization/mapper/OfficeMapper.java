@@ -6,9 +6,9 @@ import app.adi.authorization.entity.OfficeEntity;
 public class OfficeMapper {
 	public static OfficeDTO toOfficeDTO( OfficeEntity entity) {
 		return OfficeDTO.builder()
-				.officeId(entity.getOfficeId())
-				.officeName(entity.getOfficeName())
-				.officeAddress(entity.getAddress())
+				.id(entity.getOfficeId())
+				.name(entity.getOfficeName())
+				.address(entity.getAddress())
 				.build();
 	}
 	

@@ -12,7 +12,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 public class PaymentMethodDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 100L;
-	private Integer paymentMethodId;
-	private String paymentMethodName;
-	private String paymentMethodReference;
+	private Integer id;
+	private String method;
+	private String reference;
 }

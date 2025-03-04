@@ -32,8 +32,9 @@ public class UserEntity {
 	private ContactDTO contact;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private AddressDTO address;
-	private LocalDateTime created;
 	private String createdBy;
+	private String updatedBy;
+	private LocalDateTime created;
 	private LocalDateTime lastModified;
 	private Integer organizationId;
 }

@@ -12,7 +12,7 @@ databaseChangeLog:
             maxValue: 2147483647
             minValue: 1
             sequenceName: campaign_id
-            startValue: 100
+            startValue: 1
       rollback:
         - dropSequence:
             sequenceName: campaign_id
@@ -42,15 +42,19 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                   name: started_on
-                  type: DATE
+                  type: TIMESTAMP
               - column:
                   name: ended_on
-                  type: DATE
+                  type: TIMESTAMP
               - column:
-                  constraints:
-                    nullable: false
+                  name: created
+                  type: TIMESTAMP
+              - column:
                   name: created_by
                   type: VARCHAR
+              - column:
+                  name: last_modified
+                  type: TIMESTAMP
               - column:
                   name: updated_by
                   type: VARCHAR
@@ -174,7 +178,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                   name: request_date
-                  type: DATE
+                  type: TIMESTAMP
               - column:
                   constraints:
                     nullable: false
@@ -194,7 +198,7 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                    primaryKeyName: grant_request_response_primary_key
+                    primaryKeyName: grant_response_primary_key
                   name: id
                   type: VARCHAR
               - column:
@@ -204,17 +208,23 @@ databaseChangeLog:
                   type: VARCHAR
               - column:
                   name: approval_date
-                  type: DATE
+                  type: TIMESTAMP
               - column:
-                  name: approval_data
+                  name: grant_approval_data
                   type: JSONB
               - column:
-                  name: approved_by
+                  name: hash
+                  type: TEXT
+              - column:
+                  name: reason
                   type: VARCHAR
-            tableName: grant_request_response
+              - column:
+                  name: processed_by
+                  type: VARCHAR
+            tableName: grant_response
       rollback:
         - dropTable:
-            tableName: grant_request_response
+            tableName: grant_response
   - changeSet:
       id: 1705804800003-9
       author: ADI
@@ -496,6 +506,21 @@ databaseChangeLog:
 
   - changeSet:
       id: 1705804800003-22
+      author: ADI
+      changes:
+        - addColumn:
+            tableName: user_info
+            columns:
+              - column:
+                  name: updated_by
+                  type: VARCHAR
+      rollback:
+        - dropColumn:
+            tableName: user_info
+            columnName: updated_by
+
+  - changeSet:
+      id: 1705804800003-23
       author: ADI
       changes:
         - tagDatabase:

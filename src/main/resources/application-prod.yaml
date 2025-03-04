@@ -5,6 +5,9 @@ adi:
     jwt-token-prefix: Bearer
     jwt-token-header: Authorization
     jwt-token-issuer: ${TOKEN_ISSUER}
+
+  grant-response-key: ${GRANT_RESPONSE_KEY}
+
 logging:
   level.web: INFO
   level.app.adi.authorization: INFO

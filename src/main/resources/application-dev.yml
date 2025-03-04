@@ -21,4 +21,5 @@ adi:
     jwt-token-header: Authorization
     jwt-token-issuer: ADI
 
+  grant-response-key: BJpCSLpXSkS5EFwXnpSVOebo4GuYJWkB+NlnuxBnDcAmE7+Sw4+YMUkoXaBxe9Zko6VL9QP1fR90hqlh6U+8rj7M25noKzeslJsUZlqIEEbmOIprtxrbxsOYUk4HtCVUA4lERbfu6/U++skRkR3jbCXqfIrde9/VFxrxsb6NnAeMx2PRB7eRmNWwTGfHKmaPYsRWRogvWM7Dd0H/JoN/KvcJ33lGFZqJYnnIMQ==%
 

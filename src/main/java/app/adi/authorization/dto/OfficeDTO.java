@@ -12,7 +12,7 @@ import java.io.Serializable;
 @NoArgsConstructor
 public class OfficeDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 100L;
-	private Integer officeId;
-	private String officeName;
-	private AddressDTO officeAddress;
+	private Integer id;
+	private String name;
+	private AddressDTO address;
 }

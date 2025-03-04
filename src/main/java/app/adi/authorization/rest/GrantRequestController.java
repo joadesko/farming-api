@@ -1,6 +1,6 @@
 package app.adi.authorization.rest;
 
-import app.adi.authorization.dto.GrantRequestDTO;
+import app.adi.authorization.dto.GrantRequestMobileDTO;
 import app.adi.authorization.dto.MessageResponseDTO;
 import app.adi.authorization.service.GrantRequestService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -31,7 +31,7 @@ public class GrantRequestController {
 			}
 	)
 	@PostMapping("/grant-request")
-	public ResponseEntity<MessageResponseDTO> saveGrantRequest(@RequestBody GrantRequestDTO dto) {
+	public ResponseEntity<MessageResponseDTO> saveGrantRequest(@RequestBody GrantRequestMobileDTO dto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.grantRequestService.saveGrantRequest(dto));
 	}
 }

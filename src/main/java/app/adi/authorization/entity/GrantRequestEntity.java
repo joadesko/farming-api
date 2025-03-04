@@ -8,7 +8,7 @@ import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "grant_request")
@@ -22,7 +22,7 @@ public class GrantRequestEntity {
 	private String id;
 	private Integer campaignId;
 	private String userId;
-	private LocalDate requestDate;
+	private LocalDateTime requestDate;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private RequestDataDTO requestData;
 }

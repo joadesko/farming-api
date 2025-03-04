@@ -1,18 +1,21 @@
 package app.adi.authorization.rest;
 
+import app.adi.authorization.constant.UserSortedColumn;
 import app.adi.authorization.dto.ProducerDTO;
 import app.adi.authorization.dto.UserDTO;
+import app.adi.authorization.pagination.Order;
+import app.adi.authorization.pagination.PagedResults;
 import app.adi.authorization.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @Slf4j
@@ -39,13 +42,22 @@ public class UserController {
 	}
 	
 	@GetMapping("/agents")
-	public ResponseEntity<List<UserDTO>> retrieveAgents() {
-		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getAgents());
+	public ResponseEntity<PagedResults<UserDTO>> retrieveAgents(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
+			@RequestParam(value = "order", defaultValue = "ASC") Order order,
+			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
+			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
+		log.info("Retrieving all agents [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getAgents(sortColumn, order, pageIndex, pageSize));
 	}
 	
 	@GetMapping("/producers")
-	public ResponseEntity<List<UserDTO>> retrieveProducers() {
-		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducers());
+	public ResponseEntity<PagedResults<UserDTO>> retrieveProducers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
+			@RequestParam(value = "order", defaultValue = "ASC") Order order,
+			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
+			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
+		log.info("Retrieving all producers [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
+		
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducers(sortColumn, order, pageIndex, pageSize));
 	}
 	
 	@GetMapping("/producers/{producerId}")

@@ -17,6 +17,7 @@ public class UserMapper {
 				.address(userDTO.getAddress())
 				.created(userDTO.getCreated())
 				.createdBy(userDTO.getCreatedBy())
+				.updatedBy(userDTO.getUpdatedBy())
 				.lastModified(userDTO.getLastModified())
 				.organizationId(userDTO.getOrganizationId())
 				.build();
@@ -35,6 +36,7 @@ public class UserMapper {
 				.address(userEntity.getAddress())
 				.created(userEntity.getCreated())
 				.createdBy(userEntity.getCreatedBy())
+				.updatedBy(userEntity.getUpdatedBy())
 				.lastModified(userEntity.getLastModified())
 				.organizationId(userEntity.getOrganizationId())
 				.build();

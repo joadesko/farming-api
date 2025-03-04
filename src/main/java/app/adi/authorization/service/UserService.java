@@ -1,6 +1,7 @@
 package app.adi.authorization.service;
 
 import app.adi.authorization.constant.ProfileCodeConstant;
+import app.adi.authorization.constant.UserSortedColumn;
 import app.adi.authorization.dto.ProducerDTO;
 import app.adi.authorization.dto.UserDTO;
 import app.adi.authorization.entity.FieldEntity;
@@ -10,15 +11,22 @@ import app.adi.authorization.exception.NotFoundException;
 import app.adi.authorization.mapper.FieldMapper;
 import app.adi.authorization.mapper.ProducerMapper;
 import app.adi.authorization.mapper.UserMapper;
+import app.adi.authorization.pagination.Order;
+import app.adi.authorization.pagination.PagedResults;
 import app.adi.authorization.repository.FieldRepository;
 import app.adi.authorization.repository.UserProfileRepository;
 import app.adi.authorization.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+
+import static org.springframework.data.domain.Sort.Direction.ASC;
+import static org.springframework.data.domain.Sort.Direction.DESC;
 
 @Slf4j
 @Service
@@ -53,13 +61,16 @@ public class UserService {
 		throw new NotFoundException("User not found");
 	}
 	
-	public List<UserDTO> getAgents() {
-		log.info("Retrieving all agents");
-		return userRepository.getAllUserByProfileCode(ProfileCodeConstant.AGENT);
+	public PagedResults<UserDTO> getAgents(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<UserDTO> agents = this.userRepository.getAllUserByProfileCode(ProfileCodeConstant.AGENT,
+				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
+		
+		return new PagedResults<>(agents.getTotalElements(), agents.stream().toList());
 	}
-	public List<UserDTO> getProducers() {
-		log.info("Retrieving all producers");
-		return userRepository.getAllUserByProfileCode(ProfileCodeConstant.PRODUCER);
+	public PagedResults<UserDTO> getProducers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<UserDTO> producers = this.userRepository.getAllUserByProfileCode(ProfileCodeConstant.PRODUCER,
+				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
+		return new PagedResults<>(producers.getTotalElements(), producers.stream().toList());
 	}
 	
 	public ProducerDTO getProducer(String producerId) {
