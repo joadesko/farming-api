@@ -10,8 +10,15 @@ spring:
     password:
 
 logging:
-  level.web: DEBUG
-  level.app.adi.authorization: DEBUG
+  level:
+    web: DEBUG
+    app.adi.authorization: DEBUG
+    org:
+      hibernate:
+        SQL: DEBUG
+        orm:
+          jdbc:
+            bind: TRACE
 
 adi:
   security:

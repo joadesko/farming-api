@@ -4,7 +4,6 @@ import lombok.Getter;
 
 @Getter
 public enum UserSortedColumn {
-	USER_ID("userId"),
 	FIRST_NAME("firstName"),
 	LAST_NAME("lastName");
 	
