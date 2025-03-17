@@ -15,10 +15,8 @@ public class UserMapper {
 				.cni(userDTO.getCni())
 				.contact(userDTO.getContact())
 				.address(userDTO.getAddress())
-				.created(userDTO.getCreated())
 				.createdBy(userDTO.getCreatedBy())
 				.updatedBy(userDTO.getUpdatedBy())
-				.lastModified(userDTO.getLastModified())
 				.organizationId(userDTO.getOrganizationId())
 				.build();
 	}

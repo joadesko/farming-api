@@ -6,6 +6,7 @@ import app.adi.authorization.dto.UserDTO;
 import app.adi.authorization.pagination.Order;
 import app.adi.authorization.pagination.PagedResults;
 import app.adi.authorization.service.UserService;
+import app.adi.authorization.validation.UserRestValidator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping
 public class UserController {
 	private final UserService userService;
+	private final UserRestValidator userRestValidator;
 	
 	@Operation(
 			summary = "Create user",
@@ -34,6 +36,7 @@ public class UserController {
 	)
 	@PostMapping("/users")
 	public ResponseEntity<UserDTO> createUser(@RequestHeader("userType") Integer userType,  @RequestBody UserDTO userDTO) {
+		this.userRestValidator.validateUserCni(userDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createUser(userDTO, userType));
 	}
 	@PutMapping("/users/{userId}")
@@ -63,6 +66,11 @@ public class UserController {
 	@GetMapping("/producers/{producerId}")
 	public ResponseEntity<ProducerDTO> retrieveProducer(@PathVariable String producerId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducer(producerId));
+	}
+	
+	@GetMapping("/users/{userId}")
+	public ResponseEntity<UserDTO> retrieveUser(@PathVariable String userId) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getUser(userId));
 	}
 	
 }

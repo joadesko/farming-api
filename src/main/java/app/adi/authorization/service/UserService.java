@@ -22,8 +22,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.springframework.data.domain.Sort.Direction.ASC;
 import static org.springframework.data.domain.Sort.Direction.DESC;
@@ -39,7 +41,9 @@ public class UserService {
 	
 	
 	public UserDTO createUser(UserDTO userDTO, Integer userType) {
+		userDTO.setUserId(UUID.randomUUID().toString());
 		UserEntity userEntity = UserMapper.toUser(userDTO);
+		userEntity.setCreated(LocalDateTime.now());
 		this.userRepository.save(userEntity);
 		UserProfileEntity userProfileEntity = UserProfileEntity.builder()
 				.user(userEntity)
@@ -54,9 +58,11 @@ public class UserService {
 		Optional<UserEntity> userEntity = this.userRepository.findById(userId);
 		if (userEntity.isPresent()) {
 			userDTO.setUserId(userId);
-			this.userRepository.save(UserMapper.toUser(userDTO));
+			UserEntity updatedUserEntity = UserMapper.toUser(userDTO);
+			updatedUserEntity.setLastModified(LocalDateTime.now());
+			this.userRepository.save(updatedUserEntity);
 			log.info("User has been updated: userId [{}]", userDTO.getUserId());
-			return userDTO;
+			return UserMapper.toUserDTO(updatedUserEntity);
 		}
 		throw new NotFoundException("User not found");
 	}
@@ -81,6 +87,12 @@ public class UserService {
 		ProducerDTO producerDTO = ProducerMapper.toProducerDTO(userEntity);
 		producerDTO.setFields(fields.stream().map(FieldMapper::toFieldDTO).toList());
 		return producerDTO;
+	}
+	
+	public UserDTO getUser(String userId) {
+		log.info("Get user with id [{}]", userId);
+		UserEntity userEntity = this.userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
+		return UserMapper.toUserDTO(userEntity);
 	}
 	
 }
