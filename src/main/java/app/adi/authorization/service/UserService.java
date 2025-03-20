@@ -73,6 +73,14 @@ public class UserService {
 		
 		return new PagedResults<>(agents.getTotalElements(), agents.stream().toList());
 	}
+	
+	public PagedResults<UserDTO> getControllers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<UserDTO> agents = this.userRepository.getAllUserByProfileCode(ProfileCodeConstant.CONTROLLER,
+				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
+		
+		return new PagedResults<>(agents.getTotalElements(), agents.stream().toList());
+	}
+	
 	public PagedResults<UserDTO> getProducers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
 		Page<UserDTO> producers = this.userRepository.getAllUserByProfileCode(ProfileCodeConstant.PRODUCER,
 				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));

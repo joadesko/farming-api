@@ -21,6 +21,8 @@ public class CampaignEntity {
 	private String description;
 	private LocalDateTime startedOn;
 	private LocalDateTime endedOn;
+	private LocalDateTime created;
+	private LocalDateTime lastModified;
 	private String createdBy;
 	private String updatedBy;
 }

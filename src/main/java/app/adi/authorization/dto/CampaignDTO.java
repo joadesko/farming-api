@@ -12,7 +12,6 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class CampaignDTO extends BaseCampaignDTO {
-	private Integer status;
 	private String createdBy;
 	private String updatedBy;
 }

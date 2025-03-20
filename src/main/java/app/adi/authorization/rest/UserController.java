@@ -63,6 +63,14 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducers(sortColumn, order, pageIndex, pageSize));
 	}
 	
+	@GetMapping("/controllers")
+	public ResponseEntity<PagedResults<UserDTO>> retrieveControllers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
+			@RequestParam(value = "order", defaultValue = "ASC") Order order,
+			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
+			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
+		log.info("Retrieving all controllers [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getControllers(sortColumn, order, pageIndex, pageSize));
+	}
 	@GetMapping("/producers/{producerId}")
 	public ResponseEntity<ProducerDTO> retrieveProducer(@PathVariable String producerId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducer(producerId));

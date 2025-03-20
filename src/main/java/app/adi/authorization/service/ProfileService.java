@@ -35,6 +35,9 @@ public class ProfileService {
 		if (UserTypeConstant.AGENT.equals(userType)) {
 			return this.profileRepository.findByProfileCode(ProfileCodeConstant.AGENT);
 		}
+		if (UserTypeConstant.CONTROLLER.equals(userType)) {
+			return this.profileRepository.findByProfileCode(ProfileCodeConstant.CONTROLLER);
+		}
 		return this.profileRepository.findByProfileCode(ProfileCodeConstant.PRODUCER);
 	}
 }
