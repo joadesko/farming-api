@@ -1,7 +1,7 @@
 package app.adi.authorization.security;
 
 
-import app.adi.authorization.security.jwt.AppAccessDeniedHandler;
+import app.adi.authorization.security.jwt.JwtAuthenticationEntryPoint;
 import app.adi.authorization.security.jwt.JwtAuthorizationFilter;
 import lombok.AllArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -30,7 +30,7 @@ import java.util.Arrays;
 public class WebSecurityConfiguration {
 	
 	private final JwtAuthorizationFilter jwtAuthorizationFilter;
-	private final AppAccessDeniedHandler appAccessDeniedHandler;
+	private final JwtAuthenticationEntryPoint authenticationEntryPoint;
 	
 	private static final String[] AUTH_WHITELIST = {
 			// public endpoint
@@ -57,7 +57,7 @@ public class WebSecurityConfiguration {
 				.authorizeHttpRequests(authorizeRequests ->
 					authorizeRequests.requestMatchers(AUTH_WHITELIST).permitAll()
 							.anyRequest().authenticated())
-				.exceptionHandling(exception -> exception.accessDeniedHandler(this.appAccessDeniedHandler))
+				.exceptionHandling(exception -> exception.authenticationEntryPoint(this.authenticationEntryPoint))
 				.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 		httpSecurity.addFilterBefore(jwtAuthorizationFilter, UsernamePasswordAuthenticationFilter.class);
 		return httpSecurity.build();

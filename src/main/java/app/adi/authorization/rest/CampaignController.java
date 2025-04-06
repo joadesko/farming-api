@@ -6,6 +6,7 @@ import app.adi.authorization.dto.CampaignDTO;
 import app.adi.authorization.pagination.Order;
 import app.adi.authorization.pagination.PagedResults;
 import app.adi.authorization.service.CampaignService;
+import app.adi.authorization.validation.CampaignValidator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,6 +27,7 @@ import java.util.List;
 @RequestMapping
 public class CampaignController {
 	private final CampaignService campaignService;
+	private final CampaignValidator campaignValidator;
 	@Operation(
 			summary = "Create campaign",
 			description = "This operation creates campaign",
@@ -36,11 +38,13 @@ public class CampaignController {
 	)
 	@PostMapping("/campaigns")
 	public ResponseEntity<CampaignDTO> createCampaign(@RequestBody CampaignDTO dto) {
+		this.campaignValidator.validateCampaign(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignService.createCampaign(dto));
 	}
 
 	@PutMapping("/campaigns/{campaignId}")
 	public ResponseEntity<CampaignDTO> updateCampaign(@PathVariable Integer campaignId, @RequestBody CampaignDTO dto) {
+		this.campaignValidator.validateCampaign(dto);
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.updateCampaign(campaignId, dto));
 	}
 	

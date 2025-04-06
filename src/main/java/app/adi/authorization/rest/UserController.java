@@ -41,6 +41,7 @@ public class UserController {
 	}
 	@PutMapping("/users/{userId}")
 	public ResponseEntity<UserDTO> updateUser(@PathVariable String userId, @RequestBody UserDTO userDTO) {
+		this.userRestValidator.validateUserCni(userDTO);
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.updateUser(userId, userDTO));
 	}
 	
@@ -63,7 +64,7 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getProducers(sortColumn, order, pageIndex, pageSize));
 	}
 	
-	@GetMapping("/controllers")
+	@GetMapping("/suppliers")
 	public ResponseEntity<PagedResults<UserDTO>> retrieveControllers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,

@@ -9,9 +9,9 @@ import app.adi.authorization.security.jwt.JwtUtil;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -38,7 +38,7 @@ public class AuthenticationController {
 	private Authentication authenticate(LoginRequestDTO loginRequestDTO) {
 		try {
 			return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequestDTO.getUsername(), loginRequestDTO.getPassword()));
-		} catch (BadCredentialsException badCredentialsException) {
+		} catch (AuthenticationException authenticationException) {
 			throw new InvalidCredentialException("INVALID_CREDENTIALS");
 		}
 	}

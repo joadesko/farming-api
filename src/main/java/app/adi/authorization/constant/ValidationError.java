@@ -4,7 +4,12 @@ import lombok.Getter;
 
 @Getter
 public enum ValidationError {
-	USER_CIN_UNIQUENESS("USER00001", "Le numéro de la pièce d'identitié existe déjà.");
+	USER_CIN_UNIQUENESS("USER00001", "Le numéro de la pièce d'identitié existe déjà."),
+	CAMPAIGN_UNIQUENESS("CAMP00001", "Une campagne est déjà ouverte"),
+	CAMPAIGN_DATE_NOT_VALID("CAMP00002", "La date de fin de campagne ne pas être antérieure à la date de début campagne de fin de campagne."),
+	LOGIN_DATA_NOT_VALID("LOG0001", "Les données de connexion sont invalides"),
+	ACCOUNT_NOT_FOUND("ACCOUNT002", "Le compte n'existe pas."),
+	ACCOUNT_ALREADY_ACTIVATED("ACCOUNT003", "Le compte déjà activé.");
 	
 	private final String code;
 	private final String defaultMessage;
