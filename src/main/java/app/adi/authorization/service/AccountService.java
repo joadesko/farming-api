@@ -1,6 +1,7 @@
 package app.adi.authorization.service;
 
 import app.adi.authorization.dto.ActivateAccountDTO;
+import app.adi.authorization.dto.ChangePasswordDTO;
 import app.adi.authorization.dto.MessageResponseDTO;
 import app.adi.authorization.entity.AccountEntity;
 import app.adi.authorization.entity.UserEntity;
@@ -37,5 +38,15 @@ public class AccountService {
 		accountRepository.save(account);
 		log.info("User account activated");
 		return new MessageResponseDTO("Account created successfully!");
+	}
+	
+	public MessageResponseDTO changePassword(ChangePasswordDTO dto) {
+		
+		AccountEntity account = accountRepository.findByUserId(dto.getUserId()).orElseThrow(() ->new AccountNotFoundException("Account not found"));
+		account.setPassword(this.passwordEncoder.encode(dto.getPassword()));
+		accountRepository.save(account);
+		log.info("Update user -> userId [{}] password", dto.getUserId());
+		return new MessageResponseDTO("password updated successfully!");
+		
 	}
 }
