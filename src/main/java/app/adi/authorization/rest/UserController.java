@@ -65,7 +65,7 @@ public class UserController {
 	}
 	
 	@GetMapping("/suppliers")
-	public ResponseEntity<PagedResults<UserDTO>> retrieveControllers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
+	public ResponseEntity<PagedResults<UserDTO>> retrieveSuppliers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {

@@ -210,7 +210,7 @@ databaseChangeLog:
                   name: approval_date
                   type: TIMESTAMP
               - column:
-                  name: grant_approval_data
+                  name: approval_data
                   type: JSONB
               - column:
                   name: hash
