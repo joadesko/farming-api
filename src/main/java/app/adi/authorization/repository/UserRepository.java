@@ -24,4 +24,11 @@ public interface UserRepository extends JpaRepository<UserEntity, String> {
 	Optional<UserEntity> findUserByMainMobilePhoneAndCni(String mainMobilePhone, String cni);
 	
 	Optional<UserEntity> getUserByCni(String cni);
+	
+	@Query(value =
+			"SELECT us FROM UserEntity us " +
+					"JOIN UserProfileEntity usp ON us.userId = usp.user.userId " +
+					"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
+					"WHERE p.profileCode = 'PRODUCER'")
+	Page<UserEntity> getAllProducersAndTheirFields(Pageable pageable);
 }

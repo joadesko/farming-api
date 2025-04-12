@@ -76,7 +76,7 @@ public class RegistrationService {
 			this.userRepository.save(userEntity);
 			log.info("User has been updated: userId [{}]", userEntity.getUserId());
 			if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())){
-				this.fieldRepository.deleteByFieldOwner(userEntity.getUserId());
+				this.fieldRepository.deleteByFieldOwner(userEntity);
 				this.createFields(registrationDTO, userEntity);
 			}
 			log.info("Update registration");
@@ -95,7 +95,7 @@ public class RegistrationService {
 	
 	private void createFields(RegistrationDTO registrationDTO, UserEntity userEntity) {
 		List<FieldEntity> fieldEntities  = registrationDTO.getData().getFields()
-				.stream().map(fieldDTO -> FieldMapper.toField(fieldDTO, userEntity.getUserId())).toList();
+				.stream().map(fieldDTO -> FieldMapper.toField(fieldDTO, userEntity)).toList();
 		this.fieldRepository.saveAll(fieldEntities);
 		log.info("Producer producerId [{}] has {} fields", userEntity.getUserId(), fieldEntities.size());
 	}

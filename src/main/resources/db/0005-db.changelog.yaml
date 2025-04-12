@@ -15,5 +15,19 @@ databaseChangeLog:
       id: 1705804800004-2
       author: ADI
       changes:
+        - addColumn:
+            tableName: grant_response
+            columns:
+              - column:
+                  name: grant_response_status
+                  type: INTEGER
+      rollback:
+        - dropColumn:
+            tableName: grant_response
+            columnName: grant_response_status
+  - changeSet:
+      id: 1705804800004-3
+      author: ADI
+      changes:
         - tagDatabase:
             tag: 1.2.1

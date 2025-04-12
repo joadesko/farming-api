@@ -40,7 +40,6 @@ public class CampaignService {
 		Page<CampaignEntity> campaigns = this.campaignRepository.findAll(PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortedColumn.getColumn()));
 		return new PagedResults<>(campaigns.getTotalElements(),
 				campaigns.stream().map(CampaignMapper::toCampaignDTO).toList());
-		
 	}
 	
 	public CampaignDTO getCampaign(Integer campaignId) {

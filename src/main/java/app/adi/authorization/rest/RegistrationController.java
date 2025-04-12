@@ -41,6 +41,6 @@ public class RegistrationController {
 	)
 	@PutMapping("/registration/{registrationId}")
 	public ResponseEntity<RegistrationDTO> register(@PathVariable String registrationId, @RequestBody RegistrationDTO dto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.registrationService.updateRegistration(registrationId, dto));
+		return ResponseEntity.status(HttpStatus.OK).body(this.registrationService.updateRegistration(registrationId, dto));
 	}
 }

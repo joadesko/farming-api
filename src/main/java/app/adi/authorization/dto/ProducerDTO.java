@@ -8,7 +8,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.List;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -17,6 +17,6 @@ import java.util.List;
 @SuperBuilder
 public class ProducerDTO extends UserDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 50L;
-	private List<FieldDTO> fields;
+	private Set<FieldDTO> fields;
 	
 }

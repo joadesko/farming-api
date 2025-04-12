@@ -67,5 +67,5 @@ public class CampaignController {
 	public ResponseEntity<CampaignDTO> retrieveUser(@PathVariable Integer campaignId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getCampaign(campaignId));
 	}
-
+	
 }

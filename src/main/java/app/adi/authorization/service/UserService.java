@@ -4,7 +4,6 @@ import app.adi.authorization.constant.ProfileCodeConstant;
 import app.adi.authorization.constant.UserSortedColumn;
 import app.adi.authorization.dto.ProducerDTO;
 import app.adi.authorization.dto.UserDTO;
-import app.adi.authorization.entity.FieldEntity;
 import app.adi.authorization.entity.UserEntity;
 import app.adi.authorization.entity.UserProfileEntity;
 import app.adi.authorization.exception.NotFoundException;
@@ -13,7 +12,6 @@ import app.adi.authorization.mapper.ProducerMapper;
 import app.adi.authorization.mapper.UserMapper;
 import app.adi.authorization.pagination.Order;
 import app.adi.authorization.pagination.PagedResults;
-import app.adi.authorization.repository.FieldRepository;
 import app.adi.authorization.repository.UserProfileRepository;
 import app.adi.authorization.repository.UserRepository;
 import lombok.AllArgsConstructor;
@@ -26,6 +24,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import static org.springframework.data.domain.Sort.Direction.ASC;
 import static org.springframework.data.domain.Sort.Direction.DESC;
@@ -37,7 +36,6 @@ public class UserService {
 	private final UserRepository userRepository;
 	private final UserProfileRepository userProfileRepository;
 	private final ProfileService profileService;
-	private final FieldRepository fieldRepository;
 	
 	
 	public UserDTO createUser(UserDTO userDTO, Integer userType) {
@@ -81,19 +79,21 @@ public class UserService {
 		return new PagedResults<>(agents.getTotalElements(), agents.stream().toList());
 	}
 	
-	public PagedResults<UserDTO> getProducers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
-		Page<UserDTO> producers = this.userRepository.getAllUserByProfileCode(ProfileCodeConstant.PRODUCER,
-				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
-		return new PagedResults<>(producers.getTotalElements(), producers.stream().toList());
+	public PagedResults<ProducerDTO> getProducers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<UserEntity> producers = this.userRepository.getAllProducersAndTheirFields(PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
+		List<ProducerDTO> producerDTOS = producers.getContent().stream().map(userEntity -> {
+			ProducerDTO producerDTO = ProducerMapper.toProducerDTO(userEntity);
+			producerDTO.setFields(userEntity.getFields().stream().map(FieldMapper::toFieldDTO).collect(Collectors.toSet()));
+			return producerDTO;
+		}).toList();
+		return new PagedResults<>(producers.getTotalElements(), producerDTOS);
 	}
 	
 	public ProducerDTO getProducer(String producerId) {
 		log.info("Get producer with id [{}]", producerId);
 		UserEntity userEntity = this.userRepository.findById(producerId).orElseThrow(() -> new NotFoundException("Producer not found"));
-		List<FieldEntity> fields = this.fieldRepository.findByFieldOwner(userEntity.getUserId());
-		
 		ProducerDTO producerDTO = ProducerMapper.toProducerDTO(userEntity);
-		producerDTO.setFields(fields.stream().map(FieldMapper::toFieldDTO).toList());
+		producerDTO.setFields(userEntity.getFields().stream().map(FieldMapper::toFieldDTO).collect(Collectors.toSet()));
 		return producerDTO;
 	}
 	

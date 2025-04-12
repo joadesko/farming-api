@@ -2,15 +2,14 @@ package app.adi.authorization.entity;
 
 import app.adi.authorization.dto.AddressDTO;
 import app.adi.authorization.dto.ContactDTO;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Entity
 @Table(name = "user_info")
@@ -37,5 +36,7 @@ public class UserEntity {
 	private LocalDateTime created;
 	private LocalDateTime lastModified;
 	private Integer organizationId;
+	@OneToMany(mappedBy = "fieldOwner")
+	private Set<FieldEntity> fields;
 }
 

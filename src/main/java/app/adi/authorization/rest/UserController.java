@@ -55,7 +55,7 @@ public class UserController {
 	}
 	
 	@GetMapping("/producers")
-	public ResponseEntity<PagedResults<UserDTO>> retrieveProducers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
+	public ResponseEntity<PagedResults<ProducerDTO>> retrieveProducers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME")UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {

@@ -1,9 +1,7 @@
 package app.adi.authorization.entity;
 
 import app.adi.authorization.dto.PointDTO;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -24,5 +22,7 @@ public class FieldEntity {
 	private boolean verified;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private Set<PointDTO> area;
-	private String fieldOwner;
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "field_owner")
+	private UserEntity fieldOwner;
 }
