@@ -11,6 +11,7 @@ import app.adi.authorization.mapper.ProfileMapper;
 import app.adi.authorization.mapper.UserMapper;
 import app.adi.authorization.repository.AccountRepository;
 import app.adi.authorization.repository.UserProfileRepository;
+import app.adi.authorization.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -26,6 +27,7 @@ public class CustomUserDetailsService implements UserDetailsService {
 	
 	private final UserProfileRepository userProfileRepository;
 	private final AccountRepository accountRepository;
+	private final UserRepository userRepository;
 	
 	@Override
 	public UserDetails loadUserByUsername(String username) {
@@ -33,9 +35,10 @@ public class CustomUserDetailsService implements UserDetailsService {
 		if (accountEntity.isPresent()) {
 			log.info("Retrieved user by username: [{}]", username);
 			AccountEntity account = accountEntity.get();
-			UserProfileEntity userProfileEntity = this.userProfileRepository.findByUser(UserEntity.builder().userId(account.getUserId()).build());
+			UserProfileEntity userProfileEntity = this.userProfileRepository.findByUserId(account.getUserId()).orElseThrow(() -> new NotFoundException("User not found"));
+			UserEntity userEntity = this.userRepository.findById(account.getUserId()).orElseThrow(() -> new NotFoundException("User not found"));
 			UserProfileDTO userProfileDTO = UserProfileDTO.builder()
-					.user(UserMapper.toUserDTO(userProfileEntity.getUser()))
+					.user(UserMapper.toUserDTO(userEntity))
 					.profile(ProfileMapper.toProfileDTO(userProfileEntity.getProfile()))
 					.build();
 			return new AuthorizationUserDTO(account, userProfileDTO);

@@ -27,20 +27,8 @@ public class RegistrationController {
 			}
 	)
 	@PostMapping("/registration")
-	public ResponseEntity<RegistrationDTO> register(@RequestBody RegistrationDTO dto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.registrationService.createRegistration(dto));
+	public ResponseEntity<RegistrationDTO> manageRegistration(@RequestBody RegistrationDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.registrationService.manageRegistration(dto));
 	}
 	
-	@Operation(
-			summary = "Update Registration producers and their fields",
-			description = "This operation is to update a registration process",
-			responses = {
-					@ApiResponse(responseCode = "201", description = "Producer has registered"),
-					@ApiResponse(responseCode = "500", description = "Technical error")
-			}
-	)
-	@PutMapping("/registration/{registrationId}")
-	public ResponseEntity<RegistrationDTO> register(@PathVariable String registrationId, @RequestBody RegistrationDTO dto) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.registrationService.updateRegistration(registrationId, dto));
-	}
 }

@@ -1,8 +1,7 @@
 package app.adi.authorization.service;
 
 import app.adi.authorization.constant.CampaignSortedColumn;
-import app.adi.authorization.dto.BaseCampaignDTO;
-import app.adi.authorization.dto.CampaignDTO;
+import app.adi.authorization.dto.*;
 import app.adi.authorization.entity.CampaignEntity;
 import app.adi.authorization.exception.NotFoundException;
 import app.adi.authorization.mapper.CampaignMapper;
@@ -13,6 +12,8 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -64,6 +65,13 @@ public class CampaignService {
 		this.campaignRepository.save(updatedCampaignEntity);
 		log.info("Campaign updated");
 		return campaignDTO;
+	}
+	
+	public List<CampaignReceiptDTO> retrieveCampaignReceipts() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
+		return this.campaignRepository.retrieveCampaignsReceipts(accountDTO.getUserId());
+		
 	}
 	
 }

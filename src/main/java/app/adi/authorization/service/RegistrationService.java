@@ -7,7 +7,6 @@ import app.adi.authorization.entity.FieldEntity;
 import app.adi.authorization.entity.RegistrationEntity;
 import app.adi.authorization.entity.UserEntity;
 import app.adi.authorization.entity.UserProfileEntity;
-import app.adi.authorization.exception.NotFoundException;
 import app.adi.authorization.exception.NotSupportedRegistrationTypeException;
 import app.adi.authorization.mapper.FieldMapper;
 import app.adi.authorization.mapper.ProducerMapper;
@@ -36,29 +35,12 @@ public class RegistrationService {
 	private final FieldRepository fieldRepository;
 	private final RegistrationRepository registrationRepository;
 	
-	public RegistrationDTO createRegistration(RegistrationDTO registrationDTO)  {
+	@Transactional
+	public RegistrationDTO manageRegistration(RegistrationDTO registrationDTO)  {
 		if (RegistrationTypeConstant.PRODUCER == registrationDTO.getType()){
-			log.info("Create producer and their fields");
-			UserEntity userEntity = ProducerMapper.toUser(registrationDTO);
-			userEntity.setUserId(UUID.randomUUID().toString());
-			this.userRepository.save(userEntity);
-			UserProfileEntity userProfileEntity = UserProfileEntity.builder()
-					.user(userEntity)
-					.profile(this.profileService.getProfileByUserType(UserTypeConstant.PRODUCER))
-					.build();
-			this.userProfileRepository.save(userProfileEntity);
-			log.info("Producer has been created: producerId [{}]", userEntity.getUserId());
-			log.info("Create producer's fields");
-			if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())) {
-				this.createFields(registrationDTO, userEntity);
-			}
-			
-			log.info("Create registration");
-			RegistrationEntity registrationEntity = RegistrationMapper.toRegistrationEntity(registrationDTO, userEntity.getUserId());
-			this.registrationRepository.save(registrationEntity);
-			log.info("Registration has been created: registration id [{}]", registrationEntity.getId());
-			registrationDTO.getData().setUserId(userEntity.getUserId());
-			return registrationDTO;
+			Optional<RegistrationEntity> registrationEntityOptional = this.registrationRepository.findById(registrationDTO.getId());
+			return registrationEntityOptional.map(registrationEntity -> updateRegistration(registrationDTO, registrationEntity))
+					.orElseGet(() -> this.createRegistration(registrationDTO));
 		} else {
 			log.info("This type of registration is not supported");
 			throw new NotSupportedRegistrationTypeException("Not supported registration type");
@@ -66,31 +48,48 @@ public class RegistrationService {
 		
 	}
 	
-	@Transactional
-	public RegistrationDTO updateRegistration(String registrationId, RegistrationDTO registrationDTO)  {
-		Optional<RegistrationEntity> registrationEntityOptional = this.registrationRepository.findById(registrationId);
-		if (registrationEntityOptional.isPresent()) {
-			RegistrationEntity registrationEntity = registrationEntityOptional.get();
-			UserEntity userEntity = ProducerMapper.toUser(registrationDTO);
-			userEntity.setUserId(registrationEntity.getRegisteredUser());
-			this.userRepository.save(userEntity);
-			log.info("User has been updated: userId [{}]", userEntity.getUserId());
-			if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())){
-				this.fieldRepository.deleteByFieldOwner(userEntity);
-				this.createFields(registrationDTO, userEntity);
-			}
-			log.info("Update registration");
-			registrationEntity.setStarted(registrationEntity.getStarted());
-			registrationEntity.setEnded(registrationEntity.getEnded());
-			registrationEntity.setUnfinished(registrationDTO.isUnfinished());
-			this.registrationRepository.save(registrationEntity);
-			log.info("Registration has been updated: registration id [{}]", registrationEntity.getId());
-			registrationDTO.getData().setUserId(userEntity.getUserId());
-			return registrationDTO;
-		} else {
-			throw new NotFoundException("Registration not found");
+	private RegistrationDTO createRegistration(RegistrationDTO registrationDTO) {
+		log.info("Create producer and their fields");
+		String userId = UUID.randomUUID().toString();
+		UserEntity userEntity = ProducerMapper.toUser(registrationDTO);
+		userEntity.setUserId(userId);
+		this.userRepository.save(userEntity);
+		UserProfileEntity userProfileEntity = UserProfileEntity.builder()
+				.userId(userId)
+				.profile(this.profileService.getProfileByUserType(UserTypeConstant.PRODUCER))
+				.build();
+		this.userProfileRepository.save(userProfileEntity);
+		log.info("Producer has been created: producerId [{}]", userEntity.getUserId());
+		log.info("Create producer's fields");
+		if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())) {
+			this.createFields(registrationDTO, userEntity);
 		}
 		
+		log.info("Create registration");
+		RegistrationEntity registrationEntity = RegistrationMapper.toRegistrationEntity(registrationDTO, userEntity.getUserId());
+		this.registrationRepository.save(registrationEntity);
+		log.info("Registration has been created: registration id [{}]", registrationEntity.getId());
+		registrationDTO.getData().setUserId(userEntity.getUserId());
+		return registrationDTO;
+	}
+	
+	private RegistrationDTO updateRegistration(RegistrationDTO registrationDTO, RegistrationEntity existingRegistrationEntity) {
+		UserEntity userEntity = ProducerMapper.toUser(registrationDTO);
+		userEntity.setUserId(existingRegistrationEntity.getRegisteredUser());
+		this.userRepository.save(userEntity);
+		log.info("User has been updated: userId [{}]", userEntity.getUserId());
+		if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())){
+			this.fieldRepository.deleteByFieldOwner(userEntity);
+			this.createFields(registrationDTO, userEntity);
+		}
+		log.info("Update registration");
+		existingRegistrationEntity.setStarted(registrationDTO.getStarted());
+		existingRegistrationEntity.setEnded(registrationDTO.getEnded());
+		existingRegistrationEntity.setUnfinished(registrationDTO.isUnfinished());
+		this.registrationRepository.save(existingRegistrationEntity);
+		log.info("Registration has been updated: registration id [{}]", existingRegistrationEntity.getId());
+		registrationDTO.getData().setUserId(userEntity.getUserId());
+		return registrationDTO;
 	}
 	
 	private void createFields(RegistrationDTO registrationDTO, UserEntity userEntity) {
@@ -99,4 +98,5 @@ public class RegistrationService {
 		this.fieldRepository.saveAll(fieldEntities);
 		log.info("Producer producerId [{}] has {} fields", userEntity.getUserId(), fieldEntities.size());
 	}
+
 }

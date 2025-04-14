@@ -44,7 +44,7 @@ public class UserService {
 		userEntity.setCreated(LocalDateTime.now());
 		this.userRepository.save(userEntity);
 		UserProfileEntity userProfileEntity = UserProfileEntity.builder()
-				.user(userEntity)
+				.userId(userDTO.getUserId())
 				.profile(this.profileService.getProfileByUserType(userType))
 				.build();
 		this.userProfileRepository.save(userProfileEntity);
