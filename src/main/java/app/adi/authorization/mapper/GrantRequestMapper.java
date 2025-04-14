@@ -38,4 +38,16 @@ public class GrantRequestMapper {
 						.build())
 				.build();
 	}
+	
+	public static GrantRequestMobileDTO toGrantRequestMobileDTO(GrantRequestEntity entity) {
+		return GrantRequestMobileDTO.builder()
+				.id(entity.getId())
+				.campaignId(entity.getCampaignId())
+				.userId(entity.getUserId())
+				.fieldArea(entity.getRequestData().getFieldArea())
+				.claimedFertilizers(entity.getRequestData().getClaimedFertilizers())
+				.claimedFields(entity.getRequestData().getClaimedFields())
+				.date(entity.getRequestDate())
+				.build();
+	}
 }

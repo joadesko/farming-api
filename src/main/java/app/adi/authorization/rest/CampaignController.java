@@ -75,4 +75,9 @@ public class CampaignController {
 		
 	}
 	
+	@GetMapping("/campaigns/all")
+	public ResponseEntity<List<BaseCampaignDTO>> retrieveAllCampaigns() {
+		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getAllCampaigns());
+	}
+	
 }

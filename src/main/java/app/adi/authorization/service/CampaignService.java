@@ -54,6 +54,11 @@ public class CampaignService {
 		List<CampaignEntity> campaignEntities = this.campaignRepository.findCampaignEntitiesByEndedOnIsNull();
 		return campaignEntities.stream().map(CampaignMapper::toBaseCampaignDTO).toList();
 	}
+	public List<BaseCampaignDTO> getAllCampaigns() {
+		log.info("Retrieve all campaigns for mobile needs");
+		List<CampaignEntity> campaignEntities = this.campaignRepository.findAll();
+		return campaignEntities.stream().map(CampaignMapper::toBaseCampaignDTO).toList();
+	}
 	
 	public CampaignDTO updateCampaign(Integer campaignId, CampaignDTO campaignDTO)  {
 		CampaignEntity campaign = this.campaignRepository.findById(campaignId)

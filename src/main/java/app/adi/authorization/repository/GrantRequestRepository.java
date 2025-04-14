@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity, String> {
 	@Query(value = "SELECT new app.adi.authorization.dto.SubmissionDTO(grq.id, grq.campaignId, "
@@ -41,6 +43,8 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 			+ "WHERE grq.campaignId = :campaignId "
 			+ "AND grp.approvalData IS NULL OR grp.reason IS NULL")
 	Page<SubmissionDTO> retrieveRejectSubmissions(Integer campaignId, Pageable pageable);
+	
+	List<GrantRequestEntity> findByUserId(String userId);
 }
 
 
