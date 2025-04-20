@@ -6,7 +6,7 @@ adi:
     jwt-token-header: Authorization
     jwt-token-issuer: ${TOKEN_ISSUER}
 
-  grant-response-key: ${GRANT_RESPONSE_KEY}
+  grant-response-secret: ${GRANT_RESPONSE_SECRET}
 
 logging:
   level.web: INFO
