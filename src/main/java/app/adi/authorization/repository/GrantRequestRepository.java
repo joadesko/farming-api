@@ -34,7 +34,7 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 			+ "JOIN GrantResponseEntity grp ON grq.id = grp.grantRequestId "
 			+ "JOIN UserEntity usr ON grq.userId = usr.userId "
 			+ "WHERE grq.campaignId = :campaignId "
-			+ "AND grp.approvalData IS NULL OR grp.reason IS NULL "
+			+ "AND grp.approvalData IS NULL "
 			+ "ORDER BY usr.firstName, usr.lastName")
 	Page<SubmissionDTO> retrieveRejectSubmissions(Integer campaignId, Pageable pageable);
 	
