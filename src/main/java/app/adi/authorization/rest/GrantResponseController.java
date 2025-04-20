@@ -14,6 +14,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Slf4j
 @AllArgsConstructor
@@ -39,5 +41,9 @@ public class GrantResponseController {
 	@GetMapping("/grant-response/{grantRequestId}")
 	public ResponseEntity<GrantResponseMobileDTO> retrieveGrantRequestResponse(@PathVariable String grantRequestId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.grantResponseService.retrieveGrantRequestResponse(grantRequestId));
+	}
+	@GetMapping("/grant-response")
+	public ResponseEntity<List<GrantResponseMobileDTO>> retrieveGrantRequestResponses() {
+		return ResponseEntity.status(HttpStatus.OK).body(this.grantResponseService.retrieveAllGrantResponses());
 	}
 }

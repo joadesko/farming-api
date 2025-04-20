@@ -1,10 +1,7 @@
 package app.adi.authorization.service;
 
 import app.adi.authorization.constant.GrantRequestResponseConstant;
-import app.adi.authorization.dto.GrantResponseDTO;
-import app.adi.authorization.dto.GrantResponseMobileDTO;
-import app.adi.authorization.dto.GrantedFertilizerDTO;
-import app.adi.authorization.dto.MessageResponseDTO;
+import app.adi.authorization.dto.*;
 import app.adi.authorization.entity.GrantResponseEntity;
 import app.adi.authorization.mapper.GrantResponseMapper;
 import app.adi.authorization.repository.GrantResponseRepository;
@@ -13,6 +10,8 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -72,5 +71,13 @@ public class GrantResponseService {
 				.claims(claims)
 				.signWith(key)
 				.compact();
+	}
+	
+	public List<GrantResponseMobileDTO> retrieveAllGrantResponses() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
+		log.info("Retrieve all grant responses for user [{}]", accountDTO.getUserId());
+		var responseEntities = this.grantResponseRepository.retrieveAllUserGrantResponses(accountDTO.getUserId());
+		return responseEntities.stream().map(GrantResponseMapper::toGrantResponseMobileDTO).toList();
 	}
 }
