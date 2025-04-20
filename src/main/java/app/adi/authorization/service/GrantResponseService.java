@@ -59,8 +59,8 @@ public class GrantResponseService {
 		}
 		SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(this.grantResponseKey));
 		Map<String, Object> claims = new HashMap<>();
-		claims.put(CIN, grantRequestMobileDTO.getId());
-		claims.put(USER_ID, grantRequestMobileDTO.getId());
+		claims.put(CIN, grantRequestMobileDTO.getProducerCin());
+		claims.put(USER_ID, grantRequestMobileDTO.getProducerId());
 		claims.put(GRANTED, grantRequestResponse);
 		for (GrantedFertilizerDTO fertilizer : fertilizers) {
 			claims.put(String.valueOf(fertilizer.getFertilizerType()), fertilizer.getGrantedQuantity());
