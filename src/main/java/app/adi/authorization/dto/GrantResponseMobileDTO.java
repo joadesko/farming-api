@@ -21,4 +21,5 @@ public class GrantResponseMobileDTO {
 	private String reason;
 	private String hash;
 	private String grantRequestId;
+	private Integer campaignId;
 }

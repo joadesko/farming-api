@@ -77,7 +77,6 @@ public class GrantResponseService {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
 		log.info("Retrieve all grant responses for user [{}]", accountDTO.getUserId());
-		var responseEntities = this.grantResponseRepository.retrieveAllUserGrantResponses(accountDTO.getUserId());
-		return responseEntities.stream().map(GrantResponseMapper::toGrantResponseMobileDTO).toList();
+		return this.grantResponseRepository.retrieveAllUserGrantResponses(accountDTO.getUserId());
 	}
 }
