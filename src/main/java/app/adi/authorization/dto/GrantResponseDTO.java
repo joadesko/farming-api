@@ -12,7 +12,8 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 public class GrantResponseDTO extends GrantResponseMobileDTO {
-	private String userId;
-	private String userCin;
-	private String userFullName;
+	private String producerId;
+	private String producerCin;
+	private String producerFullName;
+	
 }

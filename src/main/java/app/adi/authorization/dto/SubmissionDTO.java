@@ -1,34 +1,30 @@
 package app.adi.authorization.dto;
 
-import lombok.AllArgsConstructor;
+import app.adi.authorization.entity.GrantRequestEntity;
+import app.adi.authorization.entity.GrantResponseEntity;
+import app.adi.authorization.entity.UserEntity;
+import app.adi.authorization.mapper.GrantRequestMapper;
+import app.adi.authorization.mapper.GrantResponseMapper;
+import app.adi.authorization.mapper.UserMapper;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
 public class SubmissionDTO {
-	private String grantRequestId;
-	private Integer campaignId;
-	private String userId;
-	private LocalDateTime grantRequestDate;
-	private RequestDataDTO requestDataDTO;
-	private String grantResponseId;
-	private LocalDateTime approvalDate;
-	private String processedBy;
-	private GrantApprovalDTO approvalData;
-	private String reason;
-	private String firstName;
-	private String middleName;
-	private String lastName;
-	private LocalDate dateOfBirth;
-	private String placeOfBirth;
-	private String cni;
-	private ContactDTO contact;
-	private AddressDTO address;
+	private final GrantRequestDTO grantRequest;
+	private final UserDTO producer;
+	private final GrantResponseDTO grantResponse;
+	
+	public SubmissionDTO(GrantRequestEntity grantRequestEntity, UserEntity userEntity, GrantResponseEntity grantResponseEntity) {
+		this.producer = UserMapper.toUserDTO(userEntity);
+		if (grantResponseEntity != null) {
+			this.grantResponse = GrantResponseMapper.toGrantResponseDTO(grantResponseEntity);
+			
+		}
+		else {
+			this.grantResponse = new GrantResponseDTO();
+		}
+		this.grantRequest = GrantRequestMapper.toGrantRequestDTO(grantRequestEntity);
+		
+	}
+	
 }

@@ -72,7 +72,7 @@ public class UserService {
 		return new PagedResults<>(agents.getTotalElements(), agents.stream().toList());
 	}
 	
-	public PagedResults<UserDTO> getControllers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+	public PagedResults<UserDTO> getSuppliers(UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
 		Page<UserDTO> agents = this.userRepository.getAllUserByProfileCode(ProfileCodeConstant.CONTROLLER,
 				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
 		
@@ -101,6 +101,10 @@ public class UserService {
 		log.info("Get user with id [{}]", userId);
 		UserEntity userEntity = this.userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
 		return UserMapper.toUserDTO(userEntity);
+	}
+	
+	public List<UserDTO> getAllSuppliersForSubmission() {
+		return this.userRepository.getAllSuppliers(ProfileCodeConstant.CONTROLLER);
 	}
 	
 }

@@ -18,6 +18,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Slf4j
 @AllArgsConstructor
@@ -70,7 +72,7 @@ public class UserController {
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
 		log.info("Retrieving all controllers [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
-		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getControllers(sortColumn, order, pageIndex, pageSize));
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getSuppliers(sortColumn, order, pageIndex, pageSize));
 	}
 	@GetMapping("/producers/{producerId}")
 	public ResponseEntity<ProducerDTO> retrieveProducer(@PathVariable String producerId) {
@@ -80,6 +82,11 @@ public class UserController {
 	@GetMapping("/users/{userId}")
 	public ResponseEntity<UserDTO> retrieveUser(@PathVariable String userId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getUser(userId));
+	}
+	
+	@GetMapping("/submissions/suppliers")
+	public ResponseEntity<List<UserDTO>> retrieveAllSuppliers(){
+		return ResponseEntity.status(HttpStatus.OK).body(this.userService.getAllSuppliersForSubmission());
 	}
 	
 }

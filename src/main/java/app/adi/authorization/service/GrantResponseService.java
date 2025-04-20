@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Service
@@ -28,7 +29,7 @@ public class GrantResponseService {
 	private final String grantResponseKey;
 	
 	public GrantResponseService(GrantResponseRepository grantResponseRepository,
-			@Value("${adi.grant-response-secret") String grantResponseKey) {
+			@Value("${adi.grant-response-secret}") String grantResponseKey) {
 		this.grantResponseRepository = grantResponseRepository;
 		this.grantResponseKey = grantResponseKey;
 	}
@@ -36,6 +37,7 @@ public class GrantResponseService {
 	public MessageResponseDTO saveGrantRequestResponse(GrantResponseDTO grantResponseDTO) {
 		String grantRequestResponseId = UUID.randomUUID().toString();
 		grantResponseDTO.setId(grantRequestResponseId);
+		grantResponseDTO.setDate(LocalDateTime.now());
 		log.info("Save Grant request response grantRequestResponseId : [{}]", grantResponseDTO.getId());
 		GrantResponseEntity grantResponseEntity = GrantResponseMapper.toGrantResponseEntity(grantResponseDTO);
 		grantResponseEntity.setHash(this.buildGrantRequestResponseHash(grantResponseDTO));
@@ -66,7 +68,7 @@ public class GrantResponseService {
 		}
 		
 		return Jwts.builder()
-				.subject(grantRequestMobileDTO.getUserFullName())
+				.subject(grantRequestMobileDTO.getProducerFullName())
 				.claims(claims)
 				.signWith(key)
 				.compact();

@@ -4,6 +4,7 @@ import app.adi.authorization.dto.GrantResponseDTO;
 import app.adi.authorization.dto.GrantResponseMobileDTO;
 import app.adi.authorization.dto.MessageResponseDTO;
 import app.adi.authorization.service.GrantResponseService;
+import app.adi.authorization.validation.GrantRequestValidator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping
 public class GrantResponseController {
 	private final GrantResponseService grantResponseService;
+	private final GrantRequestValidator grantRequestValidator;
 	@Operation(
 			summary = "Grant request  response for campaign",
 			description = "This operation saves response for grant request",
@@ -30,6 +32,7 @@ public class GrantResponseController {
 	)
 	@PostMapping("/grant-response")
 	public ResponseEntity<MessageResponseDTO> saveGrantRequestResponse(@RequestBody GrantResponseDTO dto) {
+		this.grantRequestValidator.validateGrantRequestResponse(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.grantResponseService.saveGrantRequestResponse(dto));
 	}
 	

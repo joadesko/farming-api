@@ -9,7 +9,8 @@ public enum ValidationError {
 	CAMPAIGN_DATE_NOT_VALID("CAMP00002", "La date de fin de campagne ne pas être antérieure à la date de début campagne de fin de campagne."),
 	LOGIN_DATA_NOT_VALID("LOG0001", "Les données de connexion sont invalides"),
 	ACCOUNT_NOT_FOUND("ACCOUNT002", "Le compte n'existe pas."),
-	ACCOUNT_ALREADY_ACTIVATED("ACCOUNT003", "Compte déjà activé.");
+	ACCOUNT_ALREADY_ACTIVATED("ACCOUNT003", "Compte déjà activé."),
+	REQUEST_ALREADY_STUDY("REQ00001", "La demande a été dèjà traitée");
 	
 	private final String code;
 	private final String defaultMessage;

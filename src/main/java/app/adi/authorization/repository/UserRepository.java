@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -31,4 +32,12 @@ public interface UserRepository extends JpaRepository<UserEntity, String> {
 					"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
 					"WHERE p.profileCode = 'PRODUCER'")
 	Page<UserEntity> getAllProducersAndTheirFields(Pageable pageable);
+	
+	@Query(value =
+			"SELECT new app.adi.authorization.dto.UserDTO(us.userId, us.firstName, us.middleName, us.lastName, us.dateOfBirth, us.placeOfBirth, us.cni, " +
+					"us.contact, us.address, us.created, us.createdBy, us.updatedBy, us.lastModified, us.organizationId ) FROM UserEntity us " +
+					"JOIN UserProfileEntity usp ON us.userId = usp.userId " +
+					"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
+					"WHERE p.profileCode = :profileCode")
+	List<UserDTO> getAllSuppliers(String profileCode);
 }
