@@ -24,6 +24,7 @@ public class GrantResponseService {
 	public static final String GRANTED = "granted";
 	public static final String USER_ID = "userId";
 	public static final String CIN = "cin";
+	public static final String FERTILIZERS = "fertilizers";
 	private final GrantResponseRepository grantResponseRepository;
 	private final String grantResponseKey;
 	
@@ -62,9 +63,10 @@ public class GrantResponseService {
 		claims.put(CIN, grantRequestMobileDTO.getProducerCin());
 		claims.put(USER_ID, grantRequestMobileDTO.getProducerId());
 		claims.put(GRANTED, grantRequestResponse);
-		for (GrantedFertilizerDTO fertilizer : fertilizers) {
+		claims.put(FERTILIZERS, fertilizers);
+		/*for (GrantedFertilizerDTO fertilizer : fertilizers) {
 			claims.put(String.valueOf(fertilizer.getFertilizerType()), fertilizer.getGrantedQuantity());
-		}
+		}*/
 		
 		return Jwts.builder()
 				.subject(grantRequestMobileDTO.getProducerFullName())

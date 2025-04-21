@@ -27,5 +27,7 @@ public class GrantResponseEntity {
 	private String reason;
 	private String hash;
 	private String grantRequestId;
+	private boolean provided;
+	
 	
 }

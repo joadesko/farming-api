@@ -10,6 +10,7 @@ public enum ValidationError {
 	LOGIN_DATA_NOT_VALID("LOG0001", "Les données de connexion sont invalides"),
 	ACCOUNT_NOT_FOUND("ACCOUNT002", "Le compte n'existe pas."),
 	ACCOUNT_ALREADY_ACTIVATED("ACCOUNT003", "Compte déjà activé."),
+	REQUEST_ALREADY_SUBMITTED("REQ_ALREADY_SUBMITTED", "La demande en cours de traitement ou déjà validée"),
 	REQUEST_ALREADY_STUDY("REQ00001", "La demande a été dèjà traitée");
 	
 	private final String code;

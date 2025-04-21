@@ -1,0 +1,112 @@
+databaseChangeLog:
+  - logicalFilePath: 0006-db.changelog.yaml
+  - changeSet:
+      id: 1705804800005-1
+      author: ADI
+      changes:
+        - addColumn:
+            tableName: grant_request
+            columns:
+              - column:
+                  name: validated
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+
+      rollback:
+        - dropColumn:
+            tableName: grant_request
+            columnName: validated
+
+  - changeSet:
+      id: 1705804800005-2
+      author: ADI
+      changes:
+        - addColumn:
+            tableName: grant_response
+            columns:
+              - column:
+                  name: provided
+                  type: BOOLEAN
+      rollback:
+        - dropColumn:
+            tableName: grant_response
+            columnName: provided
+  - changeSet:
+      id: 1705804800005-3
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: BIGINT
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            minValue: 1
+            sequenceName: grant_provided_archived_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: grant_provided_archived_id
+  - changeSet:
+      id: 1705804800005-4
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: grant_provided_archived_key
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: grant_response_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: grant_request_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: provider_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: producer_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: producer_full_name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: provided_date
+                  type: TIMESTAMP
+              - column:
+                  constraints:
+                    nullable: false
+                  name: latitude
+                  type: float8
+              - column:
+                  constraints:
+                    nullable: false
+                  name: longitude
+                  type: float8
+            tableName: grant_provided_archived
+      rollback:
+        - dropTable:
+            tableName: grant_provided_archived
+  - changeSet:
+      id: 1705804800005-5
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.3.0
