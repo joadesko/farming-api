@@ -2,8 +2,11 @@ package app.adi.authorization.service;
 
 import app.adi.authorization.constant.GrantRequestResponseConstant;
 import app.adi.authorization.dto.*;
+import app.adi.authorization.entity.GrantRequestEntity;
 import app.adi.authorization.entity.GrantResponseEntity;
+import app.adi.authorization.exception.NotFoundException;
 import app.adi.authorization.mapper.GrantResponseMapper;
+import app.adi.authorization.repository.GrantRequestRepository;
 import app.adi.authorization.repository.GrantResponseRepository;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -21,20 +24,21 @@ import java.util.*;
 @Service
 @Slf4j
 public class GrantResponseService {
-	public static final String GRANTED = "granted";
-	public static final String USER_ID = "userId";
-	public static final String CIN = "cin";
-	public static final String FERTILIZERS = "fertilizers";
+	public static final String GRANTED = "g";
+	public static final String USER_ID = "u";
+	public static final String CIN = "c";
 	private final GrantResponseRepository grantResponseRepository;
+	private final GrantRequestRepository grantRequestRepository;
 	private final String grantResponseKey;
 	
-	public GrantResponseService(GrantResponseRepository grantResponseRepository,
-			@Value("${adi.grant-response-secret}") String grantResponseKey) {
+	public GrantResponseService(GrantResponseRepository grantResponseRepository, GrantRequestRepository grantRequestRepository, @Value("${adi.grant-response-secret}") String grantResponseKey) {
 		this.grantResponseRepository = grantResponseRepository;
+		this.grantRequestRepository = grantRequestRepository;
 		this.grantResponseKey = grantResponseKey;
 	}
 	
 	public MessageResponseDTO saveGrantRequestResponse(GrantResponseDTO grantResponseDTO) {
+		GrantRequestEntity grantRequestEntity = this.grantRequestRepository.findById(grantResponseDTO.getGrantRequestId()).orElseThrow(() -> new NotFoundException("Grant Request not found"));
 		String grantRequestResponseId = UUID.randomUUID().toString();
 		grantResponseDTO.setId(grantRequestResponseId);
 		grantResponseDTO.setDate(LocalDateTime.now());
@@ -42,17 +46,20 @@ public class GrantResponseService {
 		GrantResponseEntity grantResponseEntity = GrantResponseMapper.toGrantResponseEntity(grantResponseDTO);
 		grantResponseEntity.setHash(this.buildGrantRequestResponseHash(grantResponseDTO));
 		this.grantResponseRepository.save(grantResponseEntity);
+		log.info("Set validated value in grantRequest entity");
+		grantRequestEntity.setValidated(grantResponseDTO.getApproval() != null);
+		this.grantRequestRepository.save(grantRequestEntity);
 		return new MessageResponseDTO("Grant request response successful saved!");
 	}
 	
-	public GrantResponseMobileDTO retrieveGrantRequestResponse(String  grantRequestId) {
+	public GrantResponseMobileDTO retrieveGrantRequestResponse(String grantRequestId) {
 		log.info("Retrieve grant response with grantRequestId [{}]", grantRequestId);
 		Optional<GrantResponseEntity> grantResponseEntity = this.grantResponseRepository.findByGrantRequestId(grantRequestId);
 		return grantResponseEntity.map(GrantResponseMapper::toGrantResponseMobileDTO).orElse(null);
 	}
 	
 	private String buildGrantRequestResponseHash(GrantResponseDTO grantRequestMobileDTO) {
-		String grantRequestResponse = GrantRequestResponseConstant.NO;
+		Integer grantRequestResponse = GrantRequestResponseConstant.NO;
 		Set<GrantedFertilizerDTO> fertilizers = Set.of();
 		if (grantRequestMobileDTO.getApproval() != null) {
 			grantRequestResponse = GrantRequestResponseConstant.YES;
@@ -63,16 +70,11 @@ public class GrantResponseService {
 		claims.put(CIN, grantRequestMobileDTO.getProducerCin());
 		claims.put(USER_ID, grantRequestMobileDTO.getProducerId());
 		claims.put(GRANTED, grantRequestResponse);
-		claims.put(FERTILIZERS, fertilizers);
-		/*for (GrantedFertilizerDTO fertilizer : fertilizers) {
+		for (GrantedFertilizerDTO fertilizer : fertilizers) {
 			claims.put(String.valueOf(fertilizer.getFertilizerType()), fertilizer.getGrantedQuantity());
-		}*/
+		}
 		
-		return Jwts.builder()
-				.subject(grantRequestMobileDTO.getProducerFullName())
-				.claims(claims)
-				.signWith(key)
-				.compact();
+		return Jwts.builder().subject(grantRequestMobileDTO.getProducerFullName()).claims(claims).signWith(key).compact();
 	}
 	
 	public List<GrantResponseMobileDTO> retrieveAllGrantResponses() {

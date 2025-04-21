@@ -18,6 +18,7 @@ public class SubmissionDTO {
 		this.producer = UserMapper.toUserDTO(userEntity);
 		if (grantResponseEntity != null) {
 			this.grantResponse = GrantResponseMapper.toGrantResponseDTO(grantResponseEntity);
+			this.grantResponse.setCampaignId(grantRequestEntity.getCampaignId());
 			
 		}
 		else {

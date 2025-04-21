@@ -25,5 +25,5 @@ public class GrantRequestEntity {
 	private LocalDateTime requestDate;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private RequestDataDTO requestData;
-	private boolean validated;
+	private Boolean validated;
 }

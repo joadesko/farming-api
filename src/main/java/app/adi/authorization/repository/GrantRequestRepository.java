@@ -9,7 +9,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity, String> {
@@ -48,7 +47,7 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 			+ "WHERE grq.id = :submissionId")
 	SubmissionDTO retrieveSubmission(String submissionId);
 	
-	Optional<GrantRequestEntity> findByCampaignIdAndUserId(Integer campaignId, String userId);
+	List<GrantRequestEntity> findByCampaignIdAndUserIdAndValidatedIsTrueOrValidatedIsNull(Integer campaignId, String userId);
 }
 
 

@@ -10,8 +10,6 @@ databaseChangeLog:
               - column:
                   name: validated
                   type: BOOLEAN
-                  defaultValueBoolean: false
-
       rollback:
         - dropColumn:
             tableName: grant_request
