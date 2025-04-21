@@ -14,7 +14,7 @@ public interface GrantResponseRepository extends JpaRepository<GrantResponseEnti
 	Optional<GrantResponseEntity> findByGrantRequestId(String grantRequestId);
 	
 	@Query(value = "SELECT new app.adi.authorization.dto.GrantResponseMobileDTO(gr.id, gr.approvalDate, gr.processedBy, gr.approvalData, gr.reason, "
-			+ "gr.hash, grq.id, grq.campaignId) "
+			+ "gr.hash, grq.id, grq.campaignId, gr.provided) "
 			+ "FROM GrantResponseEntity gr "
 			+ "JOIN GrantRequestEntity  grq ON gr.grantRequestId = grq.id "
 			+ "WHERE grq.userId = :userId")
