@@ -25,7 +25,7 @@ import java.util.*;
 @Slf4j
 public class GrantResponseService {
 	public static final String GRANTED = "g";
-	public static final String USER_ID = "u";
+	public static final String GRANT_RESPONSE_ID = "r";
 	public static final String CIN = "c";
 	private final GrantResponseRepository grantResponseRepository;
 	private final GrantRequestRepository grantRequestRepository;
@@ -68,7 +68,7 @@ public class GrantResponseService {
 		SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(this.grantResponseKey));
 		Map<String, Object> claims = new HashMap<>();
 		claims.put(CIN, grantRequestMobileDTO.getProducerCin());
-		claims.put(USER_ID, grantRequestMobileDTO.getProducerId());
+		claims.put(GRANT_RESPONSE_ID, grantRequestMobileDTO.getId());
 		claims.put(GRANTED, grantRequestResponse);
 		for (GrantedFertilizerDTO fertilizer : fertilizers) {
 			claims.put(String.valueOf(fertilizer.getFertilizerType()), fertilizer.getGrantedQuantity());
