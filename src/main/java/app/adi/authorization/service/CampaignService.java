@@ -20,6 +20,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.springframework.data.domain.Sort.Direction.ASC;
@@ -70,11 +71,14 @@ public class CampaignService {
 		List<GrantResponseMobileDTO> responses = this.retrieveAllGrantResponses();
 		
 		
-		return campaignsData.stream().peek(mobileCampaignDTO -> {
-			requests.stream().filter(request -> request.getCampaignId().equals(mobileCampaignDTO.getCampaignId())).findFirst().ifPresent(mobileCampaignDTO::setRequest);
-			receipts.stream().filter(receipt -> receipt.getCampaignId().equals(mobileCampaignDTO.getCampaignId())).findFirst().ifPresent(mobileCampaignDTO::setReceipt);
-			responses.stream().filter(response -> response.getCampaignId().equals(mobileCampaignDTO.getCampaignId())).findFirst().ifPresent(mobileCampaignDTO::setResponse);
-		}).toList();
+		List<MobileCampaignDTO> list = new ArrayList<>();
+		for (MobileCampaignDTO campaignsDatum : campaignsData) {
+			requests.stream().filter(request -> request.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setRequest);
+			receipts.stream().filter(receipt -> receipt.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setReceipt);
+			responses.stream().filter(response -> response.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setResponse);
+			list.add(campaignsDatum);
+		}
+		return list;
 	}
 	
 	public CampaignDTO updateCampaign(Integer campaignId, CampaignDTO campaignDTO)  {
