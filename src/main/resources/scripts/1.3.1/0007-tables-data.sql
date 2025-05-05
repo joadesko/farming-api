@@ -20,7 +20,7 @@ INSERT INTO fertilizer(id, name, type, unit) VALUES (nextval('fertilizer_id'), '
 
 -- crop data
 INSERT INTO crop(id, name, type) VALUES (nextval('crop_id'), 'Patate', 100);
-INSERT INTO crop(id, name, type) VALUES (nextval('crop_id'), 'OINION', 101);
+INSERT INTO crop(id, name, type) VALUES (nextval('crop_id'), 'OIGNON', 101);
 INSERT INTO crop(id, name, type) VALUES (nextval('crop_id'), 'Patate douce', 102);
 INSERT INTO crop(id, name, type) VALUES (nextval('crop_id'), 'Carotte', 103);
 INSERT INTO crop(id, name, type) VALUES (nextval('crop_id'), 'Manioc', 104);
