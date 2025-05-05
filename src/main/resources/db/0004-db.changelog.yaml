@@ -422,92 +422,6 @@ databaseChangeLog:
       id: 1705804800003-18
       author: ADI
       changes:
-        - createSequence:
-            cacheSize: 1
-            cycle: false
-            dataType: INTEGER
-            incrementBy: 1
-            maxValue: 2147483647
-            minValue: 1
-            sequenceName: office_id
-            startValue: 1
-      rollback:
-        - dropSequence:
-            sequenceName: office_id
-  - changeSet:
-      id: 1705804800003-19
-      author: ADI
-      changes:
-        - createTable:
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                    primaryKeyName: office_primary_key
-                  name: office_id
-                  type: INTEGER
-              - column:
-                  constraints:
-                    nullable: false
-                  name: office_name
-                  type: VARCHAR
-              - column:
-                  name: address
-                  type: JSONB
-            tableName: office
-      rollback:
-        - dropTable:
-            tableName: office
-
-  - changeSet:
-      id: 1705804800003-20
-      author: ADI
-      changes:
-        - createSequence:
-            cacheSize: 1
-            cycle: false
-            dataType: INTEGER
-            incrementBy: 1
-            maxValue: 2147483647
-            minValue: 1
-            sequenceName: payment_method_id
-            startValue: 1
-      rollback:
-        - dropSequence:
-            sequenceName: payment_method_id
-  - changeSet:
-      id: 1705804800003-21
-      author: ADI
-      changes:
-        - createTable:
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                    primaryKeyName: payment_method_primary_key
-                  name: payment_method_id
-                  type: INTEGER
-              - column:
-                  constraints:
-                    nullable: false
-                  name: payment_method_name
-                  type: VARCHAR
-              - column:
-                  constraints:
-                    nullable: false
-                  name: payment_method_reference
-                  type: VARCHAR
-            tableName: payment_method
-      rollback:
-        - dropTable:
-            tableName: payment_method
-
-  - changeSet:
-      id: 1705804800003-22
-      author: ADI
-      changes:
         - addColumn:
             tableName: user_info
             columns:
@@ -520,7 +434,7 @@ databaseChangeLog:
             columnName: updated_by
 
   - changeSet:
-      id: 1705804800003-23
+      id: 1705804800003-20
       author: ADI
       changes:
         - tagDatabase:

@@ -4,6 +4,7 @@ import app.adi.authorization.constant.CampaignSortedColumn;
 import app.adi.authorization.dto.BaseCampaignDTO;
 import app.adi.authorization.dto.CampaignDTO;
 import app.adi.authorization.dto.CampaignReceiptDTO;
+import app.adi.authorization.dto.MobileCampaignDTO;
 import app.adi.authorization.pagination.Order;
 import app.adi.authorization.pagination.PagedResults;
 import app.adi.authorization.service.CampaignService;
@@ -76,8 +77,8 @@ public class CampaignController {
 	}
 	
 	@GetMapping("/campaigns/all")
-	public ResponseEntity<List<BaseCampaignDTO>> retrieveAllCampaigns() {
-		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getAllCampaigns());
+	public ResponseEntity<List<MobileCampaignDTO>> retrieveAllCampaignsAndRelativeData() {
+		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getAllCampaignsAndRelativeData());
 	}
 	
 }

@@ -5,9 +5,12 @@ import app.adi.authorization.dto.*;
 import app.adi.authorization.entity.CampaignEntity;
 import app.adi.authorization.exception.NotFoundException;
 import app.adi.authorization.mapper.CampaignMapper;
+import app.adi.authorization.mapper.GrantRequestMapper;
 import app.adi.authorization.pagination.Order;
 import app.adi.authorization.pagination.PagedResults;
 import app.adi.authorization.repository.CampaignRepository;
+import app.adi.authorization.repository.GrantRequestRepository;
+import app.adi.authorization.repository.GrantResponseRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -27,6 +30,8 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @AllArgsConstructor
 public class CampaignService {
 	private final CampaignRepository campaignRepository;
+	private final GrantRequestRepository grantRequestRepository;
+	private final GrantResponseRepository grantResponseRepository;
 	
 	public CampaignDTO createCampaign(CampaignDTO campaignDTO) {
 		CampaignEntity entity = CampaignMapper.toCampaignEntity(campaignDTO);
@@ -54,10 +59,22 @@ public class CampaignService {
 		List<CampaignEntity> campaignEntities = this.campaignRepository.findCampaignEntitiesByEndedOnIsNull();
 		return campaignEntities.stream().map(CampaignMapper::toBaseCampaignDTO).toList();
 	}
-	public List<BaseCampaignDTO> getAllCampaigns() {
-		log.info("Retrieve all campaigns for mobile needs");
+	
+	public List<MobileCampaignDTO> getAllCampaignsAndRelativeData() {
+		log.info("Retrieve all campaigns  and relative data for mobile needs");
 		List<CampaignEntity> campaignEntities = this.campaignRepository.findAll();
-		return campaignEntities.stream().map(CampaignMapper::toBaseCampaignDTO).toList();
+		List<MobileCampaignDTO>  campaignsData = campaignEntities.stream().map(CampaignMapper::toMobileCampaignDTO).toList();
+		List<GrantRequestMobileDTO>  requests = this.retrieveAllGrantRequest();
+		
+		List<CampaignReceiptDTO> receipts = this.retrieveCampaignReceipts();
+		List<GrantResponseMobileDTO> responses = this.retrieveAllGrantResponses();
+		
+		
+		return campaignsData.stream().peek(mobileCampaignDTO -> {
+			requests.stream().filter(request -> request.getCampaignId().equals(mobileCampaignDTO.getCampaignId())).findFirst().ifPresent(mobileCampaignDTO::setRequest);
+			receipts.stream().filter(receipt -> receipt.getCampaignId().equals(mobileCampaignDTO.getCampaignId())).findFirst().ifPresent(mobileCampaignDTO::setReceipt);
+			responses.stream().filter(response -> response.getCampaignId().equals(mobileCampaignDTO.getCampaignId())).findFirst().ifPresent(mobileCampaignDTO::setResponse);
+		}).toList();
 	}
 	
 	public CampaignDTO updateCampaign(Integer campaignId, CampaignDTO campaignDTO)  {
@@ -71,12 +88,23 @@ public class CampaignService {
 		log.info("Campaign updated");
 		return campaignDTO;
 	}
-	
-	public List<CampaignReceiptDTO> retrieveCampaignReceipts() {
+	private AccountDTO getAccountDTO() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
-		return this.campaignRepository.retrieveCampaignsReceipts(accountDTO.getUserId());
-		
+		return ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
+	}
+	
+	private List<GrantRequestMobileDTO> retrieveAllGrantRequest() {
+		return this.grantRequestRepository.findByUserId(this.getAccountDTO().getUserId()).stream()
+				.map(GrantRequestMapper::toGrantRequestMobileDTO).toList();
+	}
+	
+
+	public List<CampaignReceiptDTO> retrieveCampaignReceipts() {
+		return this.campaignRepository.retrieveCampaignsReceipts(this.getAccountDTO().getUserId());
+	}
+	
+	private List<GrantResponseMobileDTO> retrieveAllGrantResponses() {
+		return this.grantResponseRepository.retrieveAllUserGrantResponses(this.getAccountDTO().getUserId());
 	}
 	
 }

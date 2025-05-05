@@ -7,12 +7,22 @@ import app.adi.authorization.mapper.GrantRequestMapper;
 import app.adi.authorization.mapper.GrantResponseMapper;
 import app.adi.authorization.mapper.UserMapper;
 import lombok.Getter;
+import lombok.Setter;
+
+import java.util.List;
 
 @Getter
 public class SubmissionDTO {
 	private final GrantRequestDTO grantRequest;
 	private final UserDTO producer;
 	private final GrantResponseDTO grantResponse;
+	@Setter
+	private List<UserDTO> suppliers;
+	@Setter
+	private List<CropDTO> crops;
+	@Setter
+	private List<FertilizerDTO> fertilizers;
+	
 	
 	public SubmissionDTO(GrantRequestEntity grantRequestEntity, UserEntity userEntity, GrantResponseEntity grantResponseEntity) {
 		this.producer = UserMapper.toUserDTO(userEntity);
