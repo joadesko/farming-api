@@ -1,6 +1,6 @@
 spring:
   application:
-   name: adi-authorization-service
+   name: adi-compas-service
   profiles:
     active: dev
   datasource:
@@ -12,7 +12,6 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     database: postgresql
   liquibase:
-    contexts: dev
     change-log: 'classpath:/db.changelog-master.yaml'
 
   main:

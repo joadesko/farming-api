@@ -21,36 +21,40 @@ INSERT INTO region(region_id, name, country_id) VALUES (14, 'SEDHIOU', 1);
 INSERT INTO department(department_id, name, region_id) VALUES (1, 'DAKAR', 1);
 INSERT INTO department(department_id, name, region_id) VALUES (2, 'BIGNONA', 2);
 
--- Create city
-INSERT INTO city(city_id, name, department_id) VALUES (1, 'NGOR', 1);
-INSERT INTO city(city_id, name, department_id) VALUES (2, 'BISCUITERIE', 1);
-INSERT INTO city(city_id, name, department_id) VALUES (3, 'CA.MERMOZ/ SACRE -COEUR', 1);
-INSERT INTO city(city_id, name, department_id) VALUES (4, 'CAMBERENE', 1);
-INSERT INTO city(city_id, name, department_id) VALUES (5, 'COLOBANE/FASS/GUEULE TAPEE', 1);
+-- Create municipality
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (1, 'NGOR', 1);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (2, 'BISCUITERIE', 1);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (3, 'CA.MERMOZ/ SACRE - COEUR', 1);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (4, 'CAMBERENE', 1);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (5, 'COLOBANE/FASS/GUEULE TAPEE', 1);
+
+-- Create district
+INSERT INTO district(district_id, name, municipality_id) VALUES (1, 'NGOR', 1);
+
 
 -- Fertilizer data
-INSERT INTO fertilizer(id, name, type, unit) VALUES (1, 'UREA', 101, 'kg');
-INSERT INTO fertilizer(id, name, type, unit) VALUES (2, 'NPK', 102, 'kg');
-INSERT INTO fertilizer(id, name, type, unit) VALUES (3, 'DAP', 103, 'kg');
-INSERT INTO fertilizer(id, name, type, unit) VALUES (4, 'MAP', 104, 'kg');
-INSERT INTO fertilizer(id, name, type, unit) VALUES (5, 'GREEN_FERTILIZER', 202, 'T');
-INSERT INTO fertilizer(id, name, type, unit) VALUES (6, 'ORGANIC_AMENDMENT', 202, 'T');
-INSERT INTO fertilizer(id, name, type, unit) VALUES (7, 'FOLIAR_FERTILIZER', 203, 'L');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'URÉE', 'T');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'NPK', 'T');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'DAP', 'T');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'MAP', 'T');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'Engrais Vert', 'T');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'Amendement Organique', 'T');
+INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'Engrais Foliaire', 'L');
 
 -- crop data
-INSERT INTO crop(id, name, type) VALUES (1, 'POTATO', 100);
-INSERT INTO crop(id, name, type) VALUES (2, 'OINION', 101);
-INSERT INTO crop(id, name, type) VALUES (3, 'SWEET_POTATO', 102);
-INSERT INTO crop(id, name, type) VALUES (4, 'CAROT', 103);
-INSERT INTO crop(id, name, type) VALUES (5, 'CASSAVA', 104);
-INSERT INTO crop(id, name, type) VALUES (6, 'BANANA', 105);
-INSERT INTO crop(id, name, type) VALUES (7, 'TOMATO', 106);
-INSERT INTO crop(id, name, type) VALUES (8, 'PEPPER', 107);
-INSERT INTO crop(id, name, type) VALUES (9, 'BITTER_EGGPLANT', 108);
-INSERT INTO crop(id, name, type) VALUES (10, 'SWEET_EGGPLANT', 109);
-INSERT INTO crop(id, name, type) VALUES (11, 'BELL_PEPPER', 110);
-INSERT INTO crop(id, name, type) VALUES (12, 'ZUCCHINI', 111);
-INSERT INTO crop(id, name, type) VALUES (13, 'CUCUMBER', 112);
-INSERT INTO crop(id, name, type) VALUES (14, 'CABBAGE', 113);
-INSERT INTO crop(id, name, type) VALUES (15, 'STRAWBERRY', 114);
-INSERT INTO crop(id, name, type) VALUES (16, 'OKRA', 115);
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Patate');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'OIGNON');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Patate douce');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Carotte');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Manioc');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Banane');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Tomate');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Piment');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Aubergine Amère');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Aubergine Douce');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Poivron');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Courgette');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Concombre');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Chou');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Fraise');
+INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Gombo');

@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>app.adi</groupId>
-    <artifactId>authorization-service</artifactId>
+    <artifactId>compas-service</artifactId>
     <version>1.3.1-SNAPSHOT</version>
-    <name>adi-authorization-service</name>
-    <description>adi-authorization-service</description>
+    <name>adi-compas-service</name>
+    <description>adi-compas-service</description>
     <url/>
     <licenses>
         <license/>

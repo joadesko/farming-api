@@ -1,0 +1,478 @@
+databaseChangeLog:
+  - logicalFilePath: 0001-db.changelog-root.yaml
+  - changeSet:
+      id: 1705804800000-1
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: profile_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: profile_id
+
+  - changeSet:
+      id: 705804800000-2
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: profile_primary_pkey
+                  name: profile_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: profile_code
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: profile_name
+                  type: VARCHAR
+            tableName: profile
+      rollback:
+        - dropTable:
+            tableName: profile
+
+  - changeSet:
+      id: 1705804800000-3
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: company_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: company_id
+
+  - changeSet:
+      id: 705804800000-4
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: company_primary_pkey
+                 name: id
+                 type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                     constraints:
+                       nullable: false
+                     name: registration_number
+                     type: VARCHAR
+              - column:
+                  name: contact
+                  type: JSONB
+              - column:
+                  name: address
+                  type: JSONB
+            tableName: company
+      rollback:
+        - dropTable:
+            tableName: company
+
+  - changeSet:
+      id: 1705804800000-5
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: company_service_point_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: company_service_point_id
+
+  - changeSet:
+      id: 705804800000-6
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: company_service_point_pkey
+                 name: id
+                 type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: company_id
+                  type: INTEGER
+              - column:
+                  name: contact
+                  type: JSONB
+              - column:
+                  name: address
+                  type: JSONB
+            tableName: company_service_point
+      rollback:
+        - dropTable:
+            tableName: company_service_point
+
+  - changeSet:
+      id: 1705804800000-7
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: user_primary_pkey
+                  name: user_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: first_name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: last_name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: date_of_birth
+                  type: DATE
+              - column:
+                  name: place_of_birth
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: cni
+                  type: VARCHAR
+              - column:
+                  name: contact
+                  type: JSONB
+              - column:
+                  name: address
+                  type: JSONB
+              - column:
+                  name: created_on
+                  type: TIMESTAMP
+              - column:
+                  name: created_by
+                  type: VARCHAR
+              - column:
+                  name: updated_by
+                  type: VARCHAR
+              - column:
+                  name: last_modified
+                  type: TIMESTAMP
+            tableName: user_info
+      rollback:
+        - dropTable:
+            tableName: user_info
+
+  - changeSet:
+      id: 705804800000-8
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: company_user_pkey
+                  name: user_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: company_id
+                  type: INTEGER
+            tableName: company_user
+      rollback:
+        - dropTable:
+            tableName: company_user
+
+  - changeSet:
+      id: 1705804800000-9
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: BIGINT
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            minValue: 1
+            sequenceName: account_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: account_id
+
+  - changeSet:
+      id: 705804800000-10
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: account_primary_pkey
+                  name: account_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: username
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: password
+                  type: TEXT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: account_expired
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+              - column:
+                  constraints:
+                    nullable: false
+                  name: account_locked
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+            tableName: account
+      rollback:
+        - dropTable:
+            tableName: account
+  - changeSet:
+      id: 1705804800000-11
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: BIGINT
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            minValue: 1
+            sequenceName: user_profile_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: user_profile_id
+  - changeSet:
+      id: 705804800000-12
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: user_profile_primary_pkey
+                  name: user_profile_id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: profile_id
+                  type: INTEGER
+            tableName: user_profile
+      rollback:
+        - dropTable:
+            tableName: user_profile
+
+  - changeSet:
+      id: 1705804800000-13
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: security_function_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: security_function_id
+
+  - changeSet:
+      id: 705804800000-14
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: security_function_pkey
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: role
+                  type: VARCHAR
+            tableName: security_function
+      rollback:
+        - dropTable:
+            tableName: security_function
+
+  - changeSet:
+      id: 1705804800000-15
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: agent_type_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: agent_type_id
+
+  - changeSet:
+       id: 705804800000-16
+       author: ADI
+       changes:
+         - createTable:
+             columns:
+               - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: agent_type_primary_pkey
+                  name: id
+                  type: INTEGER
+               - column:
+                   constraints:
+                     nullable: false
+                   name: name
+                   type: VARCHAR
+             tableName: agent_type
+       rollback:
+         - dropTable:
+             tableName: agent_type
+
+  - changeSet:
+
+      id: 705804800000-17
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: user_agent_pkey
+                 name: user_id
+                 type: VARCHAR
+              - column:
+                 constraints:
+                   nullable: false
+                 name: agent_type_id
+                 type: INTEGER
+            tableName: user_agent
+      rollback:
+         - dropTable:
+             tableName: user_agent
+  - changeSet:
+     id: 705804800000-18
+     author: ADI
+     changes:
+     - createTable:
+        columns:
+          - column:
+             constraints:
+               nullable: false
+               primaryKey: true
+               primaryKeyName: user_producer_pkey
+             name: user_id
+             type: VARCHAR
+        tableName: user_producer
+
+  - changeSet:
+     id: 705804800000-19
+     author: ADI
+     changes:
+       - createTable:
+           columns:
+             - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: user_profile_security_function_pkey
+                 name: user_profile_id
+                 type: BIGINT
+             - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: user_profile_security_function_pkey
+                 name: security_function_id
+                 type: INTEGER
+           tableName: user_profile_security_function
+     rollback:
+       - dropTable:
+           tableName: user_profile_security_function
