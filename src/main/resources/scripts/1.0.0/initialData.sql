@@ -37,15 +37,15 @@ INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'),
 
 
 -- Create Root user
-INSERT INTO user_info(user_id, first_name, last_name, date_of_birth, cni)
-    VALUES ('6a6697d0-d9ab-11ef-aebe-325096b39f47', 'ADI', 'COMPAS', '2025-01-10', '1-000-1234-56789');
+INSERT INTO user_info(user_id, first_name, last_name, cni)
+    VALUES ('6a6697d0-d9ab-11ef-aebe-325096b39f47', 'ADI', 'COMPAS', '1-000-1234-56789');
 
 -- Create Root user profile
-INSERT INTO user_profile(user_profile_id, user_id, profile_id) VALUES (1, '6a6697d0-d9ab-11ef-aebe-325096b39f47', 1);
+INSERT INTO user_profile(user_profile_id, user_id, profile_id) VALUES (nextval('user_profile_id'), '6a6697d0-d9ab-11ef-aebe-325096b39f47', 1);
 
 -- Create Root user account
 INSERT INTO account(account_id, username, user_id, password)
-    VALUES (1, '(+221) 77-835-17-00', '6a6697d0-d9ab-11ef-aebe-325096b39f47', '$2a$12$tlKgR8cCYYJlMYelVciOq.FZVjb2n/rT/Z9u2KdZuGIKYzHyqWtZu');
+    VALUES (nextval('account_id'), '(+221) 77-835-17-00', '6a6697d0-d9ab-11ef-aebe-325096b39f47', '$2a$12$tlKgR8cCYYJlMYelVciOq.FZVjb2n/rT/Z9u2KdZuGIKYzHyqWtZu');
 
 -- Create Root user_profile_security_function
 INSERT INTO user_profile_security_function(user_profile_id, security_function_id)

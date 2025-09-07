@@ -137,9 +137,6 @@ databaseChangeLog:
                   name: company_id
                   type: INTEGER
               - column:
-                  name: contact
-                  type: JSONB
-              - column:
                   name: address
                   type: JSONB
             tableName: company_service_point
@@ -171,8 +168,6 @@ databaseChangeLog:
                   name: last_name
                   type: VARCHAR
               - column:
-                  constraints:
-                    nullable: false
                   name: date_of_birth
                   type: DATE
               - column:

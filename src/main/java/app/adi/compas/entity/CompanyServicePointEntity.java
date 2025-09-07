@@ -1,7 +1,6 @@
 package app.adi.compas.entity;
 
 import app.adi.compas.dto.AddressDTO;
-import app.adi.compas.dto.ContactDTO;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -21,8 +20,6 @@ public class CompanyServicePointEntity {
 	private Integer id;
 	private Integer companyId;
 	private String name;
-	@JdbcTypeCode(SqlTypes.JSON)
-	private ContactDTO contact;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private AddressDTO address;
 }

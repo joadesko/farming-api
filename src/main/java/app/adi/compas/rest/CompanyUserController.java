@@ -35,23 +35,23 @@ public class CompanyUserController {
 			}
 	)
 	@PostMapping("/suppliers")
-	public ResponseEntity<UserDTO> createCompanySupplier(@RequestBody CompanyUserDTO companyUserDTO) {
+	public ResponseEntity<UserDTO> createSupplier(@RequestBody CompanyUserDTO companyUserDTO) {
 		this.userRestValidator.validateUserCni(companyUserDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.companyUserService.createSupplier(companyUserDTO));
 	}
 	@PutMapping("/suppliers/{supplierId}")
-	public ResponseEntity<UserDTO> updateCompanySupplier(@PathVariable String supplierId, @RequestBody CompanyUserDTO companyUserDTO) {
+	public ResponseEntity<UserDTO> updateSupplier(@PathVariable String supplierId, @RequestBody CompanyUserDTO companyUserDTO) {
 		this.userRestValidator.validateUserCni(companyUserDTO);
 		return ResponseEntity.status(HttpStatus.OK).body(this.companyUserService.updateSupplier(supplierId, companyUserDTO));
 	}
 	
-	@GetMapping("/{supplierId}")
-	public ResponseEntity<CompanyUserDTO> retrieveCompanySupplier(@PathVariable String supplierId) {
+	@GetMapping("/suppliers/{supplierId}")
+	public ResponseEntity<CompanyUserDTO> retrieveSupplier(@PathVariable String supplierId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.companyUserService.getSupplier(supplierId));
 	}
 	
-	@GetMapping("/suppliers")
-	public ResponseEntity<PagedResults<UserDTO>> retrieveCompanySuppliers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
+	@PutMapping("/suppliers")
+	public ResponseEntity<PagedResults<CompanyUserDTO>> retrieveCompanySuppliers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
@@ -59,5 +59,6 @@ public class CompanyUserController {
 		log.info("Retrieving all company suppliers [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
 		return ResponseEntity.status(HttpStatus.OK).body(this.companyUserService.getSuppliers(supplierCompanyCriteriaDTO, sortColumn, order, pageIndex, pageSize));
 	}
+	
 	
 }

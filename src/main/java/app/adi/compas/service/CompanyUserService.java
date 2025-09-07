@@ -4,7 +4,6 @@ import app.adi.compas.constant.ProfileCodeConstant;
 import app.adi.compas.constant.UserSortedColumn;
 import app.adi.compas.dto.CompanyUserDTO;
 import app.adi.compas.dto.SupplierCompanyCriteriaDTO;
-import app.adi.compas.dto.UserDTO;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyUserEntity;
 import app.adi.compas.entity.UserEntity;
@@ -69,8 +68,8 @@ public class CompanyUserService {
 		return this.companyUserRepository.getSupplier(supplierId);
 	}
 	
-	public PagedResults<UserDTO> getSuppliers(SupplierCompanyCriteriaDTO criteriaDTO, UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
-		Page<UserDTO> suppliers = this.companyUserRepository.getAllSuppliers(criteriaDTO.getCompanyId(),
+	public PagedResults<CompanyUserDTO> getSuppliers(SupplierCompanyCriteriaDTO criteriaDTO, UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<CompanyUserDTO> suppliers = this.companyUserRepository.getAllSuppliers(criteriaDTO.getCompanyId(),
 				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
 		return new PagedResults<>(suppliers.getTotalElements(), suppliers.stream().toList());
 	}

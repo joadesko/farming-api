@@ -31,13 +31,7 @@ public class CompanyServicePointService {
 	public CompanyServicePointDTO createServicePoint(CompanyServicePointDTO companyServicePointDTO) {
 		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyServicePointDTO.getCompanyId());
 		if (companyEntity.isPresent()) {
-			CompanyServicePointEntity entity = CompanyServicePointEntity.builder()
-					.companyId(companyServicePointDTO.getCompanyId())
-					.name(companyServicePointDTO.getName())
-					.address(companyServicePointDTO.getAddress())
-					.contact(companyServicePointDTO.getContact())
-					.build();
-			this.companyServicePointRepository.save(entity);
+			this.companyServicePointRepository.save(CompanyServicePointMapper.toEntity(companyServicePointDTO));
 			return companyServicePointDTO;
 		} else {
 			throw new NotFoundException("Company not found");
@@ -48,7 +42,6 @@ public class CompanyServicePointService {
 		if (companyEntity.isPresent()) {
 			CompanyServicePointEntity entity = this.companyServicePointRepository.findById(servicePointId).orElseThrow(() -> new NotFoundException("Company ServicePoint not found"));
 			entity.setName(companyServicePointDTO.getName());
-			entity.setContact(companyServicePointDTO.getContact());
 			entity.setAddress(companyServicePointDTO.getAddress());
 			this.companyServicePointRepository.save(entity);
 			return companyServicePointDTO;

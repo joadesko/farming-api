@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CompanyServicePointRepository extends JpaRepository<CompanyServicePointEntity, Integer> {
 	@Query(value =
-			"SELECT new app.adi.compas.dto.CompanyServicePointDTO(csp.id, csp.companyId, csp.name, csp.contact, csp.address) " +
+			"SELECT new app.adi.compas.dto.CompanyServicePointDTO(csp.id, csp.companyId, csp.name, csp.address) " +
 					"FROM CompanyServicePointEntity csp " +
 					"WHERE csp.companyId = :companyId")
 	Page<CompanyServicePointDTO> retrieveAllCompanyServicePoints(Integer companyId, Pageable pageable);

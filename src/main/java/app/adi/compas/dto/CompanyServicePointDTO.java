@@ -11,6 +11,5 @@ public class CompanyServicePointDTO {
 	private Integer servicePointId;
 	private Integer companyId;
 	private String name;
-	private ContactDTO contact;
 	private AddressDTO address;
 }

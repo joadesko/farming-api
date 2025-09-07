@@ -10,7 +10,14 @@ public class CompanyServicePointMapper {
 				.companyId(entity.getCompanyId())
 				.name(entity.getName())
 				.address(entity.getAddress())
-				.contact(entity.getContact())
+				.build();
+	}
+	public static CompanyServicePointEntity toEntity(CompanyServicePointDTO dto) {
+		return CompanyServicePointEntity.builder()
+				.id(dto.getServicePointId())
+				.companyId(dto.getCompanyId())
+				.name(dto.getName())
+				.address(dto.getAddress())
 				.build();
 	}
 }

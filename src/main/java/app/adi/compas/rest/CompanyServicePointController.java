@@ -48,7 +48,7 @@ public class CompanyServicePointController {
 	}
 	
 	
-	@GetMapping("/company-service-points")
+	@PutMapping("/company-service-points")
 	public ResponseEntity<PagedResults<CompanyServicePointDTO>> retrieveAllServicePoints(@RequestParam(value = "sortColumn", defaultValue = "NAME") CompanyServicePointSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,

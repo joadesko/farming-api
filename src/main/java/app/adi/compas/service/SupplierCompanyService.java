@@ -2,7 +2,6 @@ package app.adi.compas.service;
 
 import app.adi.compas.constant.CompanySortedColumn;
 import app.adi.compas.constant.ProfileCodeConstant;
-import app.adi.compas.dto.SupplierCompanyCriteriaDTO;
 import app.adi.compas.dto.SupplierCompanyDTO;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyUserEntity;
@@ -38,7 +37,7 @@ public class SupplierCompanyService {
 	public SupplierCompanyDTO createSupplierCompany(SupplierCompanyDTO supplierCompanyDTO) {
 		CompanyEntity companyEntity = CompanyMapper.toCompany(supplierCompanyDTO.getCompany());
 		this.companyRepository.save(companyEntity);
-		UserEntity  userEntity = this.userService.createUser(supplierCompanyDTO.getSupplierAdmin(), ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN,
+		UserEntity  userEntity = this.userService.createUser(supplierCompanyDTO.getCompanyAdmin(), ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN,
 				List.of(CREATE_SUPPLIER_ADMIN.name(), CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()));
 		CompanyUserEntity companyUserEntity = CompanyUserEntity.builder().companyId(companyEntity.getId()).userId(userEntity.getUserId()).build();
 		this.companyUserRepository.save(companyUserEntity);
@@ -47,7 +46,7 @@ public class SupplierCompanyService {
 	}
 	
 	public SupplierCompanyDTO updateSupplierCompany(Integer companyId, SupplierCompanyDTO supplierCompanyDTO) {
-		this.userService.updateUser(supplierCompanyDTO.getSupplierAdmin());
+		this.userService.updateUser(supplierCompanyDTO.getCompanyAdmin());
 		CompanyEntity companyEntity = this.companyRepository.findById(companyId)
 				.orElseThrow(() -> new NotFoundException("Company not found"));;
 		companyEntity.setName(supplierCompanyDTO.getCompany().getCompanyName());
@@ -62,11 +61,15 @@ public class SupplierCompanyService {
 		return this.companyRepository.retrieveSupplierCompany(companyId, ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name());
 	}
 	
-	public PagedResults<SupplierCompanyDTO> retrieveAllSuppliersCompanies(CompanySortedColumn sortedColumn, SupplierCompanyCriteriaDTO criteriaDTO, Order order, Integer pageIndex, Integer pageSize) {
-		Page<SupplierCompanyDTO>  suppliers = this.companyRepository.retrieveAllSuppliersCompanies(ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name(), criteriaDTO,
+	public PagedResults<SupplierCompanyDTO> retrieveAllSuppliersCompanies(CompanySortedColumn sortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<SupplierCompanyDTO>  suppliers = this.companyRepository.retrieveAllSuppliersCompanies(ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name(),
 				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortedColumn.getColumn()));
 		
 		return new PagedResults<>(suppliers.getTotalElements(), suppliers.stream().toList());
+	}
+	
+	public SupplierCompanyDTO retrieveSupplierCompany(String  userId) {
+		return this.companyRepository.retrieveCompany(userId, ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name());
 	}
 	
 }

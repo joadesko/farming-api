@@ -9,5 +9,5 @@ import lombok.*;
 @NoArgsConstructor
 public class SupplierCompanyDTO {
 	private CompanyDTO company;
-	private UserDTO supplierAdmin;
+	private UserDTO companyAdmin;
 }
