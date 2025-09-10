@@ -21,8 +21,9 @@ public class InternalUserDTO extends UserDTO implements Serializable {
 	private String profileCode;
 	private List<SecurityFunctionConstant> roles;
 	
-	public InternalUserDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, String profileCode, List<SecurityFunctionConstant> roles) {
+	public InternalUserDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, String profileCode) {
 		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified);
 		this.profileCode = profileCode;
 	}
+	
 }

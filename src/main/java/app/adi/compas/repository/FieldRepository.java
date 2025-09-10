@@ -1,11 +1,15 @@
 package app.adi.compas.repository;
 
 import app.adi.compas.entity.FieldEntity;
-import app.adi.compas.entity.UserEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Set;
+
 @Repository
 public interface FieldRepository extends JpaRepository<FieldEntity, String> {
-	void deleteByFieldOwner(UserEntity fieldOwner);
+	void deleteByProducerId(String producerId);
+	
+	Set<FieldEntity> getFieldsByProducerId(String producerId);
+	
 }

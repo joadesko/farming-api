@@ -26,8 +26,8 @@ public class RegistrationController {
 			}
 	)
 	@PostMapping("/registration")
-	public ResponseEntity<RegistrationDTO> manageRegistration(@RequestBody RegistrationDTO dto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.registrationService.manageRegistration(dto));
+	public ResponseEntity<RegistrationDTO> handleRegistration(@RequestBody RegistrationDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.registrationService.handleRegistration(dto));
 	}
 	
 }

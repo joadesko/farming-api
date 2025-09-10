@@ -22,7 +22,5 @@ public class FieldEntity {
 	private boolean verified;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private Set<PointDTO> area;
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "field_owner")
-	private UserProducerEntity fieldOwner;
+	private String producerId;
 }

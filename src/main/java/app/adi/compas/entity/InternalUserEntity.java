@@ -2,23 +2,18 @@ package app.adi.compas.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.*;
 
-import java.util.Set;
-
 @Entity
-@Table(name = "user_producer")
+@Table(name = "internal_user")
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
 @Builder
-public class UserProducerEntity {
+public class InternalUserEntity {
 	@Id
-	private String userId;
-	@OneToMany(mappedBy = "fieldOwner")
-	private Set<FieldEntity> fields;
+	private String internalUserId;
 }
 

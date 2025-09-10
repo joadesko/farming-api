@@ -5,8 +5,8 @@ import lombok.*;
 
 @Entity
 @Table(name = "security_function")
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Setter
 @Getter
 @Builder

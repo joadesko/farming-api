@@ -1,10 +1,11 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.constant.UserSortedColumn;
-import app.adi.compas.dto.*;
+import app.adi.compas.dto.InternalUserCriteriaDTO;
+import app.adi.compas.dto.InternalUserDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
-import app.adi.compas.service.UserService;
+import app.adi.compas.service.InternalUserService;
 import app.adi.compas.validation.UserRestValidator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -22,7 +23,7 @@ import org.springframework.web.bind.annotation.*;
 @AllArgsConstructor
 @Tag(name = "internal User API")
 public class InternalUserController {
-	private final UserService userService;
+	private final InternalUserService internalUserService;
 	private final UserRestValidator userRestValidator;
 	
 	@Operation(
@@ -35,28 +36,28 @@ public class InternalUserController {
 	@PostMapping("/internal-users")
 	public ResponseEntity<InternalUserDTO> createInternalUser(@RequestBody InternalUserDTO internalUserDTO) {
 		this.userRestValidator.validateUserCni(internalUserDTO);
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.createInternalUser(internalUserDTO));
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.internalUserService.createInternalUser(internalUserDTO));
 	}
 	
 	@PutMapping("/internal-users/{internalUserId}")
 	public ResponseEntity<InternalUserDTO> updateInternalUser(@PathVariable String internalUserId, @RequestBody InternalUserDTO internalUserDTO) {
 		this.userRestValidator.validateUserCni(internalUserDTO);
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.updateInternalUser(internalUserId, internalUserDTO));
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.internalUserService.updateInternalUser(internalUserId, internalUserDTO));
 	}
 	
 	@GetMapping("/internal-users/{internalUserId}")
 	public ResponseEntity<InternalUserDTO> retrieveInternalUser(@PathVariable String internalUserId) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.userService.retrieveInternalUser(internalUserId));
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.internalUserService.retrieveInternalUser(internalUserId));
 	}
 	
-	@GetMapping("/internal-users")
-	public ResponseEntity<PagedResults<UserDTO>> retrieveInternalUsers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
+	@PutMapping("/internal-users")
+	public ResponseEntity<PagedResults<InternalUserDTO>> retrieveInternalUsers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
 			@RequestBody(required = false) InternalUserCriteriaDTO internalUserCriteriaDTO) {
-		log.info("Retrieving all agents [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
-		return ResponseEntity.status(HttpStatus.OK).body(this.userService.retrieveAllInternalUsers(internalUserCriteriaDTO, sortColumn, order, pageIndex, pageSize));
+		log.info("Retrieving all internal users [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
+		return ResponseEntity.status(HttpStatus.OK).body(this.internalUserService.retrieveAllInternalUsers(internalUserCriteriaDTO, sortColumn, order, pageIndex, pageSize));
 	}
 	
 }

@@ -2,16 +2,15 @@ package app.adi.compas.mapper;
 
 import app.adi.compas.dto.FieldDTO;
 import app.adi.compas.entity.FieldEntity;
-import app.adi.compas.entity.UserProducerEntity;
 
 public class FieldMapper {
-	public static FieldEntity toField(FieldDTO fieldDTO, UserProducerEntity producerEntity) {
+	public static FieldEntity toField(FieldDTO fieldDTO, String producerId) {
 		return FieldEntity.builder()
 				.id(fieldDTO.getUuid())
 				.name(fieldDTO.getName())
 				.area(fieldDTO.getArea())
 				.verified(fieldDTO.isVerified())
-				.fieldOwner(producerEntity)
+				.producerId(producerId)
 				.build();
 	}
 	public static FieldDTO toFieldDTO(FieldEntity fieldEntity) {
