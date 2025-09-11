@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - logicalFilePath: 0007-db.changelog.yaml
+  - changeSet:
+      id: 1705804800006-1
+      author: ADI
+      changes:
+        - sqlFile:
+            path: '../scripts/1.3.2/0007-payment-method-data.sql'
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: '../scripts/1.3.2/0007-rollback-payment-method-data.sql'
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 1705804800006-2
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.3.2

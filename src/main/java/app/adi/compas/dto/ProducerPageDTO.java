@@ -12,10 +12,10 @@ public class ProducerPageDTO {
 	private String firstName;
 	private String lastName;
 	private ContactDTO contact;
-	private Long numberOfFields;
-	private Long numberOfVerifiedFields;
+	private long numberOfFields;
+	private long numberOfVerifiedFields;
 	
-	public ProducerPageDTO(String producerId, String firstName, String lastName, ContactDTO contact, Long numberOfFields, Long numberOfVerifiedFields) {
+	public ProducerPageDTO(String producerId, String firstName, String lastName, ContactDTO contact, long numberOfFields, long numberOfVerifiedFields) {
 		this.producerId = producerId;
 		this.firstName = firstName;
 		this.lastName = lastName;

@@ -55,7 +55,7 @@ public class CompanyServicePointController {
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
 			@RequestBody(required = false) SupplierCompanyCriteriaDTO supplierCompanyCriteriaDTO) {
 		log.info("Retrieving all suppliers companies [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
-		return ResponseEntity.status(HttpStatus.OK).body(this.companyServicePointService.getAllCompanyServicePoints(supplierCompanyCriteriaDTO.getCompanyId(), order, pageIndex, pageSize));
+		return ResponseEntity.status(HttpStatus.OK).body(this.companyServicePointService.getAllCompanyServicePoints(supplierCompanyCriteriaDTO, sortColumn, order, pageIndex, pageSize));
 	}
 	
 }

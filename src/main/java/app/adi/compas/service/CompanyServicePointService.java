@@ -1,6 +1,8 @@
 package app.adi.compas.service;
 
+import app.adi.compas.constant.CompanyServicePointSortedColumn;
 import app.adi.compas.dto.CompanyServicePointDTO;
+import app.adi.compas.dto.SupplierCompanyCriteriaDTO;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyServicePointEntity;
 import app.adi.compas.exception.NotFoundException;
@@ -26,7 +28,6 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 public class CompanyServicePointService {
 	private final CompanyServicePointRepository companyServicePointRepository;
 	private final CompanyRepository companyRepository;
-	private static final String SORTED_COLUMN = "name";
 	
 	public CompanyServicePointDTO createServicePoint(CompanyServicePointDTO companyServicePointDTO) {
 		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyServicePointDTO.getCompanyId());
@@ -55,9 +56,9 @@ public class CompanyServicePointService {
 		return CompanyServicePointMapper.toDTO(companyServicePointEntity);
 	}
 	
-	public PagedResults<CompanyServicePointDTO> getAllCompanyServicePoints(Integer companyId, Order order, Integer pageIndex, Integer pageSize) {
-		Page<CompanyServicePointDTO> servicePoints = this.companyServicePointRepository.retrieveAllCompanyServicePoints(companyId,
-				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, SORTED_COLUMN));
+	public PagedResults<CompanyServicePointDTO> getAllCompanyServicePoints(SupplierCompanyCriteriaDTO criteriaDTO, CompanyServicePointSortedColumn sortColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<CompanyServicePointDTO> servicePoints = this.companyServicePointRepository.retrieveAllCompanyServicePoints(criteriaDTO.getCompanyId(),
+				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortColumn.getColumn()));
 		return new PagedResults<>(servicePoints.getTotalElements(), servicePoints.stream().toList());
 	}
 	
