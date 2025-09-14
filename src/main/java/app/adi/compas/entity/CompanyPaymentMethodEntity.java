@@ -22,5 +22,6 @@ public class CompanyPaymentMethodEntity {
 	private Integer paymentMethodId;
 	private Integer companyId;
 	@JdbcTypeCode(SqlTypes.JSON)
-	private List<String> references;
+	@Column(name = "phone_numbers")
+	private List<String> phoneNumbers;
 }

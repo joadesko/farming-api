@@ -12,11 +12,12 @@ import java.util.List;
 public interface CompanyPaymentMethodRepository extends JpaRepository<CompanyPaymentMethodEntity, Integer> {
 	@Query(
 			value = """
-     SELECT new app.adi.compas.dto.CompanyPaymentMethodDTO(cp.id, cp.companyId, p.id, p.name, cp.references)
+     SELECT new app.adi.compas.dto.CompanyPaymentMethodDTO(cp.id, cp.companyId, p.id, p.name, cp.phoneNumbers)
          FROM CompanyPaymentMethodEntity cp
          JOIN PaymentMethodEntity p ON cp.paymentMethodId =p .id
          WHERE cp.companyId = :companyId
     """
 	)
 	List<CompanyPaymentMethodDTO> retrieveAllCompanyPaymentMethods(Integer companyId);
+	
 }

@@ -25,7 +25,7 @@ public class CompanyPaymentMethodService {
 	public CompanyPaymentMethodDTO createCompanyPaymentMethod(CompanyPaymentMethodDTO companyPaymentMethodDTO) {
 		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyPaymentMethodDTO.getCompanyId());
 		if (companyEntity.isPresent()) {
-			if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getReferences())) {
+			if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getPhoneNumbers())) {
 				this.companyPaymentMethodRepository.save(CompanyPaymentMethodMapper.toEntity(companyPaymentMethodDTO));
 				return companyPaymentMethodDTO;
 			} else {
@@ -39,15 +39,24 @@ public class CompanyPaymentMethodService {
 	public CompanyPaymentMethodDTO updateCompanyPaymentMethod(Integer companyPaymentMethodId, CompanyPaymentMethodDTO companyPaymentMethodDTO) {
 		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyPaymentMethodDTO.getCompanyId());
 		if (companyEntity.isPresent()) {
-			if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getReferences())) {
-				CompanyPaymentMethodEntity entity = this.companyPaymentMethodRepository.findById(companyPaymentMethodDTO.getId()).orElseThrow(() -> new NotFoundException("Company paymentMethod not found"));
-				entity.setReferences(companyPaymentMethodDTO.getReferences());
+			companyPaymentMethodDTO.setId(companyPaymentMethodId);
+			CompanyPaymentMethodEntity entity = this.companyPaymentMethodRepository.findById(companyPaymentMethodDTO.getId()).orElseThrow(() -> new NotFoundException("Company paymentMethod not found"));
+			if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getPhoneNumbers())) {
+				entity.setPhoneNumbers(companyPaymentMethodDTO.getPhoneNumbers());
 				this.companyPaymentMethodRepository.save(entity);
-				return companyPaymentMethodDTO;
 			} else {
-				throw new NotFoundException("References data not found");
+				this.companyPaymentMethodRepository.delete(entity);
 			}
-			
+			return companyPaymentMethodDTO;
+		} else {
+			throw new NotFoundException("Company not found");
+		}
+	}
+	
+	public void deleteCompanyPaymentMethod(Integer companyId, Integer paymentMethodId) {
+		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyId);
+		if (companyEntity.isPresent()) {
+			this.companyPaymentMethodRepository.deleteById(paymentMethodId);
 		} else {
 			throw new NotFoundException("Company not found");
 		}

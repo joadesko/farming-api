@@ -14,5 +14,5 @@ public class CompanyPaymentMethodDTO {
 	private Integer companyId;
 	private Integer paymentMethodId;
 	private String paymentMethod;
-	private List<String> references;
+	private List<String> phoneNumbers;
 }

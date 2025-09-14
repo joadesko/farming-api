@@ -2,7 +2,7 @@ package app.adi.compas.rest;
 
 import app.adi.compas.constant.CompanyServicePointSortedColumn;
 import app.adi.compas.dto.CompanyServicePointDTO;
-import app.adi.compas.dto.SupplierCompanyCriteriaDTO;
+import app.adi.compas.dto.CompanyCriteriaDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.CompanyServicePointService;
@@ -53,9 +53,9 @@ public class CompanyServicePointController {
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
-			@RequestBody(required = false) SupplierCompanyCriteriaDTO supplierCompanyCriteriaDTO) {
+			@RequestBody(required = false) CompanyCriteriaDTO companyCriteriaDTO) {
 		log.info("Retrieving all suppliers companies [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
-		return ResponseEntity.status(HttpStatus.OK).body(this.companyServicePointService.getAllCompanyServicePoints(supplierCompanyCriteriaDTO, sortColumn, order, pageIndex, pageSize));
+		return ResponseEntity.status(HttpStatus.OK).body(this.companyServicePointService.getAllCompanyServicePoints(companyCriteriaDTO, sortColumn, order, pageIndex, pageSize));
 	}
 	
 }

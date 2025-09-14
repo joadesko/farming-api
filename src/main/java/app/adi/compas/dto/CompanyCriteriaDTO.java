@@ -9,6 +9,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
-public class SupplierCompanyCriteriaDTO {
+public class CompanyCriteriaDTO {
 	Integer companyId;
 }

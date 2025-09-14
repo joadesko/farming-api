@@ -1,6 +1,6 @@
 package app.adi.compas.rest;
 
-import app.adi.compas.dto.CompanyPaymentMethodCriteriaDTO;
+import app.adi.compas.dto.CompanyCriteriaDTO;
 import app.adi.compas.dto.CompanyPaymentMethodDTO;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.service.CompanyPaymentMethodService;
@@ -21,26 +21,30 @@ import java.util.List;
 public class CompanyPaymentMethodController {
 	private final CompanyPaymentMethodService companyPaymentMethodService;
 	
-
+	
 	@PostMapping("/company-payment-method")
 	public ResponseEntity<CompanyPaymentMethodDTO> createCompanyPaymentMethods(@RequestBody CompanyPaymentMethodDTO companyPaymentMethodDTO) {
-		if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getReferences())) {
+		if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getPhoneNumbers())) {
 			return ResponseEntity.status(HttpStatus.CREATED).body(this.companyPaymentMethodService.createCompanyPaymentMethod(companyPaymentMethodDTO));
 		}
 		throw new NotFoundException("References data not found");
 	}
 	
-	@PutMapping("/company-payment-method/{paymentMethodId}")
-	public ResponseEntity<CompanyPaymentMethodDTO> updateCompanyPaymentMethods(@PathVariable Integer paymentMethodId, @RequestBody CompanyPaymentMethodDTO companyPaymentMethodDTO) {
-		if (CollectionUtils.isNotEmpty(companyPaymentMethodDTO.getReferences())) {
-			return ResponseEntity.status(HttpStatus.OK).body(this.companyPaymentMethodService.updateCompanyPaymentMethod(paymentMethodId, companyPaymentMethodDTO));
-		}
-		throw new NotFoundException("References data not found");
+	@PutMapping("/company-payment-method/{companyPaymentMethodId}")
+	public ResponseEntity<CompanyPaymentMethodDTO> updateCompanyPaymentMethods(@PathVariable Integer companyPaymentMethodId, @RequestBody CompanyPaymentMethodDTO companyPaymentMethodDTO) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.companyPaymentMethodService.updateCompanyPaymentMethod(companyPaymentMethodId, companyPaymentMethodDTO));
+		
+	}
+	
+	@DeleteMapping("/company-payment-method/{companyId}/{paymentMethodId}")
+	public ResponseEntity<Void> deleteCompanyPaymentMethods(@PathVariable Integer companyId, @PathVariable Integer paymentMethodId) {
+		this.companyPaymentMethodService.deleteCompanyPaymentMethod(companyId, paymentMethodId);
+		return ResponseEntity.status(HttpStatus.OK).build();
 	}
 	
 	
 	@PutMapping("/company-payment-method")
-	public ResponseEntity<List<CompanyPaymentMethodDTO>> retrieveCompanyPaymentMethods(@RequestBody CompanyPaymentMethodCriteriaDTO criteriaDTO) {
+	public ResponseEntity<List<CompanyPaymentMethodDTO>> retrieveCompanyPaymentMethods(@RequestBody CompanyCriteriaDTO criteriaDTO) {
 		log.info("Retrieving all company payment methods]");
 		return ResponseEntity.status(HttpStatus.OK).body(this.companyPaymentMethodService.retrieveAllCompanyPaymentMethods(criteriaDTO.getCompanyId()));
 	}

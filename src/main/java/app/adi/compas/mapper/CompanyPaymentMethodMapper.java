@@ -10,7 +10,7 @@ public class CompanyPaymentMethodMapper {
 				.id(dto.getId())
 				.companyId(dto.getCompanyId())
 				.paymentMethodId(dto.getPaymentMethodId())
-				.references(dto.getReferences())
+				.phoneNumbers(dto.getPhoneNumbers())
 				.build();
 	}
 }

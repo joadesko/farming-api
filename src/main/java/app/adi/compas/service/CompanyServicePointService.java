@@ -2,7 +2,7 @@ package app.adi.compas.service;
 
 import app.adi.compas.constant.CompanyServicePointSortedColumn;
 import app.adi.compas.dto.CompanyServicePointDTO;
-import app.adi.compas.dto.SupplierCompanyCriteriaDTO;
+import app.adi.compas.dto.CompanyCriteriaDTO;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyServicePointEntity;
 import app.adi.compas.exception.NotFoundException;
@@ -56,7 +56,7 @@ public class CompanyServicePointService {
 		return CompanyServicePointMapper.toDTO(companyServicePointEntity);
 	}
 	
-	public PagedResults<CompanyServicePointDTO> getAllCompanyServicePoints(SupplierCompanyCriteriaDTO criteriaDTO, CompanyServicePointSortedColumn sortColumn, Order order, Integer pageIndex, Integer pageSize) {
+	public PagedResults<CompanyServicePointDTO> getAllCompanyServicePoints(CompanyCriteriaDTO criteriaDTO, CompanyServicePointSortedColumn sortColumn, Order order, Integer pageIndex, Integer pageSize) {
 		Page<CompanyServicePointDTO> servicePoints = this.companyServicePointRepository.retrieveAllCompanyServicePoints(criteriaDTO.getCompanyId(),
 				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortColumn.getColumn()));
 		return new PagedResults<>(servicePoints.getTotalElements(), servicePoints.stream().toList());

@@ -2,7 +2,7 @@ package app.adi.compas.rest;
 
 import app.adi.compas.constant.UserSortedColumn;
 import app.adi.compas.dto.CompanyUserDTO;
-import app.adi.compas.dto.SupplierCompanyCriteriaDTO;
+import app.adi.compas.dto.CompanyCriteriaDTO;
 import app.adi.compas.dto.UserDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
@@ -55,9 +55,9 @@ public class CompanyUserController {
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
-			@RequestBody(required = false) SupplierCompanyCriteriaDTO supplierCompanyCriteriaDTO) {
+			@RequestBody(required = false) CompanyCriteriaDTO companyCriteriaDTO) {
 		log.info("Retrieving all company suppliers [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
-		return ResponseEntity.status(HttpStatus.OK).body(this.companyUserService.getSuppliers(supplierCompanyCriteriaDTO, sortColumn, order, pageIndex, pageSize));
+		return ResponseEntity.status(HttpStatus.OK).body(this.companyUserService.getSuppliers(companyCriteriaDTO, sortColumn, order, pageIndex, pageSize));
 	}
 	
 	
