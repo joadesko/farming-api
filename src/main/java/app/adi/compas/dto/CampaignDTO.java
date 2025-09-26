@@ -14,4 +14,6 @@ import lombok.experimental.SuperBuilder;
 public class CampaignDTO extends BaseCampaignDTO {
 	private String createdBy;
 	private String updatedBy;
+	private Boolean published;
+	
 }

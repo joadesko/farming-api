@@ -1,6 +1,7 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.constant.CompanySortedColumn;
+import app.adi.compas.dto.CompanyDTO;
 import app.adi.compas.dto.SupplierCompanyDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
@@ -16,6 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @Slf4j
@@ -66,5 +69,10 @@ public class SupplierCompanyController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.retrieveAllSuppliersCompanies(sortColumn, order, pageIndex, pageSize));
 	}
 	
+	@GetMapping("/suppliers-companies-list")
+	public ResponseEntity<List<CompanyDTO>> retrieveAllCompanies() {
+		log.info("Retrieving all supplier companies. Use data on campaign company allocation page");
+		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.retrieveAllSupplierCompanies());
+	}
 	
 }

@@ -2,6 +2,7 @@ package app.adi.compas.service;
 
 import app.adi.compas.constant.CompanySortedColumn;
 import app.adi.compas.constant.ProfileCodeConstant;
+import app.adi.compas.dto.CompanyDTO;
 import app.adi.compas.dto.SupplierCompanyDTO;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyUserEntity;
@@ -71,5 +72,10 @@ public class SupplierCompanyService {
 	public SupplierCompanyDTO retrieveSupplierCompany(String  userId) {
 		return this.companyRepository.retrieveCompany(userId, ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name());
 	}
+	
+	public List<CompanyDTO >retrieveAllSupplierCompanies() {
+		return this.companyRepository.retrieveAllSupplierCompanies();
+	}
+	
 	
 }

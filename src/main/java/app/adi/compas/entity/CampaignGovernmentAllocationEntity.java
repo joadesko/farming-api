@@ -1,6 +1,6 @@
 package app.adi.compas.entity;
 
-import app.adi.compas.dto.CampaignGovernmentAllocationDataDTO;
+import app.adi.compas.dto.GovernmentAllocationFertilizerTypeDataDTO;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -19,9 +19,8 @@ public class CampaignGovernmentAllocationEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "campaign_government_allocation_id")
 	@SequenceGenerator(name = "campaign_government_allocation_id", allocationSize = 1)
-	private Integer campaignGovernmentAllocation_id;
+	private Integer campaignGovernmentAllocationId;
 	private Integer campaignId;
-	private Integer companyId;
 	@JdbcTypeCode(SqlTypes.JSON)
-	private List<CampaignGovernmentAllocationDataDTO> allocationData;
+	private List<GovernmentAllocationFertilizerTypeDataDTO> allocationData;
 }

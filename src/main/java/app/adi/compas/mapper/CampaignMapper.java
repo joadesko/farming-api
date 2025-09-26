@@ -35,6 +35,7 @@ public class CampaignMapper {
 				.endedOn(campaign.getEndedOn())
 				.createdBy(campaign.getCreatedBy())
 				.updatedBy(campaign.getUpdatedBy())
+				.published(campaign.getPublished())
 				.build();
 		
 	}
@@ -47,6 +48,7 @@ public class CampaignMapper {
 				.endedOn(campaignDTO.getEndedOn())
 				.createdBy(campaignDTO.getCreatedBy())
 				.updatedBy(campaignDTO.getUpdatedBy())
+				.published(campaignDTO.getPublished())
 				.build();
 	}
 }

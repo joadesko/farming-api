@@ -10,7 +10,7 @@
     </parent>
     <groupId>app.adi</groupId>
     <artifactId>compas-service</artifactId>
-    <version>1.3.2-SNAPSHOT</version>
+    <version>1.3.3-SNAPSHOT</version>
     <name>adi-compas-service</name>
     <description>adi-compas-service</description>
     <url/>

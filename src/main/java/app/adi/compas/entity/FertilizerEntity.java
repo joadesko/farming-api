@@ -17,4 +17,5 @@ public class FertilizerEntity {
 	private Integer id;
 	private String name;
 	private String unit;
+	private Integer fertilizerTypeId;
 }

@@ -1,6 +1,6 @@
 package app.adi.compas.entity;
 
-import app.adi.compas.dto.CampaignCompanyAllocationDataDTO;
+import app.adi.compas.dto.CompanyAllocationFertilizerTypesDataDTO;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -23,5 +23,5 @@ public class CampaignCompanyAllocationEntity {
 	private Integer campaignId;
 	private Integer companyId;
 	@JdbcTypeCode(SqlTypes.JSON)
-	private List<CampaignCompanyAllocationDataDTO> allocationData;
+	private List<CompanyAllocationFertilizerTypesDataDTO> allocationData;
 }

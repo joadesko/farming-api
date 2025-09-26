@@ -33,13 +33,16 @@ public class CampaignService {
 	private final CampaignRepository campaignRepository;
 	private final GrantRequestRepository grantRequestRepository;
 	private final GrantResponseRepository grantResponseRepository;
+	private final CampaignGovernmentAllocationService campaignGovernmentAllocationService;
+	private final CampaignCompanyAllocationService campaignCompanyAllocationService;
 	
 	public CampaignDTO createCampaign(CampaignDTO campaignDTO) {
 		CampaignEntity entity = CampaignMapper.toCampaignEntity(campaignDTO);
 		entity.setCreatedOn(LocalDateTime.now());
 		this.campaignRepository.save(entity);
+		campaignDTO.setCampaignId(entity.getCampaignId());
 		log.info("Campaign created campaign id, name : [{}, {}]", entity.getCampaignId(), entity.getName());
-		return CampaignMapper.toCampaignDTO(entity);
+		return campaignDTO;
 	}
 	
 	public PagedResults<CampaignDTO> getCampaigns(CampaignSortedColumn sortedColumn, Order order, Integer pageIndex, Integer pageSize) {

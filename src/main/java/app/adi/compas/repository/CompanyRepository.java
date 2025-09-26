@@ -1,5 +1,6 @@
 package app.adi.compas.repository;
 
+import app.adi.compas.dto.CompanyDTO;
 import app.adi.compas.dto.SupplierCompanyDTO;
 import app.adi.compas.entity.CompanyEntity;
 import org.springframework.data.domain.Page;
@@ -7,6 +8,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 public interface CompanyRepository extends JpaRepository<CompanyEntity, Integer> {
@@ -57,4 +60,10 @@ public interface CompanyRepository extends JpaRepository<CompanyEntity, Integer>
 					"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
 					"WHERE p.profileCode = :supplierCompanyAdmin ")
 	Page<SupplierCompanyDTO> retrieveAllSuppliersCompanies(String supplierCompanyAdmin, Pageable pageable);
+	
+	
+	@Query(value =
+			"SELECT new app.adi.compas.dto.CompanyDTO(cp.id, cp.name, cp.registrationNumber, cp.contact, cp.address) " +
+					"FROM CompanyEntity cp ")
+	List<CompanyDTO> retrieveAllSupplierCompanies();
 }
