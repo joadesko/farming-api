@@ -32,14 +32,23 @@ INSERT INTO municipality(municipality_id, name, department_id) VALUES (5, 'COLOB
 INSERT INTO district(district_id, name, municipality_id) VALUES (1, 'NGOR', 1);
 
 
+-- Fertilizer Type Data
+INSERT INTO fertilizer_type(id, name)
+VALUES
+    (1,'Engrais Minéral' ),
+    (2, 'Engrais Organique'),
+    (3, 'Amendement Organique'),
+    (4, 'Engrais Folière');
+
 -- Fertilizer data
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'URÉE', 'T');
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'NPK', 'T');
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'DAP', 'T');
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'MAP', 'T');
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'Engrais Vert', 'T');
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'Amendement Organique', 'T');
-INSERT INTO fertilizer(id, name, unit) VALUES (nextval('fertilizer_id'), 'Engrais Foliaire', 'L');
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'URÉE', 'T', 1);
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'NPK', 'T', 1);
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'DAP', 'T', 1);
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'MAP', 'T', 1);
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'Engrais Vert', 'T', 2);
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'Amendement Organique', 'T', 3);
+INSERT INTO fertilizer(id, name, unit, fertilizer_type_id) VALUES (nextval('fertilizer_id'), 'Engrais Foliaire', 'L', 4);
+
 
 -- crop data
 INSERT INTO crop(id, name) VALUES (nextval('crop_id'), 'Patate');

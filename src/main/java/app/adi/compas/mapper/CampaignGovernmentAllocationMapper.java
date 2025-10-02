@@ -6,7 +6,6 @@ import app.adi.compas.entity.CampaignGovernmentAllocationEntity;
 public class CampaignGovernmentAllocationMapper {
 	public static CampaignGovernmentAllocationEntity toCampaignGovernmentAllocationEntity(CampaignGovernmentAllocationDTO dto) {
 		return CampaignGovernmentAllocationEntity.builder()
-				.campaignGovernmentAllocationId(dto.getCampaignGovernmentAllocationId())
 				.campaignId(dto.getCampaignId())
 				.allocationData(dto.getAllocationData())
 				.build();
@@ -15,7 +14,6 @@ public class CampaignGovernmentAllocationMapper {
 	
 	public static CampaignGovernmentAllocationDTO toDTO(CampaignGovernmentAllocationEntity entity) {
 		return CampaignGovernmentAllocationDTO.builder()
-				.campaignGovernmentAllocationId(entity.getCampaignGovernmentAllocationId())
 				.campaignId(entity.getCampaignId())
 				.allocationData(entity.getAllocationData())
 				.build();

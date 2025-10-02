@@ -1,7 +1,7 @@
 databaseChangeLog:
   - logicalFilePath: 0001-db.changelog-root.yaml
   - changeSet:
-      id: 1705804800000-1
+      id: 705804800001-1
       author: ADI
       changes:
         - createSequence:
@@ -18,7 +18,7 @@ databaseChangeLog:
             sequenceName: profile_id
 
   - changeSet:
-      id: 705804800000-2
+      id: 705804800001-2
       author: ADI
       changes:
         - createTable:
@@ -46,7 +46,7 @@ databaseChangeLog:
             tableName: profile
 
   - changeSet:
-      id: 1705804800000-3
+      id: 705804800001-3
       author: ADI
       changes:
         - createSequence:
@@ -63,7 +63,7 @@ databaseChangeLog:
             sequenceName: company_id
 
   - changeSet:
-      id: 705804800000-4
+      id: 705804800001-4
       author: ADI
       changes:
         - createTable:
@@ -97,7 +97,7 @@ databaseChangeLog:
             tableName: company
 
   - changeSet:
-      id: 1705804800000-5
+      id: 705804800001-5
       author: ADI
       changes:
         - createSequence:
@@ -114,7 +114,7 @@ databaseChangeLog:
             sequenceName: company_service_point_id
 
   - changeSet:
-      id: 705804800000-6
+      id: 705804800001-6
       author: ADI
       changes:
         - createTable:
@@ -145,7 +145,7 @@ databaseChangeLog:
             tableName: company_service_point
 
   - changeSet:
-      id: 1705804800000-7
+      id: 705804800001-7
       author: ADI
       changes:
         - createTable:
@@ -202,7 +202,27 @@ databaseChangeLog:
             tableName: user_info
 
   - changeSet:
-      id: 705804800000-8
+      id: 705804800001-8
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: internal_user_primary_pkey
+                  name: internal_user_id
+                  type: VARCHAR
+            tableName: internal_user
+      rollback:
+        - dropTable:
+            tableName: internal_user
+
+
+
+  - changeSet:
+      id: 705804800001-9
       author: ADI
       changes:
         - createTable:
@@ -225,7 +245,7 @@ databaseChangeLog:
             tableName: company_user
 
   - changeSet:
-      id: 1705804800000-9
+      id: 705804800001-10
       author: ADI
       changes:
         - createSequence:
@@ -242,7 +262,7 @@ databaseChangeLog:
             sequenceName: account_id
 
   - changeSet:
-      id: 705804800000-10
+      id: 705804800001-11
       author: ADI
       changes:
         - createTable:
@@ -285,8 +305,9 @@ databaseChangeLog:
       rollback:
         - dropTable:
             tableName: account
+
   - changeSet:
-      id: 1705804800000-11
+      id: 705804800001-12
       author: ADI
       changes:
         - createSequence:
@@ -301,8 +322,9 @@ databaseChangeLog:
       rollback:
         - dropSequence:
             sequenceName: user_profile_id
+
   - changeSet:
-      id: 705804800000-12
+      id: 705804800001-13
       author: ADI
       changes:
         - createTable:
@@ -330,7 +352,7 @@ databaseChangeLog:
             tableName: user_profile
 
   - changeSet:
-      id: 1705804800000-13
+      id: 705804800001-14
       author: ADI
       changes:
         - createSequence:
@@ -347,7 +369,7 @@ databaseChangeLog:
             sequenceName: security_function_id
 
   - changeSet:
-      id: 705804800000-14
+      id: 705804800001-15
       author: ADI
       changes:
         - createTable:
@@ -370,7 +392,7 @@ databaseChangeLog:
             tableName: security_function
 
   - changeSet:
-      id: 1705804800000-15
+      id: 705804800001-16
       author: ADI
       changes:
         - createSequence:
@@ -387,7 +409,7 @@ databaseChangeLog:
             sequenceName: agent_type_id
 
   - changeSet:
-       id: 705804800000-16
+       id: 705804800001-17
        author: ADI
        changes:
          - createTable:
@@ -411,7 +433,7 @@ databaseChangeLog:
 
   - changeSet:
 
-      id: 705804800000-17
+      id: 705804800001-18
       author: ADI
       changes:
         - createTable:
@@ -432,23 +454,27 @@ databaseChangeLog:
       rollback:
          - dropTable:
              tableName: user_agent
-  - changeSet:
-     id: 705804800000-18
-     author: ADI
-     changes:
-     - createTable:
-        columns:
-          - column:
-             constraints:
-               nullable: false
-               primaryKey: true
-               primaryKeyName: user_producer_pkey
-             name: user_id
-             type: VARCHAR
-        tableName: user_producer
 
   - changeSet:
-     id: 705804800000-19
+     id: 705804800001-19
+     author: ADI
+     changes:
+       - createTable:
+          columns:
+            - column:
+               constraints:
+                 nullable: false
+                 primaryKey: true
+                 primaryKeyName: producer_pkey
+               name: producer_id
+               type: VARCHAR
+          tableName: producer
+     rollback:
+       - dropTable:
+           tableName: producer
+
+  - changeSet:
+     id: 705804800001-20
      author: ADI
      changes:
        - createTable:
@@ -471,3 +497,22 @@ databaseChangeLog:
      rollback:
        - dropTable:
            tableName: user_profile_security_function
+
+  - changeSet:
+      id: 705804800001-21
+      author: ADI
+      changes:
+        - sqlFile:
+            path: '../scripts/1.0.0/initialData.sql'
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: '../scripts/1.0.0/rollbackInitialData.sql'
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 705804800001-22
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.0.0

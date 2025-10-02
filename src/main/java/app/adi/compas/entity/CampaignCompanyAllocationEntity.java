@@ -1,7 +1,11 @@
 package app.adi.compas.entity;
 
+import app.adi.compas.dto.CampaignCompanyId;
 import app.adi.compas.dto.CompanyAllocationFertilizerTypesDataDTO;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.Table;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -15,13 +19,13 @@ import java.util.List;
 @Builder
 @Setter
 @Getter
+@IdClass(CampaignCompanyId.class)
 public class CampaignCompanyAllocationEntity {
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "campaign_company_allocation_id")
-	@SequenceGenerator(name = "campaign_company_allocation_id", allocationSize = 1)
-	private Integer campaignCompanyAllocationId;
 	private Integer campaignId;
+	@Id
 	private Integer companyId;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private List<CompanyAllocationFertilizerTypesDataDTO> allocationData;
 }
+

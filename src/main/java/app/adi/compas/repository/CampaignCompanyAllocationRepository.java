@@ -8,6 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface CampaignCompanyAllocationRepository extends JpaRepository<CampaignCompanyAllocationEntity, Integer> {
-	Optional<CampaignCompanyAllocationEntity> findCampaignCompanyAllocationEntitiesByCampaignId(Integer campaignId);
+	Optional<CampaignCompanyAllocationEntity> findCampaignCompanyAllocationByCampaignIdAndCompanyId(Integer campaignId, Integer companyId);
 
 }

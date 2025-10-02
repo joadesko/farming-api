@@ -1,0 +1,493 @@
+databaseChangeLog:
+  - logicalFilePath: 0003-db.changelog.yaml
+  - changeSet:
+      id: 1705804800003-1
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: campaign_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: campaign_id
+
+  - changeSet:
+      id: 1705804800003-2
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: campaign_primary_pkey
+                  name: campaign_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: started_on
+                  type: TIMESTAMP
+              - column:
+                  name: ended_on
+                  type: TIMESTAMP
+              - column:
+                  name: created_on
+                  type: TIMESTAMP
+              - column:
+                  name: created_by
+                  type: VARCHAR
+              - column:
+                  name: published
+                  type: BOOLEAN
+              - column:
+                  name: last_modified
+                  type: TIMESTAMP
+              - column:
+                  name: updated_by
+                  type: VARCHAR
+            tableName: campaign
+      rollback:
+        - dropTable:
+            tableName: campaign
+
+  - changeSet:
+      id: 1705804800003-3
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: campaign_government_primary_pkey
+                  name: campaign_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: allocation_data
+                  type: JSONB
+            tableName: campaign_government_allocation
+
+      rollback:
+        - dropTable:
+            tableName: campaign_government_allocation
+
+  - changeSet:
+      id: 1705804800003-4
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: campaign_company_primary_pkey
+                  name: campaign_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: campaign_company_primary_pkey
+                  name: company_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: allocation_data
+                  type: JSONB
+            tableName: campaign_company_allocation
+
+      rollback:
+        - dropTable:
+            tableName: campaign_company_allocation
+
+  - changeSet:
+      id: 1705804800003-5
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: crop_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: crop_id
+  - changeSet:
+      id: 1705804800003-6
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: crop_primary_pkey
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+            tableName: crop
+      rollback:
+        - dropTable:
+            tableName: crop
+
+  - changeSet:
+      id: 1705804800003-7
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: fertilizer_type_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: fertilizer_type_id
+  - changeSet:
+      id: 1705804800003-8
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: fertilizer_type_primary_pkey
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+            tableName: fertilizer_type
+      rollback:
+        - dropTable:
+            tableName: fertilizer_type
+
+  - changeSet:
+      id: 1705804800003-9
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: fertilizer_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: fertilizer_id
+  - changeSet:
+      id: 1705804800003-10
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: fertilizer_primary_pkey
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: fertilizer_type_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: unit
+                  type: VARCHAR
+            tableName: fertilizer
+      rollback:
+        - dropTable:
+            tableName: fertilizer
+  - changeSet:
+      id: 1705804800003-11
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: country_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: country_id
+
+  - changeSet:
+      id: 1705804800003-12
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: country_primary_pkey
+                  name: country_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: code
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+            tableName: country
+      rollback:
+        - dropTable:
+            tableName: country
+
+  - changeSet:
+      id: 1705804800003-13
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: region_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: region_id
+
+  - changeSet:
+      id: 1705804800003-14
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: region_primary_pkey
+                  name: region_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: country_id
+                  type: INTEGER
+            tableName: region
+      rollback:
+        - dropTable:
+            tableName: region
+
+  - changeSet:
+      id: 1705804800003-15
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: department_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: department_id
+
+  - changeSet:
+      id: 1705804800003-16
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: department_primary_pkey
+                  name: department_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: region_id
+                  type: INTEGER
+            tableName: department
+
+      rollback:
+        - dropTable:
+            tableName: department
+
+  - changeSet:
+      id: 1705804800003-17
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: municipality_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: municipality_id
+
+  - changeSet:
+      id: 1705804800003-18
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: municipality_primary_pkey
+                  name: municipality_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: department_id
+                  type: INTEGER
+            tableName: municipality
+
+      rollback:
+        - dropTable:
+            tableName: municipality
+
+  - changeSet:
+      id: 1705804800003-19
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: district_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: district_id
+
+  - changeSet:
+      id: 1705804800003-20
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: district_primary_pkey
+                  name: district_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: municipality_id
+                  type: INTEGER
+            tableName: district
+
+      rollback:
+        - dropTable:
+            tableName: district
+  - changeSet:
+      id: 1705804800003-21
+      author: ADI
+      changes:
+        - sqlFile:
+            path: '../scripts/1.2.0/add-data.sql'
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: '../scripts/1.2.0/rollback-data.sql'
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 1705804800003-22
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.2.0

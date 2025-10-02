@@ -17,9 +17,6 @@ import java.util.List;
 @Getter
 public class CampaignGovernmentAllocationEntity {
 	@Id
-	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "campaign_government_allocation_id")
-	@SequenceGenerator(name = "campaign_government_allocation_id", allocationSize = 1)
-	private Integer campaignGovernmentAllocationId;
 	private Integer campaignId;
 	@JdbcTypeCode(SqlTypes.JSON)
 	private List<GovernmentAllocationFertilizerTypeDataDTO> allocationData;

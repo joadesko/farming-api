@@ -3,6 +3,7 @@ package app.adi.compas.service;
 import app.adi.compas.constant.CompanySortedColumn;
 import app.adi.compas.constant.ProfileCodeConstant;
 import app.adi.compas.dto.CompanyDTO;
+import app.adi.compas.dto.CompanyServicePointDTO;
 import app.adi.compas.dto.SupplierCompanyDTO;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyUserEntity;
@@ -34,6 +35,7 @@ public class SupplierCompanyService {
 	private final CompanyUserRepository companyUserRepository;
 	private final CompanyRepository companyRepository;
 	private final UserService userService;
+	private final CompanyServicePointService companyServicePointService;
 	
 	public SupplierCompanyDTO createSupplierCompany(SupplierCompanyDTO supplierCompanyDTO) {
 		CompanyEntity companyEntity = CompanyMapper.toCompany(supplierCompanyDTO.getCompany());
@@ -42,6 +44,12 @@ public class SupplierCompanyService {
 				List.of(CREATE_SUPPLIER_ADMIN.name(), CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()));
 		CompanyUserEntity companyUserEntity = CompanyUserEntity.builder().companyId(companyEntity.getId()).userId(userEntity.getUserId()).build();
 		this.companyUserRepository.save(companyUserEntity);
+		CompanyServicePointDTO companyServicePointDTO = CompanyServicePointDTO.builder()
+				.companyId(companyEntity.getId())
+				.name(companyEntity.getName())
+				.address(companyEntity.getAddress())
+				.build();
+		this.companyServicePointService.createServicePoint(companyServicePointDTO);
 		log.info("Supplier company has been created: company [{}]", companyEntity.getId());
 		return supplierCompanyDTO;
 	}
@@ -49,7 +57,7 @@ public class SupplierCompanyService {
 	public SupplierCompanyDTO updateSupplierCompany(Integer companyId, SupplierCompanyDTO supplierCompanyDTO) {
 		this.userService.updateUser(supplierCompanyDTO.getCompanyAdmin());
 		CompanyEntity companyEntity = this.companyRepository.findById(companyId)
-				.orElseThrow(() -> new NotFoundException("Company not found"));;
+				.orElseThrow(() -> new NotFoundException("Company not found"));
 		companyEntity.setName(supplierCompanyDTO.getCompany().getCompanyName());
 		companyEntity.setAddress(supplierCompanyDTO.getCompany().getAddress());
 		companyEntity.setContact(supplierCompanyDTO.getCompany().getContact());

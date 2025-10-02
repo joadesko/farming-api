@@ -16,17 +16,12 @@ import org.springframework.web.bind.annotation.*;
 public class CampaignCompanyAllocationController {
 	private final CampaignCompanyAllocationService campaignCompanyAllocationService;
 	@PostMapping("/campaigns/company-allocation")
-	public ResponseEntity<CampaignCompanyAllocationDTO> createCampaignCompanyAllocation(@RequestBody CampaignCompanyAllocationDTO dto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignCompanyAllocationService.createCampaignCompanyAllocation(dto));
-	}
-
-	@PutMapping("/campaigns/company-allocation")
-	public ResponseEntity<CampaignCompanyAllocationDTO> updateCampaignCompanyAllocation(@RequestBody CampaignCompanyAllocationDTO dto) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.campaignCompanyAllocationService.updateCampaignCompanyAllocation(dto));
+	public ResponseEntity<CampaignCompanyAllocationDTO> handleCampaignCompanyAllocation(@RequestBody CampaignCompanyAllocationDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignCompanyAllocationService.handleCampaignCompanyAllocation(dto));
 	}
 	
-	@GetMapping("/campaigns/{campaignId}/company-allocation")
-	public ResponseEntity<CampaignCompanyAllocationDTO> updateCampaignGovernmentAllocation(@PathVariable Integer campaignId) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.campaignCompanyAllocationService.retrieveCampaignCompanyAllocation(campaignId));
+	@GetMapping("/campaigns/{campaignId}/company-allocation/{companyId}")
+	public ResponseEntity<CampaignCompanyAllocationDTO> retrieveCampaignCompanyAllocation(@PathVariable Integer campaignId, @PathVariable Integer companyId) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.campaignCompanyAllocationService.retrieveCampaignCompanyAllocation(campaignId, companyId));
 	}
 }

@@ -10,7 +10,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CampaignCompanyAllocationDTO {
-	private Integer campaignCompanyAllocationId;
 	private Integer campaignId;
 	private Integer companyId;
 	private List<CompanyAllocationFertilizerTypesDataDTO> allocationData;

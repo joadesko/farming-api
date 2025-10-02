@@ -1,5 +1,5 @@
 databaseChangeLog:
-  - logicalFilePath: 0003-db.changelog-registration.yaml
+  - logicalFilePath: 0002-db.changelog-registration.yaml
   - changeSet:
       id: 1705804800002-1
       author: ADI
@@ -73,7 +73,7 @@ databaseChangeLog:
               - column:
                   constraints:
                     nullable: false
-                  name: field_owner
+                  name: producer_id
                   type: VARCHAR
             tableName: field
       rollback:

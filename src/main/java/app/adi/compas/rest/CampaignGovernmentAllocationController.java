@@ -16,17 +16,12 @@ import org.springframework.web.bind.annotation.*;
 public class CampaignGovernmentAllocationController {
 	private final CampaignGovernmentAllocationService campaignGovernmentAllocationService;
 	@PostMapping("/campaigns/government-allocation")
-	public ResponseEntity<CampaignGovernmentAllocationDTO> createCampaignGovernmentAllocation(@RequestBody CampaignGovernmentAllocationDTO dto) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignGovernmentAllocationService.createCampaignGovernmentAllocation(dto));
-	}
-
-	@PutMapping("/campaigns/government-allocation")
-	public ResponseEntity<CampaignGovernmentAllocationDTO> updateCampaignGovernmentAllocation(@RequestBody CampaignGovernmentAllocationDTO dto) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.campaignGovernmentAllocationService.updateCampaignGovernmentAllocation(dto));
+	public ResponseEntity<CampaignGovernmentAllocationDTO> handleCampaignGovernmentAllocation(@RequestBody CampaignGovernmentAllocationDTO dto) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignGovernmentAllocationService.handleCampaignGovernmentAllocation(dto));
 	}
 	
 	@GetMapping("/campaigns/{campaignId}/government-allocation")
-	public ResponseEntity<CampaignGovernmentAllocationDTO> updateCampaignGovernmentAllocation(@PathVariable Integer campaignId) {
+	public ResponseEntity<CampaignGovernmentAllocationDTO> retrieveCampaignGovernmentAllocation(@PathVariable Integer campaignId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignGovernmentAllocationService.retrieveCampaignGovernmentAllocation(campaignId));
 	}
 	

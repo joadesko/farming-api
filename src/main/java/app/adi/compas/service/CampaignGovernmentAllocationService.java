@@ -1,9 +1,10 @@
 package app.adi.compas.service;
 
+import app.adi.compas.constant.ValidationError;
 import app.adi.compas.dto.CampaignGovernmentAllocationDTO;
 import app.adi.compas.entity.CampaignEntity;
 import app.adi.compas.entity.CampaignGovernmentAllocationEntity;
-import app.adi.compas.exception.NotFoundException;
+import app.adi.compas.exception.FunctionalValidationException;
 import app.adi.compas.mapper.CampaignGovernmentAllocationMapper;
 import app.adi.compas.repository.CampaignGovernmentAllocationRepository;
 import app.adi.compas.repository.CampaignRepository;
@@ -11,7 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -20,27 +21,24 @@ public class CampaignGovernmentAllocationService {
 	private final CampaignGovernmentAllocationRepository campaignGovernmentAllocationRepository;
 	private final CampaignRepository campaignRepository;
 	
-	public CampaignGovernmentAllocationDTO createCampaignGovernmentAllocation(CampaignGovernmentAllocationDTO dto) {
-		CampaignEntity campaignEntity = this.campaignRepository.findById(dto.getCampaignId()).orElseThrow(() -> new NotFoundException("campaign not found"));
-		dto.setCampaignId(campaignEntity.getCampaignId());
-		CampaignGovernmentAllocationEntity entity = CampaignGovernmentAllocationMapper.toCampaignGovernmentAllocationEntity(dto);
-		this.campaignGovernmentAllocationRepository.save(entity);
-		dto.setCampaignGovernmentAllocationId(entity.getCampaignGovernmentAllocationId());
-		return dto;
-	}
-	
-	public CampaignGovernmentAllocationDTO updateCampaignGovernmentAllocation(CampaignGovernmentAllocationDTO dto) {
-		CampaignGovernmentAllocationEntity entity = this.campaignGovernmentAllocationRepository.findById(dto.getCampaignGovernmentAllocationId()).orElseThrow(() -> new NotFoundException("allocation data not found"));
-		if (!Objects.equals(entity.getCampaignId(), dto.getCampaignId())) {
-			throw new NotFoundException("campaign not found");
+	public CampaignGovernmentAllocationDTO handleCampaignGovernmentAllocation(CampaignGovernmentAllocationDTO dto) {
+		CampaignEntity campaignEntity = this.campaignRepository.findById(dto.getCampaignId()).orElseThrow(() -> new FunctionalValidationException(ValidationError.CAMPAIGN_NOT_FOUND.getCode(), ValidationError.CAMPAIGN_NOT_FOUND.getDefaultMessage()));
+		Optional<CampaignGovernmentAllocationEntity> optionalEntity = this.campaignGovernmentAllocationRepository.findById(dto.getCampaignId());
+		if (optionalEntity.isPresent()) {
+			CampaignGovernmentAllocationEntity updatedCampaignGovernmentAllocationEntity = optionalEntity.get();
+			updatedCampaignGovernmentAllocationEntity.setAllocationData(dto.getAllocationData());
+			this.campaignGovernmentAllocationRepository.save(updatedCampaignGovernmentAllocationEntity);
+		} else {
+			dto.setCampaignId(campaignEntity.getCampaignId());
+			CampaignGovernmentAllocationEntity entity = CampaignGovernmentAllocationMapper.toCampaignGovernmentAllocationEntity(dto);
+			this.campaignGovernmentAllocationRepository.save(entity);
 		}
-		entity.setAllocationData(dto.getAllocationData());
-		this.campaignGovernmentAllocationRepository.save(entity);
+		
 		return dto;
 	}
 	
 	public CampaignGovernmentAllocationDTO retrieveCampaignGovernmentAllocation(Integer campaignId) {
-		CampaignGovernmentAllocationEntity entity = this.campaignGovernmentAllocationRepository.findCampaignGovernmentAllocationByCampaignId(campaignId).orElseThrow(() -> new NotFoundException("campaign not found"));
+		CampaignGovernmentAllocationEntity entity = this.campaignGovernmentAllocationRepository.findById(campaignId).orElse(new CampaignGovernmentAllocationEntity());
 		return CampaignGovernmentAllocationMapper.toDTO(entity);
 	}
 	
