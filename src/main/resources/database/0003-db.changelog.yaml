@@ -247,6 +247,7 @@ databaseChangeLog:
       rollback:
         - dropTable:
             tableName: fertilizer
+
   - changeSet:
       id: 1705804800003-11
       author: ADI
@@ -258,59 +259,14 @@ databaseChangeLog:
             incrementBy: 1
             maxValue: 2147483647
             minValue: 1
-            sequenceName: country_id
+            sequenceName: region_id
             startValue: 1
       rollback:
         - dropSequence:
-            sequenceName: country_id
+            sequenceName: region_id
 
   - changeSet:
       id: 1705804800003-12
-      author: ADI
-      changes:
-        - createTable:
-            columns:
-              - column:
-                  constraints:
-                    nullable: false
-                    primaryKey: true
-                    primaryKeyName: country_primary_pkey
-                  name: country_id
-                  type: INTEGER
-              - column:
-                  constraints:
-                    nullable: false
-                  name: code
-                  type: VARCHAR
-              - column:
-                  constraints:
-                    nullable: false
-                  name: name
-                  type: VARCHAR
-            tableName: country
-      rollback:
-        - dropTable:
-            tableName: country
-
-  - changeSet:
-      id: 1705804800003-13
-      author: ADI
-      changes:
-        - createSequence:
-            cacheSize: 1
-            cycle: false
-            dataType: integer
-            incrementBy: 1
-            maxValue: 2147483647
-            minValue: 1
-            sequenceName: region_id
-            startValue: 1
-      rollback:
-        - dropSequence:
-            sequenceName: region_id
-
-  - changeSet:
-      id: 1705804800003-14
       author: ADI
       changes:
         - createTable:
@@ -327,18 +283,13 @@ databaseChangeLog:
                     nullable: false
                   name: name
                   type: VARCHAR
-              - column:
-                  constraints:
-                    nullable: false
-                  name: country_id
-                  type: INTEGER
             tableName: region
       rollback:
         - dropTable:
             tableName: region
 
   - changeSet:
-      id: 1705804800003-15
+      id: 1705804800003-13
       author: ADI
       changes:
         - createSequence:
@@ -355,7 +306,7 @@ databaseChangeLog:
             sequenceName: department_id
 
   - changeSet:
-      id: 1705804800003-16
+      id: 1705804800003-14
       author: ADI
       changes:
         - createTable:
@@ -384,7 +335,7 @@ databaseChangeLog:
             tableName: department
 
   - changeSet:
-      id: 1705804800003-17
+      id: 1705804800003-15
       author: ADI
       changes:
         - createSequence:
@@ -401,7 +352,7 @@ databaseChangeLog:
             sequenceName: municipality_id
 
   - changeSet:
-      id: 1705804800003-18
+      id: 1705804800003-16
       author: ADI
       changes:
         - createTable:
@@ -430,7 +381,7 @@ databaseChangeLog:
             tableName: municipality
 
   - changeSet:
-      id: 1705804800003-19
+      id: 1705804800003-17
       author: ADI
       changes:
         - createSequence:
@@ -447,7 +398,7 @@ databaseChangeLog:
             sequenceName: district_id
 
   - changeSet:
-      id: 1705804800003-20
+      id: 1705804800003-18
       author: ADI
       changes:
         - createTable:
@@ -475,7 +426,7 @@ databaseChangeLog:
         - dropTable:
             tableName: district
   - changeSet:
-      id: 1705804800003-21
+      id: 1705804800003-19
       author: ADI
       changes:
         - sqlFile:
@@ -486,7 +437,7 @@ databaseChangeLog:
             path: '../scripts/1.2.0/rollback-data.sql'
             relativeToChangelogFile: true
   - changeSet:
-      id: 1705804800003-22
+      id: 1705804800003-20
       author: ADI
       changes:
         - tagDatabase:

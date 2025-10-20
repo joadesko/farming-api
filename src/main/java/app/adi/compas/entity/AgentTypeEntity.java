@@ -16,4 +16,6 @@ public class AgentTypeEntity {
 	@SequenceGenerator(name = "agent_type_id", allocationSize = 1)
 	private Integer id;
 	private String name;
+	private Integer directionId;
+	
 }

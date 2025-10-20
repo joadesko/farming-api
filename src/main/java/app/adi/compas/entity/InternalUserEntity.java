@@ -15,5 +15,6 @@ import lombok.*;
 public class InternalUserEntity {
 	@Id
 	private String internalUserId;
+	private Integer directionId;
 }
 

@@ -18,7 +18,6 @@ public class RegionEntity {
 	@SequenceGenerator(name = "region_id", allocationSize = 1)
 	private Integer regionId;
 	private String name;
-	private Integer countryId;
 	@OneToMany(mappedBy = "regionId", fetch = FetchType.EAGER)
 	private List<DepartmentEntity> departments;
 }

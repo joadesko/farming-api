@@ -3,21 +3,13 @@ package app.adi.compas.mapper;
 import app.adi.compas.dto.*;
 import app.adi.compas.entity.*;
 
-public class CountryMapper {
-	public static CountryDTO toCountryDTO(CountryEntity entity) {
-		return CountryDTO.builder()
-				.countryId(entity.getCountryId())
-				.code(entity.getCode())
-				.name(entity.getName())
-				.regions(entity.getRegions().stream().map(CountryMapper::toRegionDTO).toList())
-				.build();
-	}
+public class RegionMapper {
 	
-	private static RegionDTO toRegionDTO(RegionEntity regionEntity) {
+	public static RegionDTO toRegionDTO(RegionEntity regionEntity) {
 		return RegionDTO.builder()
 				.regionId(regionEntity.getRegionId())
 				.name(regionEntity.getName())
-				.departments(regionEntity.getDepartments().stream().map(CountryMapper::toDepartmentDTO).toList())
+				.departments(regionEntity.getDepartments().stream().map(RegionMapper::toDepartmentDTO).toList())
 				.build();
 	}
 	
@@ -25,7 +17,7 @@ public class CountryMapper {
 		return DepartmentDTO.builder()
 				.departmentId(entity.getDepartmentId())
 				.name(entity.getName())
-				.municipalities(entity.getMunicipalities().stream().map(CountryMapper::toMunicipalityDTO).toList())
+				.municipalities(entity.getMunicipalities().stream().map(RegionMapper::toMunicipalityDTO).toList())
 				.build();
 	}
 	
@@ -33,7 +25,7 @@ public class CountryMapper {
 		return MunicipalityDTO.builder()
 				.municipalityId(entity.getMunicipalityId())
 				.name(entity.getName())
-				.districts(entity.getDistricts().stream().map(CountryMapper::toDistrictDTO).toList())
+				.districts(entity.getDistricts().stream().map(RegionMapper::toDistrictDTO).toList())
 				.build();
 	}
 	private static DistrictDTO toDistrictDTO(DistrictEntity entity) {

@@ -1,0 +1,221 @@
+databaseChangeLog:
+  - logicalFilePath: 0005-db.changelog.yaml
+  - changeSet:
+      id: 1705804800005-1
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: grant_response_primary_pkey
+                  name: id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: grant_request_id
+                  type: VARCHAR
+              - column:
+                  name: approval_date
+                  type: TIMESTAMP
+              - column:
+                  name: approval_data
+                  type: JSONB
+              - column:
+                  name: hash
+                  type: TEXT
+              - column:
+                  name: reason
+                  type: VARCHAR
+              - column:
+                  name: processed_by
+                  type: VARCHAR
+              - column:
+                  name: provided
+                  type: BOOLEAN
+            tableName: grant_response
+      rollback:
+        - dropTable:
+            tableName: grant_response
+  - changeSet:
+      id: 1705804800005-2
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: BIGINT
+            incrementBy: 1
+            maxValue: 9223372036854775807
+            minValue: 1
+            sequenceName: grant_provided_archived_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: grant_provided_archived_id
+  - changeSet:
+      id: 1705804800005-3
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: grant_provided_archived_pkey
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: grant_response_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: grant_request_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: provider_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: producer_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: producer_full_name
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: provided_date
+                  type: TIMESTAMP
+              - column:
+                  constraints:
+                    nullable: false
+                  name: latitude
+                  type: float8
+              - column:
+                  constraints:
+                    nullable: false
+                  name: longitude
+                  type: float8
+            tableName: grant_provided_archived
+      rollback:
+        - dropTable:
+            tableName: grant_provided_archived
+  - changeSet:
+      id: 1705804800005-4
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: payment_method_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: payment_method_id
+  - changeSet:
+      id: 1705804800005-5
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: payment_method_primary_pkey
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+            tableName: payment_method
+      rollback:
+        - dropTable:
+            tableName: payment_method
+
+  - changeSet:
+      id: 1705804800005-6
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: INTEGER
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
+            sequenceName: company_payment_method_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: company_payment_method_id
+  - changeSet:
+      id: 1705804800005-7
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: company_payment_method_primary_pkey
+                  name: id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: payment_method_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: company_id
+                  type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: phone_numbers
+                  type: JSONB
+            tableName: company_payment_method
+      rollback:
+        - dropTable:
+            tableName: company_payment_method
+
+  - changeSet:
+      id: 1705804800005-8
+      author: ADI
+      changes:
+        - sqlFile:
+            path: '../scripts/1.3.0/payment-method-data.sql'
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: '../scripts/1.3.0/rollback-payment-method-data.sql'
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 1705804800005-9
+      author: ADI
+      changes:
+        - tagDatabase:
+            tag: 1.3.0

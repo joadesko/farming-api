@@ -10,5 +10,3 @@ DELETE FROM city;
 DELETE FROM department;
 -- Empty  region table
 DELETE FROM region;
--- Empty country table
-DELETE FROM country;

@@ -12,3 +12,5 @@ DELETE FROM user_info;
 DELETE FROM user_profile;
 -- Empty account table
 DELETE FROM account;
+-- Empty direction table
+DELETE FROM direction;

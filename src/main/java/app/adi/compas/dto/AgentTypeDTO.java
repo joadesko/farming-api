@@ -10,4 +10,5 @@ import lombok.*;
 public class AgentTypeDTO {
 	private Integer id;
 	private String name;
+	private Integer directionId;
 }

@@ -2,6 +2,7 @@ package app.adi.compas.service;
 
 import app.adi.compas.dto.ActivateAccountDTO;
 import app.adi.compas.dto.ChangePasswordDTO;
+import app.adi.compas.dto.DisableAccountDTO;
 import app.adi.compas.dto.MessageResponseDTO;
 import app.adi.compas.entity.AccountEntity;
 import app.adi.compas.entity.UserEntity;
@@ -47,6 +48,16 @@ public class AccountService {
 		accountRepository.save(account);
 		log.info("Update user -> userId [{}] password", dto.getUserId());
 		return new MessageResponseDTO("password updated successfully!");
+		
+	}
+	
+	public MessageResponseDTO disableUserAccount(DisableAccountDTO dto) {
+		
+		AccountEntity account = accountRepository.findByUserId(dto.getUserId()).orElseThrow(() ->new AccountNotFoundException("Account not found"));
+		account.setAccountExpired(true);
+		accountRepository.save(account);
+		log.info("Disable user account -> userId [{}]", dto.getUserId());
+		return new MessageResponseDTO("user account disabled successfully!");
 		
 	}
 }

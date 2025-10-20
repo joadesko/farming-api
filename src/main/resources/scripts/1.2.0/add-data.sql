@@ -1,21 +1,18 @@
--- Create Country
-INSERT INTO country(country_id, code, name) VALUES (1, 'SEN', 'Sénégal');
-
 -- Create region
-INSERT INTO region(region_id, name, country_id) VALUES (1, 'DAKAR', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (2, 'ZIGUINCHOR', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (3, 'DIOURBEL', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (4, 'SAINT LOUIS', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (5, 'TAMBACOUNDA', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (6, 'KAOLACK', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (7, 'THIES', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (8, 'LOUGA', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (9, 'FATICK', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (10, 'KOLDA', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (11, 'MATAM', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (12, 'KAFFRINE', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (13, 'KEDOUGOU', 1);
-INSERT INTO region(region_id, name, country_id) VALUES (14, 'SEDHIOU', 1);
+INSERT INTO region(region_id, name) VALUES (1, 'DAKAR');
+INSERT INTO region(region_id, name) VALUES (2, 'ZIGUINCHOR');
+INSERT INTO region(region_id, name) VALUES (3, 'DIOURBEL');
+INSERT INTO region(region_id, name) VALUES (4, 'SAINT LOUIS');
+INSERT INTO region(region_id, name) VALUES (5, 'TAMBACOUNDA');
+INSERT INTO region(region_id, name) VALUES (6, 'KAOLACK');
+INSERT INTO region(region_id, name) VALUES (7, 'THIES');
+INSERT INTO region(region_id, name) VALUES (8, 'LOUGA');
+INSERT INTO region(region_id, name) VALUES (9, 'FATICK');
+INSERT INTO region(region_id, name) VALUES (10, 'KOLDA');
+INSERT INTO region(region_id, name) VALUES (11, 'MATAM');
+INSERT INTO region(region_id, name) VALUES (12, 'KAFFRINE');
+INSERT INTO region(region_id, name) VALUES (13, 'KEDOUGOU');
+INSERT INTO region(region_id, name) VALUES (14, 'SEDHIOU');
 
 -- Create department
 INSERT INTO department(department_id, name, region_id) VALUES (1, 'DAKAR', 1);
