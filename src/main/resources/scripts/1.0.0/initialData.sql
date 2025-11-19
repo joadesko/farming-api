@@ -1,10 +1,15 @@
 -- Create Profile
 INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (1, 'ROOT', 'ROOT');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (2, 'DHORT', 'DHORT');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (3, 'OTHER_DIRECTION', 'OTHER_DIRECTION');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (4, 'AGENT', 'AGENT');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (5, 'SUPPLIER', 'SUPPLIER');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (6, 'PRODUCER', 'PRODUCER');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (2, 'DHORT_ADMIN', 'DHORT_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (3, 'OTHER_DIRECTION_ADMIN', 'OTHER_DIRECTION_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (4, 'DHORT_INTERNAL', 'DHORT_INTERNAL');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (5, 'OTHER_DIRECTION_INTERNAL', 'OTHER_DIRECTION_INTERNAL');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (6, 'SUPPLIER_COMPANY_ADMIN', 'SUPPLIER_COMPANY_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (7, 'SUPPLIER_ADMIN', 'SUPPLIER_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (8, 'SUPPLIER', 'SUPPLIER');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (9, 'AGENT', 'AGENT');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (10, 'PRODUCER', 'PRODUCER');
+
 
 -- Create security function
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_DIRECTION');
@@ -12,7 +17,7 @@ INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'),
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_AGENT');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SUPPLIER_COMPANY');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SUPPLIER');
-INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SUPPLIER_COMPANY_SERVICE_POINT');
+INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_COMPANY_SERVICE_POINT');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_CAMPAIGN');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'PUBLISH_CAMPAIGN');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'ALLOCATE_FERTILIZER');

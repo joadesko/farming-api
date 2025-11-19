@@ -3,6 +3,8 @@ package app.adi.compas.constant;
 import app.adi.compas.exception.NotFoundException;
 
 public enum SecurityFunctionConstant {
+	CREATE_DIRECTION,
+	CREATE_INTERNAL_USER,
 	CREATE_AGENT,
 	CREATE_SUPPLIER_COMPANY,
 	CREATE_SUPPLIER_ADMIN,

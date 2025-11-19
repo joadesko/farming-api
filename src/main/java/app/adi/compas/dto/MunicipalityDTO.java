@@ -2,8 +2,6 @@ package app.adi.compas.dto;
 
 import lombok.*;
 
-import java.util.List;
-
 @Builder
 @Getter
 @Setter
@@ -12,6 +10,4 @@ import java.util.List;
 public class MunicipalityDTO {
 	private Integer municipalityId;
 	private String name;
-	private List<DistrictDTO> districts;
-	
 }

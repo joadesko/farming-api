@@ -3,8 +3,10 @@ package app.adi.compas.constant;
 import app.adi.compas.exception.NotFoundException;
 
 public enum ProfileCodeConstant {
-	INTERNAL_ADMIN,
-	INTERNAL,
+	DHORT_ADMIN,
+	DHORT_INTERNAL,
+	OTHER_DIRECTION_ADMIN,
+	OTHER_DIRECTION_INTERNAL,
 	AGENT,
 	PRODUCER,
 	SUPPLIER_COMPANY_ADMIN,

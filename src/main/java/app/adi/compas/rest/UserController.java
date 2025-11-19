@@ -14,12 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Slf4j
 @AllArgsConstructor
-@Tag(name = "User Profile API")
-public class UserProfileController {
+@Tag(name = "User API")
+public class UserController {
 	private final UserService userService;
 	
 	@GetMapping("/users/{userId}")
-	public ResponseEntity<UserDTO> retrieveAgent(@PathVariable String userId) {
+	public ResponseEntity<UserDTO> retrieveUser(@PathVariable String userId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.userService.retrieveUserProfileData(userId));
 	}
 

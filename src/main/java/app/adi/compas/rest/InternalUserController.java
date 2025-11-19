@@ -47,7 +47,7 @@ public class InternalUserController {
 	
 	@GetMapping("/internal-users/{internalUserId}")
 	public ResponseEntity<InternalUserDTO> retrieveInternalUser(@PathVariable String internalUserId) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.internalUserService.retrieveInternalUser(internalUserId));
+		return ResponseEntity.status(HttpStatus.OK).body(this.internalUserService.retrieveInternalUser(internalUserId));
 	}
 	
 	@PutMapping("/internal-users")

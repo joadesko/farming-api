@@ -25,13 +25,7 @@ public class RegionMapper {
 		return MunicipalityDTO.builder()
 				.municipalityId(entity.getMunicipalityId())
 				.name(entity.getName())
-				.districts(entity.getDistricts().stream().map(RegionMapper::toDistrictDTO).toList())
 				.build();
 	}
-	private static DistrictDTO toDistrictDTO(DistrictEntity entity) {
-		return DistrictDTO.builder()
-				.districtId(entity.getDistrictId())
-				.name(entity.getName())
-				.build();
-	}
+
 }

@@ -3,8 +3,6 @@ package app.adi.compas.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.List;
-
 @Entity
 @Table(name = "municipality")
 @AllArgsConstructor
@@ -19,6 +17,4 @@ public class MunicipalityEntity {
 	private Integer municipalityId;
 	private String name;
 	private Integer departmentId;
-	@OneToMany(mappedBy = "municipalityId", fetch = FetchType.EAGER)
-	private List<DistrictEntity> districts;
 }
