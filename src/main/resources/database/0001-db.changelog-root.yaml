@@ -76,8 +76,6 @@ databaseChangeLog:
                  name: id
                  type: INTEGER
               - column:
-                  constraints:
-                    nullable: false
                   name: acronym
                   type: VARCHAR
               - column:
@@ -85,9 +83,6 @@ databaseChangeLog:
                     nullable: false
                   name: name
                   type: VARCHAR
-              - column:
-                  name: regions
-                  type: JSONB
               - column:
                   name: contact
                   type: JSONB
@@ -110,6 +105,57 @@ databaseChangeLog:
             incrementBy: 1
             maxValue: 2147483647
             minValue: 1
+            sequenceName: sddr_id
+            startValue: 1
+      rollback:
+        - dropSequence:
+            sequenceName: sddr_id
+
+  - changeSet:
+      id: 705804800001-6
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: sddr_primary_pkey
+                 name: id
+                 type: INTEGER
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR
+              - column:
+                 constraints:
+                   nullable: false
+                 name: departments
+                 type: JSONB
+              - column:
+                  name: contact
+                  type: JSONB
+              - column:
+                  name: address
+                  type: JSONB
+            tableName: sddr
+      rollback:
+        - dropTable:
+            tableName: sddr
+
+  - changeSet:
+      id: 705804800001-7
+      author: ADI
+      changes:
+        - createSequence:
+            cacheSize: 1
+            cycle: false
+            dataType: integer
+            incrementBy: 1
+            maxValue: 2147483647
+            minValue: 1
             sequenceName: company_id
             startValue: 1
       rollback:
@@ -117,7 +163,7 @@ databaseChangeLog:
             sequenceName: company_id
 
   - changeSet:
-      id: 705804800001-6
+      id: 705804800001-8
       author: ADI
       changes:
         - createTable:
@@ -135,10 +181,8 @@ databaseChangeLog:
                   name: name
                   type: VARCHAR
               - column:
-                     constraints:
-                       nullable: false
-                     name: registration_number
-                     type: VARCHAR
+                  name: registration_number
+                  type: VARCHAR
               - column:
                   name: contact
                   type: JSONB
@@ -151,7 +195,7 @@ databaseChangeLog:
             tableName: company
 
   - changeSet:
-      id: 705804800001-7
+      id: 705804800001-9
       author: ADI
       changes:
         - createSequence:
@@ -168,7 +212,7 @@ databaseChangeLog:
             sequenceName: company_service_point_id
 
   - changeSet:
-      id: 705804800001-8
+      id: 705804800001-10
       author: ADI
       changes:
         - createTable:
@@ -199,7 +243,7 @@ databaseChangeLog:
             tableName: company_service_point
 
   - changeSet:
-      id: 705804800001-9
+      id: 705804800001-11
       author: ADI
       changes:
         - createTable:
@@ -256,7 +300,7 @@ databaseChangeLog:
             tableName: user_info
 
   - changeSet:
-      id: 705804800001-10
+      id: 705804800001-12
       author: ADI
       changes:
         - createTable:
@@ -265,21 +309,44 @@ databaseChangeLog:
                   constraints:
                     nullable: false
                     primaryKey: true
-                    primaryKeyName: internal_user_primary_pkey
-                  name: internal_user_id
+                    primaryKeyName: direction_user_primary_pkey
+                  name: direction_user_id
                   type: VARCHAR
               - column:
                   constraints:
                     nullable: false
                   name: direction_id
                   type: INTEGER
-            tableName: internal_user
+            tableName: direction_user
       rollback:
         - dropTable:
-            tableName: internal_user
+            tableName: direction_user
 
   - changeSet:
-      id: 705804800001-11
+      id: 705804800001-13
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: sddr_user_primary_pkey
+                  name: sddr_user_id
+                  type: VARCHAR
+              - column:
+                  constraints:
+                    nullable: false
+                  name: sddr_id
+                  type: INTEGER
+            tableName: sddr_user
+      rollback:
+        - dropTable:
+            tableName: sddr_user
+
+  - changeSet:
+      id: 705804800001-14
       author: ADI
       changes:
         - createTable:
@@ -302,7 +369,7 @@ databaseChangeLog:
             tableName: company_user
 
   - changeSet:
-      id: 705804800001-12
+      id: 705804800001-15
       author: ADI
       changes:
         - createSequence:
@@ -319,7 +386,7 @@ databaseChangeLog:
             sequenceName: account_id
 
   - changeSet:
-      id: 705804800001-13
+      id: 705804800001-16
       author: ADI
       changes:
         - createTable:
@@ -364,7 +431,7 @@ databaseChangeLog:
             tableName: account
 
   - changeSet:
-      id: 705804800001-14
+      id: 705804800001-17
       author: ADI
       changes:
         - createSequence:
@@ -381,7 +448,7 @@ databaseChangeLog:
             sequenceName: user_profile_id
 
   - changeSet:
-      id: 705804800001-15
+      id: 705804800001-18
       author: ADI
       changes:
         - createTable:
@@ -409,7 +476,7 @@ databaseChangeLog:
             tableName: user_profile
 
   - changeSet:
-      id: 705804800001-16
+      id: 705804800001-19
       author: ADI
       changes:
         - createSequence:
@@ -426,7 +493,7 @@ databaseChangeLog:
             sequenceName: security_function_id
 
   - changeSet:
-      id: 705804800001-17
+      id: 705804800001-20
       author: ADI
       changes:
         - createTable:
@@ -449,7 +516,7 @@ databaseChangeLog:
             tableName: security_function
 
   - changeSet:
-      id: 705804800001-18
+      id: 705804800001-21
       author: ADI
       changes:
         - createSequence:
@@ -466,7 +533,7 @@ databaseChangeLog:
             sequenceName: agent_type_id
 
   - changeSet:
-       id: 705804800001-19
+       id: 705804800001-22
        author: ADI
        changes:
          - createTable:
@@ -478,7 +545,6 @@ databaseChangeLog:
                     primaryKeyName: agent_type_primary_pkey
                   name: id
                   type: INTEGER
-
                - column:
                   constraints:
                     nullable: false
@@ -495,8 +561,7 @@ databaseChangeLog:
              tableName: agent_type
 
   - changeSet:
-
-      id: 705804800001-20
+      id: 705804800001-23
       author: ADI
       changes:
         - createTable:
@@ -519,7 +584,30 @@ databaseChangeLog:
              tableName: user_agent
 
   - changeSet:
-     id: 705804800001-21
+      id: 705804800001-24
+      author: ADI
+      changes:
+        - createTable:
+            columns:
+              - column:
+                 constraints:
+                   nullable: false
+                   primaryKey: true
+                   primaryKeyName: sddr_agent_pkey
+                 name: user_id
+                 type: VARCHAR
+              - column:
+                 constraints:
+                   nullable: false
+                 name: sddr_id
+                 type: INTEGER
+            tableName: sddr_agent
+      rollback:
+         - dropTable:
+             tableName: sddr_agent
+
+  - changeSet:
+     id: 705804800001-25
      author: ADI
      changes:
        - createTable:
@@ -537,7 +625,7 @@ databaseChangeLog:
            tableName: producer
 
   - changeSet:
-     id: 705804800001-22
+     id: 705804800001-26
      author: ADI
      changes:
        - createTable:
@@ -562,7 +650,7 @@ databaseChangeLog:
            tableName: user_profile_security_function
 
   - changeSet:
-      id: 705804800001-23
+      id: 705804800001-27
       author: ADI
       changes:
         - sqlFile:
@@ -574,7 +662,7 @@ databaseChangeLog:
             relativeToChangelogFile: true
 
   - changeSet:
-      id: 705804800001-24
+      id: 705804800001-28
       author: ADI
       changes:
         - tagDatabase:

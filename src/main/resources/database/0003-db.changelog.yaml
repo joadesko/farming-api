@@ -391,8 +391,21 @@ databaseChangeLog:
         - sqlFile:
             path: '../scripts/1.2.0/rollbackRegionsData.sql'
             relativeToChangelogFile: true
+
   - changeSet:
-      id: 1705804800003-20
+      id: 1705804800003-18
+      author: ADI
+      changes:
+        - sqlFile:
+            path: '../scripts/1.2.0/addFertilizersAndCropData.sql'
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: '../scripts/1.2.0/rollbackAddFertilizersAndCropData.sql'
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: 1705804800003-19
       author: ADI
       changes:
         - tagDatabase:

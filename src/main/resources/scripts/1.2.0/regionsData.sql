@@ -633,8 +633,7 @@ INSERT INTO municipality(municipality_id, name, department_id) VALUES (457, 'NYA
 -- Create department KOLDA region
 INSERT INTO department(department_id, name, region_id) VALUES (41, 'KOLDA', 13);
 INSERT INTO department(department_id, name, region_id) VALUES (42, 'VELINGARA', 13);
-INSERT INTO department(department_id, name, region_id) VALUES (43, 'MEDINA YORO', 13);
-INSERT INTO department(department_id, name, region_id) VALUES (44, 'FOULAH', 13);
+INSERT INTO department(department_id, name, region_id) VALUES (43, 'MEDINA YORO FOULAH', 13);
 
 -- create municipality for KOLDA department
 INSERT INTO municipality(municipality_id, name, department_id) VALUES (458, 'KOLDA', 41);
@@ -670,73 +669,70 @@ INSERT INTO municipality(municipality_id, name, department_id) VALUES (485, 'DIA
 INSERT INTO municipality(municipality_id, name, department_id) VALUES (486, 'KABENDOU', 42);
 INSERT INTO municipality(municipality_id, name, department_id) VALUES (487, 'KOUNKANE', 42);
 
--- create municipality for MEDINA YORO department
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (488, 'MEDINA YORO', 43);
-
--- create municipality for FOULAH department
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (489, 'FOULAH', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (490, 'MFAFACOUROU', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (491, 'BADION', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (492, 'NDORNA', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (493, 'BIGNARABE', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (494, 'BOUROUCO', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (495, 'KOULINTO', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (496, 'DINGUIRAYE', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (497, 'KEREWANE', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (498, 'NIAMING', 44);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (499, 'PATA', 44);
+-- create municipality for MEDINA YORO FOULAH department
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (488, 'MEDINA YORO FOULAH', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (490, 'MFAFACOUROU', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (491, 'BADION', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (492, 'NDORNA', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (493, 'BIGNARABE', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (494, 'BOUROUCO', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (495, 'KOULINTO', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (496, 'DINGUIRAYE', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (497, 'KEREWANE', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (498, 'NIAMING', 43);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (499, 'PATA', 43);
 
 -- Create department SEDHIOU region
 
-INSERT INTO department(department_id, name, region_id) VALUES (45, 'SEDHIOU', 14);
-INSERT INTO department(department_id, name, region_id) VALUES (46, 'BOUNKILING', 14);
-INSERT INTO department(department_id, name, region_id) VALUES (47, 'GOUDOMP', 14);
+INSERT INTO department(department_id, name, region_id) VALUES (44, 'SEDHIOU', 14);
+INSERT INTO department(department_id, name, region_id) VALUES (45, 'BOUNKILING', 14);
+INSERT INTO department(department_id, name, region_id) VALUES (46, 'GOUDOMP', 14);
 
 -- create municipality for SEDHIOU department
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (500, 'SEDHIOU', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (501, 'MARSASSOUM', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (502, 'DIENDE', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (503, 'SAKAR', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (504, 'DIANNAH BA', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (505, 'KOUSSY', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (506, 'OUDOUCAR', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (507, 'SAMA KANTA PEULH', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (508, 'DIANAH MALARY', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (509, 'BENET - BIJINI', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (510, 'SANSAMBA', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (511, 'DJIBABOUYA', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (512, 'BAMBALI', 45);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (513, 'DJIREDJI', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (500, 'SEDHIOU', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (501, 'MARSASSOUM', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (502, 'DIENDE', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (503, 'SAKAR', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (504, 'DIANNAH BA', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (505, 'KOUSSY', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (506, 'OUDOUCAR', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (507, 'SAMA KANTA PEULH', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (508, 'DIANAH MALARY', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (509, 'BENET - BIJINI', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (510, 'SANSAMBA', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (511, 'DJIBABOUYA', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (512, 'BAMBALI', 44);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (513, 'DJIREDJI', 44);
 
 -- create municipality for BOUNKILING department
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (514, 'BOUNKILING', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (515, 'BOGHAL', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (516, 'TANKON', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (517, 'DJINANY', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (518, 'NDIAMALATHIEL', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (519, 'NDIAMACOUTA', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (520, 'BONA', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (521, 'DIACOUNDA', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (522, 'INOR', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (523, 'KANDION MANGANA', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (524, 'DIAROUME', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (525, 'DIAMBATY', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (526, 'FAOUNE', 46);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (527, 'MADINA WANDIFA', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (514, 'BOUNKILING', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (515, 'BOGHAL', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (516, 'TANKON', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (517, 'DJINANY', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (518, 'NDIAMALATHIEL', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (519, 'NDIAMACOUTA', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (520, 'BONA', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (521, 'DIACOUNDA', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (522, 'INOR', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (523, 'KANDION MANGANA', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (524, 'DIAROUME', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (525, 'DIAMBATY', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (526, 'FAOUNE', 45);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (527, 'MADINA WANDIFA', 45);
 
 -- create municipality for GOUDOMP department
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (528, 'GOUDOMP', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (529, 'DJIBANAR', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (530, 'KAOUR', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (531, 'MANGAROUNGOU SANTO', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (532, 'SIMBADI BALANTE', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (533, 'YARANG BALANTE', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (534, 'DIATTACOUNDA', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (535, 'SAMINE', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (536, 'KARANTABA', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (537, 'KOLIBANTANG', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (538, 'NIAGHA', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (538, 'SIMBANDI BRASSOU', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (542, 'BAGHERE', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (544, 'DIOUBOUDOU', 47);
-INSERT INTO municipality(municipality_id, name, department_id) VALUES (545, 'TANAFF', 47);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (528, 'GOUDOMP', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (529, 'DJIBANAR', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (530, 'KAOUR', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (531, 'MANGAROUNGOU SANTO', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (532, 'SIMBADI BALANTE', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (533, 'YARANG BALANTE', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (534, 'DIATTACOUNDA', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (535, 'SAMINE', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (536, 'KARANTABA', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (537, 'KOLIBANTANG', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (538, 'NIAGHA', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (538, 'SIMBANDI BRASSOU', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (542, 'BAGHERE', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (544, 'DIOUBOUDOU', 46);
+INSERT INTO municipality(municipality_id, name, department_id) VALUES (545, 'TANAFF', 46);
