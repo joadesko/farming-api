@@ -15,4 +15,5 @@ public class MobileCampaignDTO extends BaseCampaignDTO {
 	private GrantRequestMobileDTO request;
 	private GrantResponseMobileDTO response;
 	private CampaignReceiptDTO receipt;
+	private CampaignAllocatedFertilizersDTO allocatedFertilizers;
 }

@@ -8,6 +8,7 @@ import app.adi.compas.mapper.CampaignMapper;
 import app.adi.compas.mapper.GrantRequestMapper;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
+import app.adi.compas.repository.CampaignGovernmentAllocationRepository;
 import app.adi.compas.repository.CampaignRepository;
 import app.adi.compas.repository.GrantRequestRepository;
 import app.adi.compas.repository.GrantResponseRepository;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.springframework.data.domain.Sort.Direction.ASC;
 import static org.springframework.data.domain.Sort.Direction.DESC;
@@ -33,6 +35,7 @@ public class CampaignService {
 	private final CampaignRepository campaignRepository;
 	private final GrantRequestRepository grantRequestRepository;
 	private final GrantResponseRepository grantResponseRepository;
+	private final CampaignGovernmentAllocationRepository campaignGovernmentAllocationRepository;
 	private final CampaignGovernmentAllocationService campaignGovernmentAllocationService;
 	private final CampaignCompanyAllocationService campaignCompanyAllocationService;
 	
@@ -69,6 +72,7 @@ public class CampaignService {
 		List<CampaignEntity> campaignEntities = this.campaignRepository.findAll();
 		List<MobileCampaignDTO>  campaignsData = campaignEntities.stream().map(CampaignMapper::toMobileCampaignDTO).toList();
 		List<GrantRequestMobileDTO>  requests = this.retrieveAllGrantRequest();
+		List<CampaignAllocatedFertilizersDTO> allocatedFertilizers = this.retrieveAllocatedFertilizers();
 		
 		List<CampaignReceiptDTO> receipts = this.retrieveCampaignReceipts();
 		List<GrantResponseMobileDTO> responses = this.retrieveAllGrantResponses();
@@ -79,6 +83,7 @@ public class CampaignService {
 			requests.stream().filter(request -> request.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setRequest);
 			receipts.stream().filter(receipt -> receipt.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setReceipt);
 			responses.stream().filter(response -> response.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setResponse);
+			allocatedFertilizers.stream().filter(campaignFertilizers -> campaignFertilizers.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setAllocatedFertilizers);
 			list.add(campaignsDatum);
 		}
 		return list;
@@ -114,4 +119,27 @@ public class CampaignService {
 		return this.grantResponseRepository.retrieveAllUserGrantResponses(this.getAccountDTO().getUserId());
 	}
 	
+	private List<CampaignAllocatedFertilizersDTO> retrieveAllocatedFertilizers() {
+		List<CampaignFertilizerDTO> campaignFertilizerList = this.campaignGovernmentAllocationRepository.retrieveCampaignAllocatedFertilizers();
+		return campaignFertilizerList.stream()
+				.collect(Collectors.groupingBy(CampaignFertilizerDTO::getCampaignId))
+				.entrySet()
+				.stream()
+				.map(entry -> new CampaignAllocatedFertilizersDTO(entry.getKey(),
+						entry.getValue().stream()
+								.map(dto -> new FertilizerDTO(
+										dto.getId(),
+										dto.getName(),
+										dto.getUnit(),
+										dto.getFertilizerTypeId()
+								))
+								.toList()
+				))
+				.toList();
+	}
+	
+	
 }
+
+
+
