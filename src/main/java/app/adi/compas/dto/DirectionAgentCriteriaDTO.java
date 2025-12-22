@@ -9,6 +9,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Getter
 @Setter
-public class InternalUserCriteriaDTO {
-	String profileCode;
+public class DirectionAgentCriteriaDTO {
+	Integer directionId;
+	Integer agentTypeId;
 }

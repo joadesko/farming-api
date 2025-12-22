@@ -41,7 +41,7 @@ public class SupplierCompanyService {
 		CompanyEntity companyEntity = CompanyMapper.toCompany(supplierCompanyDTO.getCompany());
 		this.companyRepository.save(companyEntity);
 		UserEntity  userEntity = this.userService.createUser(supplierCompanyDTO.getCompanyAdmin(), ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN,
-				List.of(CREATE_SUPPLIER_ADMIN.name(), CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()));
+				List.of(CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()));
 		CompanyUserEntity companyUserEntity = CompanyUserEntity.builder().companyId(companyEntity.getId()).userId(userEntity.getUserId()).build();
 		this.companyUserRepository.save(companyUserEntity);
 		CompanyServicePointDTO companyServicePointDTO = CompanyServicePointDTO.builder()

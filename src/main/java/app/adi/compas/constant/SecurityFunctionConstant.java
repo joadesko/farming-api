@@ -3,20 +3,20 @@ package app.adi.compas.constant;
 import app.adi.compas.exception.NotFoundException;
 
 public enum SecurityFunctionConstant {
-	CREATE_DIRECTION,
-	CREATE_INTERNAL_USER,
+	CREATE_SDDR,
+	CREATE_DIRECTION_USER,
+	CREATE_SDDR_USER,
 	CREATE_AGENT,
 	CREATE_SUPPLIER_COMPANY,
-	CREATE_SUPPLIER_ADMIN,
 	CREATE_SUPPLIER,
 	CREATE_COMPANY_SERVICE_POINT,
 	SUPPLIER,
 	AGENT,
 	PRODUCER,
-	INTERNAL,
 	CREATE_CAMPAIGN,
 	PUBLISH_CAMPAIGN,
 	ALLOCATE_FERTILIZER,
+	VALIDATE_FERTILIZER_REQUEST,
 	APPROVE_FERTILIZER_REQUEST,
 	VIEW_STATISTICS;
 	
@@ -29,3 +29,4 @@ public enum SecurityFunctionConstant {
 		throw new NotFoundException("Security function code not found");
 	}
 }
+

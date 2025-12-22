@@ -310,7 +310,7 @@ databaseChangeLog:
                     nullable: false
                     primaryKey: true
                     primaryKeyName: direction_user_primary_pkey
-                  name: direction_user_id
+                  name: user_id
                   type: VARCHAR
               - column:
                   constraints:
@@ -333,7 +333,7 @@ databaseChangeLog:
                     nullable: false
                     primaryKey: true
                     primaryKeyName: sddr_user_primary_pkey
-                  name: sddr_user_id
+                  name: user_id
                   type: VARCHAR
               - column:
                   constraints:
@@ -546,11 +546,6 @@ databaseChangeLog:
                   name: id
                   type: INTEGER
                - column:
-                  constraints:
-                    nullable: false
-                  name: direction_id
-                  type: INTEGER
-               - column:
                    constraints:
                      nullable: false
                    name: name
@@ -570,18 +565,23 @@ databaseChangeLog:
                  constraints:
                    nullable: false
                    primaryKey: true
-                   primaryKeyName: user_agent_pkey
+                   primaryKeyName: direction_agent_pkey
                  name: user_id
                  type: VARCHAR
               - column:
                  constraints:
                    nullable: false
+                 name: direction_id
+                 type: INTEGER
+              - column:
+                 constraints:
+                   nullable: false
                  name: agent_type_id
                  type: INTEGER
-            tableName: user_agent
+            tableName: direction_agent
       rollback:
          - dropTable:
-             tableName: user_agent
+             tableName: direction_agent
 
   - changeSet:
       id: 705804800001-24
@@ -600,6 +600,11 @@ databaseChangeLog:
                  constraints:
                    nullable: false
                  name: sddr_id
+                 type: INTEGER
+              - column:
+                 constraints:
+                   nullable: false
+                 name: agent_type_id
                  type: INTEGER
             tableName: sddr_agent
       rollback:

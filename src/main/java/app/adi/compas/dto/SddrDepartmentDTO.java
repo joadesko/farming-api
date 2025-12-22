@@ -7,7 +7,7 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class DirectionRegionDTO {
-	private Integer regionId;
+public class SddrDepartmentDTO {
+	private Integer id;
 	private String name;
 }

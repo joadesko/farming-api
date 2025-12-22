@@ -62,7 +62,7 @@ public class CampaignController {
 	}
 	
 	@GetMapping("/campaigns/{campaignId}")
-	public ResponseEntity<CampaignDTO> retrieveUser(@PathVariable Integer campaignId) {
+	public ResponseEntity<CampaignDTO> retrieveCampaign(@PathVariable Integer campaignId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getCampaign(campaignId));
 	}
 	

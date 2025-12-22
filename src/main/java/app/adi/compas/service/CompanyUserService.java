@@ -35,7 +35,7 @@ public class CompanyUserService {
 	private final CompanyUserRepository companyUserRepository;
 	private final CompanyRepository companyRepository;
 	private final UserService userService;
-	private static final Map<ProfileCodeConstant, List<String>> COMPANY_USER_ROLES = Map.of(ProfileCodeConstant.SUPPLIER_ADMIN, List.of(CREATE_SUPPLIER_ADMIN.name(), CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()), ProfileCodeConstant.SUPPLIER, List.of(SUPPLIER.name()));
+	private static final Map<ProfileCodeConstant, List<String>> COMPANY_USER_ROLES = Map.of(ProfileCodeConstant.SUPPLIER_ADMIN, List.of(CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()), ProfileCodeConstant.SUPPLIER, List.of(SUPPLIER.name()));
 	
 	public CompanyUserDTO createSupplier(CompanyUserDTO companyUserDTO) {
 		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyUserDTO.getCompanyId());

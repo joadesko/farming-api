@@ -6,15 +6,15 @@ import jakarta.persistence.Table;
 import lombok.*;
 
 @Entity
-@Table(name = "user_agent")
+@Table(name = "direction_user")
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
 @Builder
-public class UserAgentEntity {
+public class DirectionUserEntity {
 	@Id
 	private String userId;
-	private Integer agentTypeId;
+	private Integer directionId;
 }
 

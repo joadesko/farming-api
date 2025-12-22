@@ -16,12 +16,12 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-public class InternalUserDTO extends UserDTO implements Serializable {
+public class DirectionUserDTO extends UserDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 10L;
 	private String profileCode;
 	private List<SecurityFunctionConstant> roles;
 	
-	public InternalUserDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, String profileCode) {
+	public DirectionUserDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, String profileCode) {
 		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified);
 		this.profileCode = profileCode;
 	}

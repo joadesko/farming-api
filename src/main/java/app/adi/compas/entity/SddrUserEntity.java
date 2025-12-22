@@ -6,15 +6,15 @@ import jakarta.persistence.Table;
 import lombok.*;
 
 @Entity
-@Table(name = "internal_user")
+@Table(name = "sddr_user")
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
 @Builder
-public class InternalUserEntity {
+public class SddrUserEntity {
 	@Id
-	private String internalUserId;
-	private Integer directionId;
+	private String userId;
+	private Integer sddrId;
 }
 

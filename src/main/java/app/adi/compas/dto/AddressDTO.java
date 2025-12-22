@@ -18,8 +18,6 @@ public class AddressDTO implements Serializable {
 	private String department;
 	private int municipalityCode;
 	private String municipality;
-	private int districtCode;
-	private String district;
 	private String otherAddress;
 	private double lat;
 	private double lon;

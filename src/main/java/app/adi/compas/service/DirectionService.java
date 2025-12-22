@@ -1,21 +1,26 @@
 package app.adi.compas.service;
 
-import app.adi.compas.constant.DirectionSortedColumn;
+import app.adi.compas.constant.ProfileCodeConstant;
+import app.adi.compas.constant.SecurityFunctionConstant;
+import app.adi.compas.constant.UserSortedColumn;
 import app.adi.compas.dto.DirectionDTO;
-import app.adi.compas.entity.AgentTypeEntity;
-import app.adi.compas.entity.DirectionEntity;
+import app.adi.compas.dto.DirectionUserDTO;
+import app.adi.compas.dto.DirectionUserCriteriaDTO;
+import app.adi.compas.entity.*;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.DirectionMapper;
+import app.adi.compas.mapper.UserMapper;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
-import app.adi.compas.repository.AgentTypeRepository;
-import app.adi.compas.repository.DirectionRepository;
+import app.adi.compas.repository.*;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 import static org.springframework.data.domain.Sort.Direction.ASC;
 import static org.springframework.data.domain.Sort.Direction.DESC;
@@ -26,40 +31,61 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @Transactional
 public class DirectionService {
 	private final DirectionRepository directionRepository;
-	private final AgentTypeRepository agentTypeRepository;
-	
-	public DirectionDTO createDirection(DirectionDTO directionDTO) {
-		DirectionEntity directionEntity = DirectionMapper.toDirectionEntity(directionDTO);
-		this.directionRepository.save(directionEntity);
-		AgentTypeEntity agentTypeEntity = AgentTypeEntity.builder().name(directionDTO.getAcronym())
-				.directionId(directionEntity.getId()).build();
-		this.agentTypeRepository.save(agentTypeEntity);
-		directionDTO.setDirectionId(directionEntity.getId());
-		log.info("Direction has been created: directionId [{}]", directionEntity.getId());
-		return directionDTO;
-	}
+	private final UserService userService;
+	private final UserRepository userRepository;
+	private final DirectionUserRepository directionUserRepository;
+	private final UserProfileRepository userProfileRepository;
 	
 	public DirectionDTO updateDirection(Integer directionId, DirectionDTO dto) {
 		DirectionEntity directionEntity = this.directionRepository.findById(directionId).orElseThrow(() ->  new NotFoundException("Direction not found"));
-		AgentTypeEntity agentTypeEntity = this.agentTypeRepository.findByDirectionId(directionId).orElseThrow(() ->  new NotFoundException("Agent type not found"));
-		dto.setDirectionId(directionId);
+		dto.setId(directionId);
 		directionEntity.setAcronym(dto.getAcronym());
 		directionEntity.setName(dto.getName());
-		directionEntity.setRegions(dto.getRegions());
 		directionEntity.setContact(dto.getContact());
 		directionEntity.setAddress(dto.getAddress());
 		this.directionRepository.save(directionEntity);
-		agentTypeEntity.setName(dto.getAcronym());
-		this.agentTypeRepository.save(agentTypeEntity);
-		dto.setDirectionId(directionEntity.getId());
-		log.info("Direction has been updated: directionId [{}]", directionEntity.getId());
+		log.info("Direction has been updated: id [{}]", directionEntity.getId());
 		return dto;
 	}
 	
-	public PagedResults<DirectionDTO> getAllDirections(DirectionSortedColumn directionSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
-		Page<DirectionEntity> directions = this.directionRepository.findAll(
-				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, directionSortedColumn.getColumn()));
-		return new PagedResults<>(directions.getTotalElements(), directions.stream().map(DirectionMapper::toDirectionDTO).toList());
+	public DirectionDTO retrieveDirection(String userId) {
+		DirectionEntity directionEntity = this.directionRepository.retrieveDirection(userId).orElseThrow(() ->  new NotFoundException("Direction not found"));
+		return DirectionMapper.toDirectionDTO(directionEntity);
+	}
+	
+	public DirectionUserDTO createDirectionUser (Integer directionId, DirectionUserDTO directionUserDTO) {
+		ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(directionUserDTO.getProfileCode());
+		List<String> roles = directionUserDTO.getRoles().stream().map(Enum::name).toList();
+		UserEntity user = this.userService.createUser(directionUserDTO, profileCodeConstant, roles);
+		this.directionUserRepository.save(DirectionUserEntity.builder().userId(user.getUserId()).directionId(directionId).build());
+		directionUserDTO.setUserId(user.getUserId());
+		log.info("User has been created: userId [{}]", user.getUserId());
+		return directionUserDTO;
+	}
+	
+	public DirectionUserDTO updateDirectionUser(String userId, DirectionUserDTO directionUserDTO) {
+		directionUserDTO.setUserId(userId);
+		ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(directionUserDTO.getProfileCode());
+		List<String> roles = directionUserDTO.getRoles().stream().map(Enum::name).toList();
+		this.userService.updateUserAndRoles(directionUserDTO, profileCodeConstant, roles);
+		log.info("DirectionUser has been updated: userId [{}]", userId);
+		return directionUserDTO;
+	}
+	
+	public DirectionUserDTO retrieveDirectionUser(String userId) {
+		UserEntity  user = this.userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
+		UserProfileEntity userProfileEntity =this.userProfileRepository.findByUserId(user.getUserId()).orElseThrow(() -> new NotFoundException("User profile not found"));
+		DirectionUserDTO directionUserDTO = UserMapper.toDirectionUserDTO(user);
+		directionUserDTO.setProfileCode(userProfileEntity.getProfile().getProfileCode());
+		directionUserDTO.setRoles(userProfileEntity.getSecurityFunctions().stream().map(securityFunctionEntity -> SecurityFunctionConstant.getSecurityFunctionConstant(securityFunctionEntity.getRole())).toList());
+		log.info("DirectionUser with id [{}] been retrieved", userId);
+		return directionUserDTO;
+	}
+	
+	
+	public PagedResults<DirectionUserDTO> retrieveAllDirectionUsers(DirectionUserCriteriaDTO directionUserCriteriaDTO, UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<DirectionUserDTO> internalUsers = this.directionUserRepository.retrieveAllDirectionUsers(directionUserCriteriaDTO, PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
+		return new PagedResults<>(internalUsers.getTotalElements(), internalUsers.stream().toList());
 	}
 	
 	

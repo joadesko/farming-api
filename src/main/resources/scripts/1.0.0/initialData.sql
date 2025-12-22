@@ -1,20 +1,24 @@
 -- Create Profile
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (1, 'DIRECTION_ADMIN', 'DIRECTION_ADMIN');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (2, 'SDDR_ADMIN', 'SDDR_ADMIN');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (3, 'DIRECTION_USER', 'DIRECTION_USER');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (4, 'SDDR_USER', 'SDDR_USER');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (5, 'SUPPLIER_COMPANY_ADMIN', 'SUPPLIER_COMPANY_ADMIN');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (6, 'SUPPLIER_ADMIN', 'SUPPLIER_ADMIN');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (7, 'SUPPLIER', 'SUPPLIER');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (8, 'AGENT', 'AGENT');
-INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (9, 'PRODUCER', 'PRODUCER');
-
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (1, 'DIRECTION_SUPER_ADMIN', 'DIRECTION_SUPER_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (2, 'DIRECTION_ADMIN', 'DIRECTION_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (3, 'SDDR_SUPER_ADMIN', 'SDDR_SUPER_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (4, 'SDDR_ADMIN', 'SDDR_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (5, 'DIRECTION_USER', 'DIRECTION_USER');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (6, 'SDDR_USER', 'SDDR_USER');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (7, 'SUPPLIER_COMPANY_ADMIN', 'SUPPLIER_COMPANY_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (8, 'SUPPLIER_ADMIN', 'SUPPLIER_ADMIN');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (9, 'SUPPLIER', 'SUPPLIER');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (10, 'AGENT', 'AGENT');
+INSERT INTO profile(profile_id, profile_code, profile_name) VALUES (11, 'PRODUCER', 'PRODUCER');
 
 -- Create security function
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SDDR');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_DIRECTION_USER');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SDDR_USER');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_AGENT');
+INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'SUPPLIER');
+INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'AGENT');
+INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'PRODUCER');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SUPPLIER_COMPANY');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_SUPPLIER');
 INSERT INTO security_function(id, role) VALUES (nextval('security_function_id'), 'CREATE_COMPANY_SERVICE_POINT');
@@ -32,18 +36,18 @@ VALUES (1, 'DHORT', 'DHORT');
 -- Create DHORT Admin
 INSERT INTO user_info(user_id, first_name, last_name, cni)
 VALUES ('61a6697d0-d9ab-11ef-aebe-325096b39f48', 'DHORT', 'DHORT', '2-001-1234-56789');
--- Create internal user
-INSERT INTO direction_user(internal_user_id, direction_id)
+-- Create direction user
+INSERT INTO direction_user(user_id, direction_id)
 VALUES ('61a6697d0-d9ab-11ef-aebe-325096b39f48', 1);
 
 -- Create DHORT user profile
-INSERT INTO user_profile(user_profile_id, user_id, profile_id) VALUES (1, '61a6697d0-d9ab-11ef-aebe-325096b39f48', 2);
+INSERT INTO user_profile(user_profile_id, user_id, profile_id) VALUES (nextval('user_profile_id'), '61a6697d0-d9ab-11ef-aebe-325096b39f48', 1);
 
--- Create Root user account
+-- Create DHORT user account
 INSERT INTO account(account_id, username, user_id, password)
 VALUES (nextval('account_id'), '(+221) 77-835-17-02', '61a6697d0-d9ab-11ef-aebe-325096b39f48', '$2a$12$nLVEj/1mg4bZdDjQPZ3Usux.sBAm2W5lh6y3.9Fnz5.Q3PWm18hyi');
 
--- Create Root user_profile_security_function
+-- Create DHORT user_profile_security_function
 INSERT INTO user_profile_security_function(user_profile_id, security_function_id)
 VALUES
     (1, 1),
@@ -58,15 +62,18 @@ VALUES
     (1, 10),
     (1, 11),
     (1, 12),
-    (1, 13);
+    (1, 13),
+    (1, 14),
+    (1, 15),
+    (1, 16);
 
 
 -- Create agent type
-INSERT INTO agent_type(id, name, direction_id) VALUES (nextval('agent_type_id'), 'DHORT', 1);
-INSERT INTO agent_type(id, name, direction_id) VALUES (-100, 'Temporaire', -1); -- Agent Temporaire
+INSERT INTO agent_type(id, name) VALUES (nextval('agent_type_id'), 'Interne');
+INSERT INTO agent_type(id, name) VALUES (-100, 'Temporaire');
 
 -- SDDR Data
-INSERT INTO sddr(id, name, departments) VALUES (nextval('sddr_id'), 'SDDR-DAKAR', '{"id": 1, "name": "DAKAR"},{"id": 2, "name": "PIKINE"},{"id": 3, "name": "RUFISQUE"},{"id": 4, "name": "GUÉDIAWAYE"}, {"id": 5, "name": "EUR MASSAR"}]');
+INSERT INTO sddr(id, name, departments) VALUES (nextval('sddr_id'), 'SDDR-DAKAR', '[{"id": 1, "name": "DAKAR"},{"id": 2, "name": "PIKINE"},{"id": 3, "name": "RUFISQUE"},{"id": 4, "name": "GUÉDIAWAYE"}, {"id": 5, "name": "EUR MASSAR"}]');
 INSERT INTO sddr(id, name, departments) VALUES (nextval('sddr_id'), 'SDDR-DIOURBEL', '[{"id": 6, "name": "BAMBEY"},{"id": 7, "name": "DIOURBEL"},{"id": 8, "name": "MBACKE"}]');
 INSERT INTO sddr(id, name, departments) VALUES (nextval('sddr_id'), 'SDDR-FATICK', '[{"id": 9, "name": "FATICK"},{"id": 10, "name": "FOUNDIOUGNE"},{"id": 11, "name": "GOSSAS"}]');
 INSERT INTO sddr(id, name, departments) VALUES (nextval('sddr_id'), 'SDDR-KAFFRINE', '[{"id": 12, "name": "KAFFRINE"},{"id": 13, "name": "BIRKELANE"},{"id": 14, "name": "KOUNGHEUL"},{"id": 15, "name": "MALEM HODDA"}]');

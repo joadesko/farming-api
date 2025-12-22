@@ -14,7 +14,7 @@ import java.util.List;
 public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity, String> {
 	@Query(value = "SELECT new app.adi.compas.dto.SubmissionDTO(grq, usr, grp) "
 			+ "FROM GrantRequestEntity grq "
-			+ "JOIN UserEntity  usr ON grq.userId = usr.id "
+			+ "JOIN UserEntity  usr ON grq.userId = usr.userId "
 			+ "LEFT JOIN GrantResponseEntity grp ON grq.id = grp.grantRequestId "
 			+ "WHERE grq.campaignId = :campaignId "
 			+ "ORDER BY usr.firstName, usr.lastName")
@@ -23,7 +23,7 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 	@Query(value = "SELECT new app.adi.compas.dto.SubmissionDTO(grq, usr, grp) "
 			+ "FROM GrantRequestEntity grq "
 			+ "JOIN GrantResponseEntity grp ON grq.id = grp.grantRequestId "
-			+ "JOIN UserEntity usr ON grq.userId = usr.id "
+			+ "JOIN UserEntity usr ON grq.userId = usr.userId "
 			+ "WHERE grq.campaignId = :campaignId "
 			+ "AND grp.approvalData IS NOT NULL "
 			+ "ORDER BY usr.firstName, usr.lastName")
@@ -32,7 +32,7 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 	@Query(value = "SELECT new app.adi.compas.dto.SubmissionDTO(grq, usr, grp) "
 			+ "FROM GrantRequestEntity grq "
 			+ "JOIN GrantResponseEntity grp ON grq.id = grp.grantRequestId "
-			+ "JOIN UserEntity usr ON grq.userId = usr.id "
+			+ "JOIN UserEntity usr ON grq.userId = usr.userId "
 			+ "WHERE grq.campaignId = :campaignId "
 			+ "AND grp.approvalData IS NULL "
 			+ "ORDER BY usr.firstName, usr.lastName")
@@ -42,7 +42,7 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 	
 	@Query(value = "SELECT new app.adi.compas.dto.SubmissionDTO(grq, usr, grp) "
 			+ "FROM GrantRequestEntity grq "
-			+ "JOIN UserEntity  usr ON grq.userId = usr.id "
+			+ "JOIN UserEntity  usr ON grq.userId = usr.userId "
 			+ "LEFT JOIN GrantResponseEntity grp ON grq.id = grp.grantRequestId "
 			+ "WHERE grq.id = :submissionId")
 	SubmissionDTO retrieveSubmission(String submissionId);
