@@ -11,7 +11,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-public class DisableAccountDTO {
+public class UpdateAccountDTO {
 	@NotBlank
     private String userId;
+    private Boolean accountLocked;
 }

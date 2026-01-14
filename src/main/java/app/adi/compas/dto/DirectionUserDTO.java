@@ -21,8 +21,8 @@ public class DirectionUserDTO extends UserDTO implements Serializable {
 	private String profileCode;
 	private List<SecurityFunctionConstant> roles;
 	
-	public DirectionUserDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, String profileCode) {
-		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified);
+	public DirectionUserDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, String profileCode, Boolean accountLocked) {
+		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified, accountLocked);
 		this.profileCode = profileCode;
 	}
 	

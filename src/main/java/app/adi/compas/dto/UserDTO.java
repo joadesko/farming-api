@@ -31,5 +31,6 @@ public class UserDTO implements Serializable {
 	private String createdBy;
 	private String updatedBy;
 	private LocalDateTime lastModified;
+	private Boolean accountLocked;
 	
 }

@@ -18,8 +18,8 @@ public class UserAgentDTO extends UserDTO implements Serializable {
 	@Serial private static final long serialVersionUID = 1L;
 	private Integer agentTypeId;
 	
-	public UserAgentDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, Integer agentTypeId) {
-		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified);
+	public UserAgentDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, Integer agentTypeId, Boolean accountLocked) {
+		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified, accountLocked);
 		this.agentTypeId = agentTypeId;
 	}
 }

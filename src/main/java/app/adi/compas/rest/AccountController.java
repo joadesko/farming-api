@@ -51,9 +51,10 @@ public class AccountController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.accountService.changePassword(dto));
 	}
 	
-	@PutMapping("/disable-account")
-	public ResponseEntity<MessageResponseDTO> disableUserAccount(@RequestBody DisableAccountDTO dto) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.accountService.disableUserAccount(dto));
+	@PutMapping("/account/{userId}")
+	public ResponseEntity<MessageResponseDTO> updateAccount(@PathVariable String userId, @RequestBody UpdateAccountDTO dto) {
+		dto.setUserId(userId);
+		return ResponseEntity.status(HttpStatus.OK).body(this.accountService.updateUserAccount(dto));
 	}
 	
 	private Authentication authenticate(LoginRequestDTO loginRequestDTO) {

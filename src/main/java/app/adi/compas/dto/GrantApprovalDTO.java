@@ -17,5 +17,5 @@ public class GrantApprovalDTO implements Serializable {
 	private float acceptedArea;
 	private float paymentAmount;
 	private Set<PaymentMethodDTO>  paymentMethods;
-	private OfficeDTO pickup;
+	private OfficeDTO pickup; // to be removed use company service point
 }

@@ -1,7 +1,9 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.constant.CompanySortedColumn;
+import app.adi.compas.dto.CompanyCriteriaDTO;
 import app.adi.compas.dto.CompanyDTO;
+import app.adi.compas.dto.CompanyUserDTO;
 import app.adi.compas.dto.SupplierCompanyDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
@@ -36,14 +38,25 @@ public class SupplierCompanyController {
 			}
 	)
 	@PostMapping("/suppliers-companies")
-	public ResponseEntity<SupplierCompanyDTO> createSupplierCompany(@RequestBody SupplierCompanyDTO supplierCompanyDTO) {
-		this.userRestValidator.validateUserCni(supplierCompanyDTO.getCompanyAdmin());
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.supplierCompanyService.createSupplierCompany(supplierCompanyDTO));
+	public ResponseEntity<CompanyDTO> createSupplierCompany(@RequestBody CompanyDTO company) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.supplierCompanyService.createSupplierCompany(company));
 	}
+	
+	@PostMapping("/suppliers-companies-admin")
+	public ResponseEntity<CompanyUserDTO> createSupplierCompanyAdmin(@RequestBody CompanyUserDTO companyAdmin) {
+		this.userRestValidator.validateUserCni(companyAdmin);
+		return ResponseEntity.status(HttpStatus.CREATED).body(this.supplierCompanyService.createSupplierCompanyAdmin(companyAdmin));
+	}
+	
 	@PutMapping("/suppliers-companies/{companyId}")
-	public ResponseEntity<SupplierCompanyDTO> updateCompanySupplier(@PathVariable Integer companyId, @RequestBody SupplierCompanyDTO supplierCompanyDTO) {
-		this.userRestValidator.validateUserCni(supplierCompanyDTO.getCompanyAdmin());
-		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.updateSupplierCompany(companyId, supplierCompanyDTO));
+	public ResponseEntity<CompanyDTO> updateSupplierCompany(@PathVariable Integer companyId, @RequestBody CompanyDTO company) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.updateSupplierCompany(companyId, company));
+	}
+	
+	@PutMapping("/suppliers-companies-admin/{adminId}")
+	public ResponseEntity<CompanyUserDTO> updateSupplierCompanyAdmin(@PathVariable String adminId, @RequestBody CompanyUserDTO companyAdmin) {
+		this.userRestValidator.validateUserCni(companyAdmin);
+		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.updateSupplierCompanyAdmin(adminId, companyAdmin));
 	}
 	
 	
@@ -60,13 +73,14 @@ public class SupplierCompanyController {
 	}
 	
 	
-	@GetMapping("/suppliers-companies")
-	public ResponseEntity<PagedResults<SupplierCompanyDTO>> retrieveAllSuppliersCompanies(@RequestParam(value = "sortColumn", defaultValue = "COMPANY_NAME") CompanySortedColumn sortColumn,
+	@PutMapping("/suppliers-companies")
+	public ResponseEntity<PagedResults<CompanyDTO>> retrieveAllSuppliersCompanies(@RequestParam(value = "sortColumn", defaultValue = "COMPANY_NAME") CompanySortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
-			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
+			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
+			@RequestBody(required = false) CompanyCriteriaDTO criteria) {
 		log.info("Retrieving all suppliers companies [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
-		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.retrieveAllSuppliersCompanies(sortColumn, order, pageIndex, pageSize));
+		return ResponseEntity.status(HttpStatus.OK).body(this.supplierCompanyService.retrieveAllSuppliersCompanies(criteria, sortColumn, order, pageIndex, pageSize));
 	}
 	
 	@GetMapping("/suppliers-companies-list")

@@ -13,7 +13,9 @@ public interface CompanyUserRepository extends JpaRepository<CompanyUserEntity, 
 	
 	@Query(value =
 			"SELECT new app.adi.compas.dto.CompanyUserDTO(us.userId, us.firstName, us.lastName, us.dateOfBirth, us.placeOfBirth, us.cni, " +
-					"us.contact, us.address, us.createdOn, us.createdBy, us.updatedBy, us.lastModified, usc.companyId, usp.profile.profileCode) FROM UserEntity us " +
+					"us.contact, us.address, us.createdOn, us.createdBy, us.updatedBy, us.lastModified, usc.companyId, usp.profile.profileCode, ac.accountLocked) " +
+					"FROM UserEntity us " +
+					"LEFT JOIN AccountEntity ac ON us.userId = ac.userId "+
 					"JOIN CompanyUserEntity usc ON us.userId = usc.userId " +
 					"JOIN UserProfileEntity usp ON us.userId = usp.userId " +
 					"WHERE usc.userId = :supplierId")
@@ -21,7 +23,9 @@ public interface CompanyUserRepository extends JpaRepository<CompanyUserEntity, 
 	
 	@Query(value =
 			"SELECT new app.adi.compas.dto.CompanyUserDTO(us.userId, us.firstName, us.lastName, us.dateOfBirth, us.placeOfBirth, us.cni, " +
-					"us.contact, us.address, us.createdOn, us.createdBy, us.updatedBy, us.lastModified, usc.companyId, usp.profile.profileCode) FROM UserEntity us " +
+					"us.contact, us.address, us.createdOn, us.createdBy, us.updatedBy, us.lastModified, usc.companyId, usp.profile.profileCode, ac.accountLocked) " +
+					"FROM UserEntity us " +
+					"LEFT JOIN AccountEntity ac ON us.userId = ac.userId "+
 					"JOIN CompanyUserEntity usc ON us.userId = usc.userId " +
 					"JOIN UserProfileEntity usp ON us.userId = usp.userId " +
 					"WHERE usp.profile.profileCode != 'SUPPLIER_COMPANY_ADMIN' "+

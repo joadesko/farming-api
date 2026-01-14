@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @Slf4j
 @AllArgsConstructor
-@Tag(name = "Sdde API")
+@Tag(name = "Sddr API")
 public class SddrController {
 	private final SddrService sddrService;
 	private final UserRestValidator userRestValidator;

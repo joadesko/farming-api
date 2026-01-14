@@ -10,8 +10,9 @@ import org.springframework.stereotype.Repository;
 public interface SddrRepository extends JpaRepository<SddrEntity, Integer> {
 	@Query(value =
 			"SELECT new app.adi.compas.dto.SddrUserDTO(us.userId, us.firstName, us.lastName, us.dateOfBirth, us.placeOfBirth, us.cni, " +
-					"us.contact, us.address, us.createdOn, us.createdBy, us.updatedBy, us.lastModified, p.profileCode) " +
+					"us.contact, us.address, us.createdOn, us.createdBy, us.updatedBy, us.lastModified, p.profileCode, ac.accountLocked) " +
 					"FROM UserEntity us " +
+					"LEFT JOIN AccountEntity ac ON us.userId = ac.userId "+
 					"JOIN SddrUserEntity sdu "+
 					"ON us.userId = sdu.userId "+
 					"JOIN SddrEntity sdr "+

@@ -11,4 +11,5 @@ import lombok.Setter;
 @Setter
 public class CompanyCriteriaDTO {
 	Integer companyId;
+	String companyName;
 }

@@ -2,9 +2,7 @@ package app.adi.compas.service;
 
 import app.adi.compas.constant.CompanySortedColumn;
 import app.adi.compas.constant.ProfileCodeConstant;
-import app.adi.compas.dto.CompanyDTO;
-import app.adi.compas.dto.CompanyServicePointDTO;
-import app.adi.compas.dto.SupplierCompanyDTO;
+import app.adi.compas.dto.*;
 import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyUserEntity;
 import app.adi.compas.entity.UserEntity;
@@ -37,45 +35,69 @@ public class SupplierCompanyService {
 	private final UserService userService;
 	private final CompanyServicePointService companyServicePointService;
 	
-	public SupplierCompanyDTO createSupplierCompany(SupplierCompanyDTO supplierCompanyDTO) {
-		CompanyEntity companyEntity = CompanyMapper.toCompany(supplierCompanyDTO.getCompany());
+	public CompanyDTO createSupplierCompany(CompanyDTO company) {
+		CompanyEntity companyEntity = CompanyMapper.toCompany(company);
 		this.companyRepository.save(companyEntity);
-		UserEntity  userEntity = this.userService.createUser(supplierCompanyDTO.getCompanyAdmin(), ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN,
-				List.of(CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()));
-		CompanyUserEntity companyUserEntity = CompanyUserEntity.builder().companyId(companyEntity.getId()).userId(userEntity.getUserId()).build();
-		this.companyUserRepository.save(companyUserEntity);
 		CompanyServicePointDTO companyServicePointDTO = CompanyServicePointDTO.builder()
 				.companyId(companyEntity.getId())
 				.name(companyEntity.getName())
 				.address(companyEntity.getAddress())
 				.build();
+		company.setCompanyId(companyEntity.getId());
 		this.companyServicePointService.createServicePoint(companyServicePointDTO);
 		log.info("Supplier company has been created: company [{}]", companyEntity.getId());
-		return supplierCompanyDTO;
+		return company;
 	}
 	
-	public SupplierCompanyDTO updateSupplierCompany(Integer companyId, SupplierCompanyDTO supplierCompanyDTO) {
-		this.userService.updateUser(supplierCompanyDTO.getCompanyAdmin());
+	public CompanyUserDTO createSupplierCompanyAdmin(CompanyUserDTO companyAdmin) {
+		UserEntity  userEntity = this.userService.createUser(companyAdmin, ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN,
+				List.of(CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()));
+		CompanyUserEntity companyUserEntity = CompanyUserEntity.builder().companyId(companyAdmin.getCompanyId()).userId(userEntity.getUserId()).build();
+		companyAdmin.setUserId(userEntity.getUserId());
+		this.companyUserRepository.save(companyUserEntity);
+		log.info("Supplier company Admin has been created: company [{}]", companyAdmin.getUserId());
+		return companyAdmin;
+	}
+	
+	public CompanyDTO updateSupplierCompany(Integer companyId, CompanyDTO company) {
+		company.setCompanyId(companyId);
 		CompanyEntity companyEntity = this.companyRepository.findById(companyId)
 				.orElseThrow(() -> new NotFoundException("Company not found"));
-		companyEntity.setName(supplierCompanyDTO.getCompany().getCompanyName());
-		companyEntity.setAddress(supplierCompanyDTO.getCompany().getAddress());
-		companyEntity.setContact(supplierCompanyDTO.getCompany().getContact());
+		companyEntity.setName(company.getCompanyName());
+		companyEntity.setRegistrationNumber(company.getRegistrationNumber());
+		companyEntity.setAddress(company.getAddress());
+		companyEntity.setContact(company.getContact());
 		this.companyRepository.save(companyEntity);
 		log.info("Supplier company has been updated: companyId [{}]", companyEntity.getId());
-		return supplierCompanyDTO;
+		return company;
+	}
+	
+	public CompanyUserDTO updateSupplierCompanyAdmin(String adminId, CompanyUserDTO companyAdmin) {
+		companyAdmin.setUserId(adminId);
+		CompanyEntity companyEntity = this.companyRepository.findById(companyAdmin.getCompanyId())
+				.orElseThrow(() -> new NotFoundException("Company not found"));
+		this.userService.updateUser(companyAdmin);
+		this.companyRepository.save(companyEntity);
+		log.info("Supplier company admin  has been updated: companyAdminId [{}]", adminId);
+		return companyAdmin;
 	}
 	
 	public SupplierCompanyDTO retrieveSupplierCompany(Integer companyId) {
 		return this.companyRepository.retrieveSupplierCompany(companyId, ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name());
 	}
 	
-	public PagedResults<SupplierCompanyDTO> retrieveAllSuppliersCompanies(CompanySortedColumn sortedColumn, Order order, Integer pageIndex, Integer pageSize) {
-		Page<SupplierCompanyDTO>  suppliers = this.companyRepository.retrieveAllSuppliersCompanies(ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name(),
+	public PagedResults<CompanyDTO> retrieveAllSuppliersCompanies(CompanyCriteriaDTO criteria, CompanySortedColumn sortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		Page<CompanyDTO>  suppliers = this.companyRepository.retrieveAllSuppliersCompanies(criteria,
 				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortedColumn.getColumn()));
 		
 		return new PagedResults<>(suppliers.getTotalElements(), suppliers.stream().toList());
 	}
+//	public PagedResults<SupplierCompanyDTO> retrieveAllSuppliersCompanies(CompanySortedColumn sortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+//		Page<SupplierCompanyDTO>  suppliers = this.companyRepository.retrieveAllSuppliersCompanies(ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name(),
+//				PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortedColumn.getColumn()));
+//
+//		return new PagedResults<>(suppliers.getTotalElements(), suppliers.stream().toList());
+//	}
 	
 	public SupplierCompanyDTO retrieveSupplierCompany(String  userId) {
 		return this.companyRepository.retrieveCompany(userId, ProfileCodeConstant.SUPPLIER_COMPANY_ADMIN.name());

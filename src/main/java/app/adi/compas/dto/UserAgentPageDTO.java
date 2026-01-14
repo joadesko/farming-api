@@ -15,8 +15,8 @@ import java.time.LocalDateTime;
 public class UserAgentPageDTO extends UserDTO {
 	private Integer agentTypeId;
 	private String agentType;
-	public UserAgentPageDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, Integer agentTypeId, String agentType) {
-		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified);
+	public UserAgentPageDTO(String userId, String firstName, String lastName, LocalDate dateOfBirth, String placeOfBirth, String cni, ContactDTO contact, AddressDTO address, LocalDateTime createdOn, String createdBy, String updatedBy, LocalDateTime lastModified, Integer agentTypeId, String agentType, Boolean accountLocked) {
+		super(userId, firstName, lastName, dateOfBirth, placeOfBirth, cni, contact, address, createdOn, createdBy, updatedBy, lastModified, accountLocked);
 		this.agentTypeId = agentTypeId;
 		this.agentType = agentType;
 	}
