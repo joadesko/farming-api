@@ -82,6 +82,13 @@ public class SddrService {
 		return new PagedResults<>(sddrs.getTotalElements(), sddrDTOS);
 	}
 	
+	public List<SddrDTO> retrieveAllSddrForMobile() {
+		List<SddrEntity> sddrs = this.sddrRepository.findAll();
+		List<SddrDTO> sddrDTOS = new ArrayList<>();
+		sddrs.stream().map(SddrMapper::toDto).forEach(sddrDTOS::add);
+		return sddrDTOS;
+	}
+	
 	
 	
 	public SddrUserDTO createSddrUser (SddrUserDTO dto) {

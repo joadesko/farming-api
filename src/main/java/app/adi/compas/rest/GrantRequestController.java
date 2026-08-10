@@ -1,7 +1,7 @@
 package app.adi.compas.rest;
 
-import app.adi.compas.dto.GrantRequestMobileDTO;
 import app.adi.compas.dto.MessageResponseDTO;
+import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
 import app.adi.compas.service.GrantRequestService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -29,12 +29,12 @@ public class GrantRequestController {
 			}
 	)
 	@PostMapping("/grant-request")
-	public ResponseEntity<MessageResponseDTO> saveGrantRequest(@RequestBody GrantRequestMobileDTO dto) {
+	public ResponseEntity<MessageResponseDTO> saveGrantRequest(@RequestBody MobileGrantRequestDTO dto) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.grantRequestService.saveGrantRequest(dto));
 	}
 	
 	@GetMapping("/grant-request")
-	public ResponseEntity<List<GrantRequestMobileDTO>> retrieveAllGrantRequests() {
+	public ResponseEntity<List<MobileGrantRequestDTO>> retrieveAllGrantRequests() {
 		return ResponseEntity.status(HttpStatus.OK).body(this.grantRequestService.retrieveAllGrantRequest());
 	}
 }

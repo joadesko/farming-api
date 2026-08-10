@@ -2,8 +2,8 @@ package app.adi.compas.service;
 
 import app.adi.compas.dto.AccountDTO;
 import app.adi.compas.dto.AuthorizationUserDTO;
-import app.adi.compas.dto.GrantRequestMobileDTO;
 import app.adi.compas.dto.MessageResponseDTO;
+import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
 import app.adi.compas.mapper.GrantRequestMapper;
 import app.adi.compas.repository.GrantRequestRepository;
 import app.adi.compas.validation.GrantRequestValidator;
@@ -22,15 +22,15 @@ public class GrantRequestService {
 	private final GrantRequestRepository grantRequestRepository;
 	private final GrantRequestValidator grantRequestValidator;
 	
-	public MessageResponseDTO saveGrantRequest(GrantRequestMobileDTO grantRequestMobileDTO) {
-		log.info("Validate grant request : [{}]", grantRequestMobileDTO.getId());
-		this.grantRequestValidator.validateGrantRequest(grantRequestMobileDTO);
-		log.info("Save Grant request from mobile grantRequestId : [{}]", grantRequestMobileDTO.getId());
-		this.grantRequestRepository.save(GrantRequestMapper.toGrantRequestEntity(grantRequestMobileDTO));
+	public MessageResponseDTO saveGrantRequest(MobileGrantRequestDTO mobileGrantRequestDTO) {
+		log.info("Validate grant request : [{}]", mobileGrantRequestDTO.getId());
+		this.grantRequestValidator.validateGrantRequest(mobileGrantRequestDTO);
+		log.info("Save Grant request from mobile grantRequestId : [{}]", mobileGrantRequestDTO.getId());
+		this.grantRequestRepository.save(GrantRequestMapper.toGrantRequestEntity(mobileGrantRequestDTO));
 		return new MessageResponseDTO("Grant request successful saved!");
 		
 	}
-	public List<GrantRequestMobileDTO> retrieveAllGrantRequest() {
+	public List<MobileGrantRequestDTO> retrieveAllGrantRequest() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
 		log.info("Retrieve all grant requests for user [{}]", accountDTO.getUserId());

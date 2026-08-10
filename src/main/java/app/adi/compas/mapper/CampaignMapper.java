@@ -2,7 +2,7 @@ package app.adi.compas.mapper;
 
 import app.adi.compas.dto.BaseCampaignDTO;
 import app.adi.compas.dto.CampaignDTO;
-import app.adi.compas.dto.MobileCampaignDTO;
+import app.adi.compas.dto.mobile.MobileCampaignDTO;
 import app.adi.compas.entity.CampaignEntity;
 
 public class CampaignMapper {

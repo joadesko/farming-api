@@ -52,10 +52,10 @@ public class GrantResponseService {
 		return new MessageResponseDTO("Grant request response successful saved!");
 	}
 	
-	public GrantResponseMobileDTO retrieveGrantRequestResponse(String grantRequestId) {
+	public MobileGrantResponseDTO retrieveGrantRequestResponse(String grantRequestId) {
 		log.info("Retrieve grant response with grantRequestId [{}]", grantRequestId);
 		Optional<GrantResponseEntity> grantResponseEntity = this.grantResponseRepository.findByGrantRequestId(grantRequestId);
-		return grantResponseEntity.map(GrantResponseMapper::toGrantResponseMobileDTO).orElse(null);
+		return grantResponseEntity.map(GrantResponseMapper::toMobileGrantResponseDTO).orElse(null);
 	}
 	
 	private String buildGrantRequestResponseHash(GrantResponseDTO grantRequestMobileDTO) {
@@ -71,13 +71,13 @@ public class GrantResponseService {
 		claims.put(GRANT_RESPONSE_ID, grantRequestMobileDTO.getId());
 		claims.put(GRANTED, grantRequestResponse);
 		for (GrantedFertilizerDTO fertilizer : fertilizers) {
-			claims.put(String.valueOf(fertilizer.getFertilizerType()), fertilizer.getGrantedQuantity());
+			claims.put(String.valueOf(fertilizer.getFertilizer().getId()), fertilizer.getGrantedQuantity());
 		}
 		
 		return Jwts.builder().subject(grantRequestMobileDTO.getProducerFullName()).claims(claims).signWith(key).compact();
 	}
 	
-	public List<GrantResponseMobileDTO> retrieveAllGrantResponses() {
+	public List<MobileGrantResponseDTO> retrieveAllGrantResponses() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
 		log.info("Retrieve all grant responses for user [{}]", accountDTO.getUserId());

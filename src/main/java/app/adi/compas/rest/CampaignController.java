@@ -2,6 +2,7 @@ package app.adi.compas.rest;
 
 import app.adi.compas.constant.CampaignSortedColumn;
 import app.adi.compas.dto.*;
+import app.adi.compas.dto.mobile.MobileCampaignDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.CampaignService;

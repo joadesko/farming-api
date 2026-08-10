@@ -9,7 +9,7 @@ public class FertilizerMapper {
 				.id(fertilizerEntity.getId())
 				.name(fertilizerEntity.getName())
 				.unit(fertilizerEntity.getUnit())
-				.fertilizerTypeId(fertilizerEntity.getFertilizerTypeId())
+				.fertilizerTypeId(fertilizerEntity.getFertilizerType().getId())
 				.build();
 	}
 	

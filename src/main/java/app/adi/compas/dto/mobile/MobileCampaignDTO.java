@@ -1,10 +1,13 @@
-package app.adi.compas.dto;
+package app.adi.compas.dto.mobile;
 
+import app.adi.compas.dto.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -12,8 +15,8 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @SuperBuilder
 public class MobileCampaignDTO extends BaseCampaignDTO {
-	private GrantRequestMobileDTO request;
-	private GrantResponseMobileDTO response;
+	private MobileGrantRequestDTO request;
+	private MobileGrantResponseDTO response;
 	private CampaignReceiptDTO receipt;
-	private CampaignAllocatedFertilizersDTO allocatedFertilizers;
+	private List<MobileFertilizerDTO> fertilizers;
 }

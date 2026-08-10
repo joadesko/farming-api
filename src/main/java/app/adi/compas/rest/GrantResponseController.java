@@ -1,7 +1,7 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.dto.GrantResponseDTO;
-import app.adi.compas.dto.GrantResponseMobileDTO;
+import app.adi.compas.dto.MobileGrantResponseDTO;
 import app.adi.compas.dto.MessageResponseDTO;
 import app.adi.compas.service.GrantResponseService;
 import app.adi.compas.validation.GrantRequestValidator;
@@ -38,11 +38,11 @@ public class GrantResponseController {
 	}
 	
 	@GetMapping("/grant-response/{grantRequestId}")
-	public ResponseEntity<GrantResponseMobileDTO> retrieveGrantRequestResponse(@PathVariable String grantRequestId) {
+	public ResponseEntity<MobileGrantResponseDTO> retrieveGrantRequestResponse(@PathVariable String grantRequestId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.grantResponseService.retrieveGrantRequestResponse(grantRequestId));
 	}
 	@GetMapping("/grant-response")
-	public ResponseEntity<List<GrantResponseMobileDTO>> retrieveGrantRequestResponses() {
+	public ResponseEntity<List<MobileGrantResponseDTO>> retrieveGrantRequestResponses() {
 		return ResponseEntity.status(HttpStatus.OK).body(this.grantResponseService.retrieveAllGrantResponses());
 	}
 }

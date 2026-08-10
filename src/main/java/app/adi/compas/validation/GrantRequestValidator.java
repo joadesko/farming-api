@@ -1,8 +1,8 @@
 package app.adi.compas.validation;
 
 import app.adi.compas.constant.ValidationError;
-import app.adi.compas.dto.GrantRequestMobileDTO;
 import app.adi.compas.dto.GrantResponseDTO;
+import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
 import app.adi.compas.entity.GrantRequestEntity;
 import app.adi.compas.entity.GrantResponseEntity;
 import app.adi.compas.exception.FunctionalValidationException;
@@ -21,7 +21,7 @@ public class GrantRequestValidator {
 	private final GrantResponseRepository grantResponseRepository;
 	private final GrantRequestRepository grantRequestRepository;
 	
-	public void validateGrantRequest(GrantRequestMobileDTO dto) {
+	public void validateGrantRequest(MobileGrantRequestDTO dto) {
 		List<GrantRequestEntity> grantRequestEntities = this.grantRequestRepository.findByCampaignIdAndUserIdAndValidatedIsTrueOrValidatedIsNull(dto.getCampaignId(), dto.getUserId());
 		if (CollectionUtils.isNotEmpty(grantRequestEntities)) {
 			throw new FunctionalValidationException(ValidationError.REQUEST_ALREADY_SUBMITTED.getCode(), ValidationError.REQUEST_ALREADY_SUBMITTED.getDefaultMessage());

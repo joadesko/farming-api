@@ -1,8 +1,8 @@
 package app.adi.compas.mapper;
 
 import app.adi.compas.dto.GrantRequestDTO;
-import app.adi.compas.dto.GrantRequestMobileDTO;
 import app.adi.compas.dto.RequestDataDTO;
+import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
 import app.adi.compas.entity.GrantRequestEntity;
 
 public class GrantRequestMapper {
@@ -25,7 +25,7 @@ public class GrantRequestMapper {
 				.build();
 	}
 	
-	public static GrantRequestEntity toGrantRequestEntity(GrantRequestMobileDTO dto) {
+	public static GrantRequestEntity toGrantRequestEntity(MobileGrantRequestDTO dto) {
 		return GrantRequestEntity.builder()
 				.id(dto.getId())
 				.campaignId(dto.getCampaignId())
@@ -39,8 +39,8 @@ public class GrantRequestMapper {
 				.build();
 	}
 	
-	public static GrantRequestMobileDTO toGrantRequestMobileDTO(GrantRequestEntity entity) {
-		return GrantRequestMobileDTO.builder()
+	public static MobileGrantRequestDTO toGrantRequestMobileDTO(GrantRequestEntity entity) {
+		return MobileGrantRequestDTO.builder()
 				.id(entity.getId())
 				.campaignId(entity.getCampaignId())
 				.userId(entity.getUserId())

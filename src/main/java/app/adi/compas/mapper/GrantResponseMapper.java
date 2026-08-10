@@ -1,7 +1,7 @@
 package app.adi.compas.mapper;
 
 import app.adi.compas.dto.GrantResponseDTO;
-import app.adi.compas.dto.GrantResponseMobileDTO;
+import app.adi.compas.dto.MobileGrantResponseDTO;
 import app.adi.compas.entity.GrantResponseEntity;
 
 public class GrantResponseMapper {
@@ -16,8 +16,8 @@ public class GrantResponseMapper {
 				.build();
 	}
 	
-	public static GrantResponseMobileDTO toGrantResponseMobileDTO(GrantResponseEntity entity) {
-		return GrantResponseMobileDTO.builder()
+	public static MobileGrantResponseDTO toMobileGrantResponseDTO(GrantResponseEntity entity) {
+		return MobileGrantResponseDTO.builder()
 				.id(entity.getId())
 				.processedBy(entity.getProcessedBy())
 				.date(entity.getApprovalDate())

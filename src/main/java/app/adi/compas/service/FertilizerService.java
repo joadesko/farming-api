@@ -17,7 +17,7 @@ public class FertilizerService {
 	
 	public List<FertilizerDTO> getAllFertilizers() {
 		log.info("Get all fertilizer");
-		return this.fertilizerRepository.findAll().stream().map(FertilizerMapper::toFertilizerDTO).toList();
+		return this.fertilizerRepository.findAllWithFertilizerType().stream().map(FertilizerMapper::toFertilizerDTO).toList();
 	}
 	
 }

@@ -2,6 +2,9 @@ package app.adi.compas.service;
 
 import app.adi.compas.constant.CampaignSortedColumn;
 import app.adi.compas.dto.*;
+import app.adi.compas.dto.mobile.MobileCampaignDTO;
+import app.adi.compas.dto.mobile.MobileFertilizerDTO;
+import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
 import app.adi.compas.entity.CampaignEntity;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.CampaignMapper;
@@ -23,6 +26,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static org.springframework.data.domain.Sort.Direction.ASC;
@@ -71,11 +75,11 @@ public class CampaignService {
 		log.info("Retrieve all campaigns  and relative data for mobile needs");
 		List<CampaignEntity> campaignEntities = this.campaignRepository.findAll();
 		List<MobileCampaignDTO>  campaignsData = campaignEntities.stream().map(CampaignMapper::toMobileCampaignDTO).toList();
-		List<GrantRequestMobileDTO>  requests = this.retrieveAllGrantRequest();
+		List<MobileGrantRequestDTO>  requests = this.retrieveAllGrantRequest();
 		List<CampaignAllocatedFertilizersDTO> allocatedFertilizers = this.retrieveAllocatedFertilizers();
 		
 		List<CampaignReceiptDTO> receipts = this.retrieveCampaignReceipts();
-		List<GrantResponseMobileDTO> responses = this.retrieveAllGrantResponses();
+		List<MobileGrantResponseDTO> responses = this.retrieveAllGrantResponses();
 		
 		
 		List<MobileCampaignDTO> list = new ArrayList<>();
@@ -83,7 +87,13 @@ public class CampaignService {
 			requests.stream().filter(request -> request.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setRequest);
 			receipts.stream().filter(receipt -> receipt.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setReceipt);
 			responses.stream().filter(response -> response.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setResponse);
-			allocatedFertilizers.stream().filter(campaignFertilizers -> campaignFertilizers.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst().ifPresent(campaignsDatum::setAllocatedFertilizers);
+			Optional<CampaignAllocatedFertilizersDTO> campaignAllocatedFertilizersDTO =  allocatedFertilizers.stream().filter(campaignFertilizers -> campaignFertilizers.getCampaignId().equals(campaignsDatum.getCampaignId())).findFirst();
+			if (campaignAllocatedFertilizersDTO.isPresent()) {
+				List<FertilizerDTO> fertilizers = campaignAllocatedFertilizersDTO.get().getFertilizers();
+				List<MobileFertilizerDTO> mobileFertilizers = new ArrayList<>();
+				fertilizers.forEach(fertilizer -> mobileFertilizers.add(new MobileFertilizerDTO(fertilizer.getId(), fertilizer.getName(), fertilizer.getUnit())));
+				campaignsDatum.setFertilizers(mobileFertilizers);
+			}
 			list.add(campaignsDatum);
 		}
 		return list;
@@ -105,7 +115,7 @@ public class CampaignService {
 		return ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
 	}
 	
-	private List<GrantRequestMobileDTO> retrieveAllGrantRequest() {
+	private List<MobileGrantRequestDTO> retrieveAllGrantRequest() {
 		return this.grantRequestRepository.findByUserId(this.getAccountDTO().getUserId()).stream()
 				.map(GrantRequestMapper::toGrantRequestMobileDTO).toList();
 	}
@@ -115,7 +125,7 @@ public class CampaignService {
 		return this.campaignRepository.retrieveCampaignsReceipts(this.getAccountDTO().getUserId());
 	}
 	
-	private List<GrantResponseMobileDTO> retrieveAllGrantResponses() {
+	private List<MobileGrantResponseDTO> retrieveAllGrantResponses() {
 		return this.grantResponseRepository.retrieveAllUserGrantResponses(this.getAccountDTO().getUserId());
 	}
 	

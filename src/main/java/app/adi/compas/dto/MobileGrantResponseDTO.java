@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @SuperBuilder
 @Getter
 @Setter
-public class GrantResponseMobileDTO {
+public class MobileGrantResponseDTO {
 	private String id;
 	private LocalDateTime date;
 	private String processedBy;

@@ -17,4 +17,6 @@ public class RegistrationDTO {
 	private boolean unfinished;
 	private LocalDateTime started;
 	private LocalDateTime ended;
+	private Integer sddrId;
+	
 }

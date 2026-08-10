@@ -1,5 +1,7 @@
-package app.adi.compas.dto;
+package app.adi.compas.dto.mobile;
 
+import app.adi.compas.dto.ClaimedFertilizerDTO;
+import app.adi.compas.dto.ClaimedFieldDTO;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -10,7 +12,7 @@ import java.util.Set;
 @Builder
 @Getter
 @Setter
-public class GrantRequestMobileDTO {
+public class MobileGrantRequestDTO {
 	private String id;
 	private Integer campaignId;
 	private String userId;

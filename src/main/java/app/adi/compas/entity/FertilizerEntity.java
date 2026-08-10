@@ -17,5 +17,7 @@ public class FertilizerEntity {
 	private Integer id;
 	private String name;
 	private String unit;
-	private Integer fertilizerTypeId;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "fertilizer_type_id", nullable = false)
+	private FertilizerTypeEntity fertilizerType;
 }
