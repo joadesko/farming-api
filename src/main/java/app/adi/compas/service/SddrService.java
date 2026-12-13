@@ -29,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import static app.adi.compas.constant.SecurityFunctionConstant.*;
 import static org.springframework.data.domain.Sort.Direction.ASC;
@@ -64,9 +65,30 @@ public class SddrService {
 		return dto;
 	}
 	
-	public SddrUserDTO updateSddrAdminUser (SddrUserDTO dto) {
+	public SddrUserDTO updateSddrAdminUser(Integer sddrId, SddrUserDTO dto) {
+		SddrUserDTO existingAdmin = this.sddrRepository.retrieveSddrAdminUser(sddrId,
+				ProfileCodeConstant.SDDR_SUPER_ADMIN.name());
+		if (existingAdmin == null || !Objects.equals(existingAdmin.getUserId(), dto.getUserId())) {
+			throw new NotFoundException("Sddr super admin not found");
+		}
 		this.userService.updateUser(dto);
-		log.info("Sddr Admin user has been updated: userId [{}]", dto.getUserId());
+		log.info("Sddr super admin user has been updated: userId [{}], sddrId [{}]", dto.getUserId(), sddrId);
+		return dto;
+	}
+
+	public SddrUserDTO retrieveSddrAdmin(Integer sddrId, String userId) {
+		return this.sddrRepository.retrieveSddrUser(sddrId, userId, ProfileCodeConstant.SDDR_ADMIN.name());
+	}
+
+	public SddrUserDTO updateSddrAdmin(Integer sddrId, String userId, SddrUserDTO dto) {
+		SddrUserDTO existingAdmin = this.retrieveSddrAdmin(sddrId, userId);
+		if (existingAdmin == null) {
+			throw new NotFoundException("Sddr admin not found");
+		}
+		dto.setUserId(userId);
+		dto.setProfileCode(ProfileCodeConstant.SDDR_ADMIN.name());
+		this.userService.updateUser(dto);
+		log.info("Sddr admin user has been updated: userId [{}], sddrId [{}]", userId, sddrId);
 		return dto;
 	}
 	
@@ -74,7 +96,13 @@ public class SddrService {
 		SddrEntity  sddr = this.sddrRepository.findById(sddrId).orElseThrow(() -> new NotFoundException("Sddr not found"));
 		return SddrMapper.toDto(sddr);
 	}
-	
+
+	public SddrDTO retrieveSddrByUserId(String userId) {
+		SddrEntity sddr = this.sddrRepository.retrieveSddrByUserId(userId)
+				.orElseThrow(() -> new NotFoundException("Sddr not found"));
+		return SddrMapper.toDto(sddr);
+	}
+
 	public PagedResults<SddrDTO> retrieveAllSddr(SddrSortedColumn sortedColumn, Order order, Integer pageIndex, Integer pageSize) {
 		Page<SddrEntity> sddrs = this.sddrRepository.findAll(PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, sortedColumn.getColumn()));
 		List<SddrDTO> sddrDTOS = new ArrayList<>();
@@ -97,6 +125,21 @@ public class SddrService {
 		UserEntity user = this.userService.createUser(dto, profileCodeConstant, roles);
 		this.sddrUserRepository.save(SddrUserEntity.builder().userId(user.getUserId()).build());
 		log.info("User has been created: userId [{}]", user.getUserId());
+		return dto;
+	}
+
+	public SddrUserDTO createSddrAdmin(Integer sddrId, SddrUserDTO dto) {
+		SddrEntity sddr = sddrRepository.findById(sddrId)
+				.orElseThrow(() -> new NotFoundException("Sddr not found"));
+		UserEntity user = userService.createUser(dto, ProfileCodeConstant.SDDR_ADMIN,
+				List.of(CREATE_AGENT.name()));
+		sddrUserRepository.save(SddrUserEntity.builder()
+				.userId(user.getUserId())
+				.sddrId(sddr.getId())
+				.build());
+		dto.setUserId(user.getUserId());
+		dto.setProfileCode(ProfileCodeConstant.SDDR_ADMIN.name());
+		log.info("SDDR admin user has been created: userId [{}], sddrId [{}]", user.getUserId(), sddr.getId());
 		return dto;
 	}
 	

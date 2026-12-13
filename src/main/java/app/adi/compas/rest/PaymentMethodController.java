@@ -2,6 +2,7 @@ package app.adi.compas.rest;
 
 import app.adi.compas.dto.PaymentMethodDTO;
 import app.adi.compas.service.PaymentMethodService;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +17,7 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "PaymentMethod API")
+@Hidden
 public class PaymentMethodController {
 	private final PaymentMethodService paymentMethodService;
 	

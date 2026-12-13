@@ -9,6 +9,7 @@ import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.SupplierCompanyService;
 import app.adi.compas.validation.UserRestValidator;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,6 +27,7 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Supplier company API")
+@Hidden 
 public class SupplierCompanyController {
 	private final SupplierCompanyService supplierCompanyService;
 	private final UserRestValidator userRestValidator;

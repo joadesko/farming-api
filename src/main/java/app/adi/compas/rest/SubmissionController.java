@@ -5,6 +5,7 @@ import app.adi.compas.dto.SubmissionCriteriaDTO;
 import app.adi.compas.dto.SubmissionDTO;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.SubmissionService;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -20,6 +21,7 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Submission API")
+@Hidden
 public class SubmissionController {
 	private final SubmissionService submissionService;
 	@GetMapping("/submissions/campaigns")

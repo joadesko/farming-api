@@ -3,6 +3,7 @@ package app.adi.compas.rest;
 import app.adi.compas.dto.GrantProvidedArchivedDTO;
 import app.adi.compas.dto.MessageResponseDTO;
 import app.adi.compas.service.GrantProvidedArchivedService;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Grant provided Archived API")
+@Hidden
 public class GrantProvidedArchivedController {
 	private final GrantProvidedArchivedService grantProvidedArchivedService;
 	@Operation(

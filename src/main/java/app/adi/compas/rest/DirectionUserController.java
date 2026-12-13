@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import org.springframework.security.access.prepost.PreAuthorize;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -33,29 +34,35 @@ public class DirectionUserController {
 					@ApiResponse(responseCode = "500", description = "Technical error")
 			}
 	)
-	@PostMapping("/direction-users")
-	public ResponseEntity<DirectionUserDTO> createDirectionUser(@RequestHeader Integer directionId, @RequestBody DirectionUserDTO directionUserDTO) {
+	@PostMapping("/directions/{directionId}/users")
+	@PreAuthorize("hasAuthority('CREATE_DIRECTION_USER')")
+	public ResponseEntity<DirectionUserDTO> createDirectionUser(@PathVariable Integer directionId, @RequestBody DirectionUserDTO directionUserDTO) {
 		this.userRestValidator.validateUserCni(directionUserDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.directionService.createDirectionUser(directionId, directionUserDTO));
 	}
 	
-	@PutMapping("/direction-users/{directionUserId}")
-	public ResponseEntity<DirectionUserDTO> updateDirectionUser(@PathVariable String directionUserId, @RequestBody DirectionUserDTO directionUserDTO) {
+	@PutMapping("/directions/{directionId}/users/{directionUserId}")
+	public ResponseEntity<DirectionUserDTO> updateDirectionUser(@PathVariable Integer directionId, @PathVariable String directionUserId, @RequestBody DirectionUserDTO directionUserDTO) {
 		this.userRestValidator.validateUserCni(directionUserDTO);
-		return ResponseEntity.status(HttpStatus.CREATED).body(this.directionService.updateDirectionUser(directionUserId, directionUserDTO));
+		return ResponseEntity.status(HttpStatus.OK).body(this.directionService.updateDirectionUser(directionId, directionUserId, directionUserDTO));
 	}
 	
-	@GetMapping("/direction-users/{directionUserId}")
-	public ResponseEntity<DirectionUserDTO> retrieveDirectionUser(@PathVariable String directionUserId) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.directionService.retrieveDirectionUser(directionUserId));
+	@GetMapping("/directions/{directionId}/users/{directionUserId}")
+	public ResponseEntity<DirectionUserDTO> retrieveDirectionUser(@PathVariable Integer directionId, @PathVariable String directionUserId) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.directionService.retrieveDirectionUser(directionId, directionUserId));
 	}
 	
-	@PutMapping("/direction-users")
-	public ResponseEntity<PagedResults<DirectionUserDTO>> retrieveDirectionUsers(@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
+	@PutMapping("/directions/{directionId}/users")
+	public ResponseEntity<PagedResults<DirectionUserDTO>> retrieveDirectionUsers(@PathVariable Integer directionId,
+			@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
 			@RequestParam(value = "pageIndex", defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(value = "pageSize", defaultValue = "10") @Min(1) @Max(100) Integer pageSize,
 			@RequestBody(required = false) DirectionUserCriteriaDTO directionUserCriteriaDTO) {
+		if (directionUserCriteriaDTO == null) {
+			directionUserCriteriaDTO = new DirectionUserCriteriaDTO();
+		}
+		directionUserCriteriaDTO.setDirectionId(directionId);
 		log.info("Retrieving all internal users [sortColumn= '{}', order='{}', pageIndex={}, pageSize={}]", sortColumn, order, pageIndex, pageSize);
 		return ResponseEntity.status(HttpStatus.OK).body(this.directionService.retrieveAllDirectionUsers(directionUserCriteriaDTO, sortColumn, order, pageIndex, pageSize));
 	}

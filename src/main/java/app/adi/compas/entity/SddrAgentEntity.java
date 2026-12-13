@@ -3,7 +3,11 @@ package app.adi.compas.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "sddr_agent")
@@ -18,4 +22,3 @@ public class SddrAgentEntity {
 	private Integer sddrId;
 	private Integer agentTypeId;
 }
-

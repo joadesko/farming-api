@@ -54,6 +54,8 @@ public class DirectionService {
 	}
 	
 	public DirectionUserDTO createDirectionUser (Integer directionId, DirectionUserDTO directionUserDTO) {
+		this.directionRepository.findById(directionId)
+				.orElseThrow(() -> new NotFoundException("Direction not found"));
 		ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(directionUserDTO.getProfileCode());
 		List<String> roles = directionUserDTO.getRoles().stream().map(Enum::name).toList();
 		UserEntity user = this.userService.createUser(directionUserDTO, profileCodeConstant, roles);
@@ -63,7 +65,10 @@ public class DirectionService {
 		return directionUserDTO;
 	}
 	
-	public DirectionUserDTO updateDirectionUser(String userId, DirectionUserDTO directionUserDTO) {
+	public DirectionUserDTO updateDirectionUser(Integer directionId, String userId, DirectionUserDTO directionUserDTO) {
+		if (!this.directionUserRepository.existsByUserIdAndDirectionId(userId, directionId)) {
+			throw new NotFoundException("Direction user not found");
+		}
 		directionUserDTO.setUserId(userId);
 		ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(directionUserDTO.getProfileCode());
 		List<String> roles = directionUserDTO.getRoles().stream().map(Enum::name).toList();
@@ -72,18 +77,20 @@ public class DirectionService {
 		return directionUserDTO;
 	}
 	
-	public DirectionUserDTO retrieveDirectionUser(String userId) {
-		UserEntity  user = this.userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
-		UserProfileEntity userProfileEntity =this.userProfileRepository.findByUserId(user.getUserId()).orElseThrow(() -> new NotFoundException("User profile not found"));
-		DirectionUserDTO directionUserDTO = UserMapper.toDirectionUserDTO(user);
-		directionUserDTO.setProfileCode(userProfileEntity.getProfile().getProfileCode());
-		directionUserDTO.setRoles(userProfileEntity.getSecurityFunctions().stream().map(securityFunctionEntity -> SecurityFunctionConstant.getSecurityFunctionConstant(securityFunctionEntity.getRole())).toList());
-		log.info("DirectionUser with id [{}] been retrieved", userId);
+	public DirectionUserDTO retrieveDirectionUser(Integer directionId, String userId) {
+		DirectionUserDTO directionUserDTO = this.directionUserRepository.retrieveDirectionUser(directionId, userId);
+		if (directionUserDTO == null) {
+			throw new NotFoundException("Direction user not found");
+		}
+		log.info("DirectionUser with id [{}] from direction [{}] been retrieved", userId, directionId);
 		return directionUserDTO;
 	}
 	
 	
 	public PagedResults<DirectionUserDTO> retrieveAllDirectionUsers(DirectionUserCriteriaDTO directionUserCriteriaDTO, UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		if (directionUserCriteriaDTO == null || directionUserCriteriaDTO.getDirectionId() == null) {
+			throw new NotFoundException("Direction not found");
+		}
 		Page<DirectionUserDTO> internalUsers = this.directionUserRepository.retrieveAllDirectionUsers(directionUserCriteriaDTO, PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
 		return new PagedResults<>(internalUsers.getTotalElements(), internalUsers.stream().toList());
 	}

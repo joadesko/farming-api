@@ -1,13 +1,14 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.constant.UserSortedColumn;
-import app.adi.compas.dto.CompanyUserDTO;
 import app.adi.compas.dto.CompanyCriteriaDTO;
+import app.adi.compas.dto.CompanyUserDTO;
 import app.adi.compas.dto.UserDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.CompanyUserService;
 import app.adi.compas.validation.UserRestValidator;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Company User API")
+@Hidden
 public class CompanyUserController {
 	private final CompanyUserService companyUserService;
 	private final UserRestValidator userRestValidator;

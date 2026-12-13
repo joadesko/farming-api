@@ -1,10 +1,11 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.dto.GrantResponseDTO;
-import app.adi.compas.dto.MobileGrantResponseDTO;
 import app.adi.compas.dto.MessageResponseDTO;
+import app.adi.compas.dto.MobileGrantResponseDTO;
 import app.adi.compas.service.GrantResponseService;
 import app.adi.compas.validation.GrantRequestValidator;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -20,6 +21,7 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Grant request  response API")
+@Hidden
 public class GrantResponseController {
 	private final GrantResponseService grantResponseService;
 	private final GrantRequestValidator grantRequestValidator;

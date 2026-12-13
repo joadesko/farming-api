@@ -7,6 +7,7 @@ import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.CampaignService;
 import app.adi.compas.validation.CampaignValidator;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,6 +25,7 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "campaign API")
+@Hidden
 public class CampaignController {
 	private final CampaignService campaignService;
 	private final CampaignValidator campaignValidator;
