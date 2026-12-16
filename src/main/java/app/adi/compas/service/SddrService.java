@@ -13,7 +13,6 @@ import app.adi.compas.entity.UserEntity;
 import app.adi.compas.entity.UserProfileEntity;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.SddrMapper;
-import app.adi.compas.mapper.UserMapper;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.repository.SddrRepository;
@@ -77,7 +76,18 @@ public class SddrService {
 	}
 
 	public SddrUserDTO retrieveSddrAdmin(Integer sddrId, String userId) {
-		return this.sddrRepository.retrieveSddrUser(sddrId, userId, ProfileCodeConstant.SDDR_ADMIN.name());
+		SddrUserDTO sddrUser = this.sddrRepository.retrieveSddrAdminUser(sddrId, userId);
+		if (sddrUser == null) {
+			throw new NotFoundException("User not found");
+		}
+		return sddrUser;
+	}
+	
+	public SddrUserDTO retrieveSddrUSer(Integer sddrId, String userId) {
+		SddrUserDTO sddrUser = this.sddrRepository.retrieveSddrUser(sddrId, userId).orElseThrow(() -> new NotFoundException("User not found"));
+		UserProfileEntity userProfileEntity =  userProfileRepository.findByUserId(userId).orElseThrow(() -> new NotFoundException("User profile not found"));
+		sddrUser.setRoles(userProfileEntity.getSecurityFunctions().stream().map(securityFunctionEntity -> SecurityFunctionConstant.getSecurityFunctionConstant(securityFunctionEntity.getRole())).toList());
+		return sddrUser;
 	}
 
 	public SddrUserDTO updateSddrAdmin(Integer sddrId, String userId, SddrUserDTO dto) {
@@ -147,30 +157,10 @@ public class SddrService {
 		return this.sddrRepository.retrieveSddrAdminUser(sddrId, ProfileCodeConstant.SDDR_SUPER_ADMIN.name());
 	}
 	
-	public SddrUserDTO updateSddrUser(String userId, SddrUserDTO dto) {
-		dto.setUserId(userId);
-		ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(dto.getProfileCode());
-		List<String> roles = dto.getRoles().stream().map(Enum::name).toList();
-		this.userService.updateUserAndRoles(dto, profileCodeConstant, roles);
-		log.info("DirectionUser has been updated: userId [{}]", userId);
-		return dto;
-	}
-	
-	public SddrUserDTO retrieveSddrUser(String userId) {
-		UserEntity  user = this.userRepository.findById(userId).orElseThrow(() -> new NotFoundException("User not found"));
-		UserProfileEntity userProfileEntity =this.userProfileRepository.findByUserId(user.getUserId()).orElseThrow(() -> new NotFoundException("User profile not found"));
-		SddrUserDTO sddrUserDTO = UserMapper.toSddrUserDTO(user);
-		sddrUserDTO.setProfileCode(userProfileEntity.getProfile().getProfileCode());
-		sddrUserDTO.setRoles(userProfileEntity.getSecurityFunctions().stream().map(securityFunctionEntity -> SecurityFunctionConstant.getSecurityFunctionConstant(securityFunctionEntity.getRole())).toList());
-		ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(sddrUserDTO.getProfileCode());
-		List<String> roles = sddrUserDTO.getRoles().stream().map(Enum::name).toList();
-		this.userService.updateUserAndRoles(sddrUserDTO, profileCodeConstant, roles);
-		log.info("DirectionUser with id [{}] been retrieved", userId);
-		return sddrUserDTO;
-	}
-	
-	
 	public PagedResults<SddrUserDTO> retrieveAllSddrUsers(SddrUserCriteriaDTO criteriaDTO, UserSortedColumn userSortedColumn, Order order, Integer pageIndex, Integer pageSize) {
+		if (criteriaDTO == null || criteriaDTO.getSddrId() == null) {
+			throw new NotFoundException("Sddr not found");
+		}
 		Page<SddrUserDTO> internalUsers = this.sddrUserRepository.retrieveAllSddrUsers(criteriaDTO, PageRequest.of(pageIndex, pageSize, order == Order.ASC ? ASC : DESC, userSortedColumn.getColumn()));
 		return new PagedResults<>(internalUsers.getTotalElements(), internalUsers.stream().toList());
 	}

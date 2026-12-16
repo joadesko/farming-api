@@ -10,5 +10,6 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SddrUserCriteriaDTO {
+	Integer sddrId;
 	String profileCode;
 }

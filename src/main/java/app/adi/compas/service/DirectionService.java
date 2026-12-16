@@ -4,15 +4,20 @@ import app.adi.compas.constant.ProfileCodeConstant;
 import app.adi.compas.constant.SecurityFunctionConstant;
 import app.adi.compas.constant.UserSortedColumn;
 import app.adi.compas.dto.DirectionDTO;
-import app.adi.compas.dto.DirectionUserDTO;
 import app.adi.compas.dto.DirectionUserCriteriaDTO;
-import app.adi.compas.entity.*;
+import app.adi.compas.dto.DirectionUserDTO;
+import app.adi.compas.entity.DirectionEntity;
+import app.adi.compas.entity.DirectionUserEntity;
+import app.adi.compas.entity.UserEntity;
+import app.adi.compas.entity.UserProfileEntity;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.DirectionMapper;
-import app.adi.compas.mapper.UserMapper;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
-import app.adi.compas.repository.*;
+import app.adi.compas.repository.DirectionRepository;
+import app.adi.compas.repository.DirectionUserRepository;
+import app.adi.compas.repository.UserProfileRepository;
+import app.adi.compas.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -82,6 +87,8 @@ public class DirectionService {
 		if (directionUserDTO == null) {
 			throw new NotFoundException("Direction user not found");
 		}
+		UserProfileEntity userProfileEntity =  userProfileRepository.findByUserId(userId).orElseThrow(() -> new NotFoundException("User profile not found"));
+		directionUserDTO.setRoles(userProfileEntity.getSecurityFunctions().stream().map(securityFunctionEntity -> SecurityFunctionConstant.getSecurityFunctionConstant(securityFunctionEntity.getRole())).toList());
 		log.info("DirectionUser with id [{}] from direction [{}] been retrieved", userId, directionId);
 		return directionUserDTO;
 	}

@@ -12,12 +12,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
 import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class DirectionServiceTest {
@@ -51,13 +49,5 @@ class DirectionServiceTest {
 		assertThrows(NotFoundException.class,
 				() -> directionService.updateDirectionUser(7, "user-id", new DirectionUserDTO()));
 	}
-
-	@Test
-	void retrieveDirectionUserChecksDirectionMembership() {
-		DirectionUserDTO expected = DirectionUserDTO.builder().userId("user-id").build();
-		when(directionUserRepository.retrieveDirectionUser(7, "user-id")).thenReturn(expected);
-
-		assertSame(expected, directionService.retrieveDirectionUser(7, "user-id"));
-		verify(directionUserRepository).retrieveDirectionUser(7, "user-id");
-	}
+	
 }

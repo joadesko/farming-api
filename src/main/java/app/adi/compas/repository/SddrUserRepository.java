@@ -20,6 +20,8 @@ public interface SddrUserRepository extends JpaRepository<SddrUserEntity, String
 					"JOIN  SddrUserEntity  sdu ON us.userId = sdu.userId " +
 					"JOIN UserProfileEntity usp ON sdu.userId = usp.userId " +
 					"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
-					"WHERE p.profileCode = COALESCE(:#{#criteria.profileCode}, p.profileCode) ")
+					"JOIN SddrEntity s ON s.id = sdu.sddrId " +
+					"WHERE sdu.sddrId = :#{#criteria.sddrId} " +
+					"AND p.profileCode = COALESCE(:#{#criteria.profileCode}, p.profileCode) ")
 	Page<SddrUserDTO> retrieveAllSddrUsers(SddrUserCriteriaDTO criteria, Pageable pageable);
 }

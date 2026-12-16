@@ -37,7 +37,6 @@ public interface SddrRepository extends JpaRepository<SddrEntity, Integer> {
 					"JOIN UserProfileEntity usp ON us.userId = usp.userId " +
 					"JOIN ProfileEntity p ON usp.profile.profileId = p.profileId " +
 					"WHERE sdu.sddrId = :sddrId " +
-					"AND us.userId = :userId " +
-					"AND p.profileCode = :profileCode")
-	SddrUserDTO retrieveSddrUser(Integer sddrId, String userId, String profileCode);
+					"AND us.userId = :userId " )
+	Optional<SddrUserDTO> retrieveSddrUser(Integer sddrId, String userId);
 }
