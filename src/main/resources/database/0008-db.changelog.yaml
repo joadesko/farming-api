@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1705804800008-1
+      author: compas
+      changes:
+        - dropNotNullConstraint:
+            tableName: field
+            columnName: sddr_id
+            columnDataType: INTEGER
