@@ -56,7 +56,7 @@ public class WebSecurityConfiguration {
 				.cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
 				.authorizeHttpRequests(authorizeRequests ->
 					authorizeRequests.requestMatchers(AUTH_WHITELIST).permitAll()
-							.anyRequest().authenticated())
+							.requestMatchers("/producers/me/parcels").hasAuthority("PRODUCER").anyRequest().authenticated())
 				.exceptionHandling(exception -> exception.authenticationEntryPoint(this.authenticationEntryPoint))
 				.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 		httpSecurity.addFilterBefore(jwtAuthorizationFilter, UsernamePasswordAuthenticationFilter.class);
