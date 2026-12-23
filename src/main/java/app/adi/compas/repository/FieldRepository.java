@@ -15,5 +15,18 @@ public interface FieldRepository extends JpaRepository<FieldEntity, String> {
 	void deleteByProducerId(String producerId);
 	
 	Set<FieldEntity> getFieldsByProducerId(String producerId);
+
+	@Modifying
+	@Query(value = """
+    	    INSERT INTO field (id, name, area, verified, producer_id)
+        	VALUES (:id, :name, CAST(:area AS jsonb), false, :producerId)
+        	ON CONFLICT (id) DO NOTHING
+        	""", nativeQuery = true)
+	void insertParcel(
+    	    @Param("id") String id,
+        	@Param("name") String name,
+        	@Param("area") String area,
+        	@Param("producerId") String producerId
+	);
 	
 }
