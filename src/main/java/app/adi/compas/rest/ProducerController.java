@@ -7,10 +7,12 @@ import app.adi.compas.dto.DashboardDTO;
 import app.adi.compas.dto.FieldDTO;
 import app.adi.compas.dto.ProducerDTO;
 import app.adi.compas.dto.ProducerPageDTO;
+import app.adi.compas.dto.UpdateProducerDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.ProducerService;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -53,6 +55,14 @@ public class ProducerController {
 	@GetMapping("/producers/{producerId}")
 	public ResponseEntity<ProducerDTO> getProducer(@PathVariable String producerId) {
 		return ResponseEntity.ok(producerService.getProducer(producerId));
+	}
+
+	@PutMapping("/producers/{producerId}")
+	@Operation(summary = "Replace producer details (direction super admin only)",
+			description = "Send the complete profile including contact and address. An activated account's login number cannot be changed here.")
+	public ResponseEntity<ProducerDTO> updateProducer(@PathVariable String producerId,
+			@RequestBody UpdateProducerDTO dto, @AuthenticationPrincipal AuthorizationUserDTO user) {
+		return ResponseEntity.ok(producerService.updateProducer(producerId, dto, user.getAccountDTO().getUserId()));
 	}
 
 	@GetMapping("/parcels/pending")
