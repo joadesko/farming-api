@@ -47,7 +47,12 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 			+ "WHERE grq.id = :submissionId")
 	SubmissionDTO retrieveSubmission(String submissionId);
 	
-	List<GrantRequestEntity> findByCampaignIdAndUserIdAndValidatedIsTrueOrValidatedIsNull(Integer campaignId, String userId);
+	@Query("""
+			SELECT COUNT(r) > 0 FROM GrantRequestEntity r
+			WHERE r.campaignId = :campaignId AND r.userId = :userId
+			  AND (r.validated = true OR r.validated IS NULL)
+			""")
+	boolean hasActiveRequest(Integer campaignId, String userId);
 }
 
 

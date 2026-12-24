@@ -16,7 +16,10 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+
 
 @RestController
 @Slf4j
@@ -47,7 +50,9 @@ public class AccountController {
 	}
 	
 	@PutMapping("/account/new-password")
-	public ResponseEntity<MessageResponseDTO> changePassword(@RequestBody ChangePasswordDTO dto) {
+	public ResponseEntity<MessageResponseDTO> changePassword(@RequestBody ChangePasswordDTO dto,
+			@AuthenticationPrincipal AuthorizationUserDTO user) {
+		dto.setUserId(user.getAccountDTO().getUserId());
 		return ResponseEntity.status(HttpStatus.OK).body(this.accountService.changePassword(dto));
 	}
 	

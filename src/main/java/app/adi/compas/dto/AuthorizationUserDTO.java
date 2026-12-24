@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashSet;
 
 public class AuthorizationUserDTO implements UserDetails {
 	private final AccountEntity account;
@@ -20,7 +21,11 @@ public class AuthorizationUserDTO implements UserDetails {
 	
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return this.userProfile.getGrantedAuthorities().stream().map(SimpleGrantedAuthority::new)
+		var roles = new HashSet<>(this.userProfile.getGrantedAuthorities());
+		if (userProfile.getProfile() != null) {
+			roles.add("ROLE_" + userProfile.getProfile().getProfileCode());
+		}
+		return roles.stream().map(SimpleGrantedAuthority::new)
 				.sorted(Comparator.comparing(SimpleGrantedAuthority::getAuthority)).toList();
 	}
 	

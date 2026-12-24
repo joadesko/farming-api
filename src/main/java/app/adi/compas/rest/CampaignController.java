@@ -25,10 +25,10 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "campaign API")
-@Hidden
 public class CampaignController {
 	private final CampaignService campaignService;
 	private final CampaignValidator campaignValidator;
+	@Hidden
 	@Operation(
 			summary = "Create campaign",
 			description = "This operation creates campaign",
@@ -43,6 +43,7 @@ public class CampaignController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignService.createCampaign(dto));
 	}
 
+	@Hidden
 	@PutMapping("/campaigns/{campaignId}")
 	public ResponseEntity<CampaignDTO> updateCampaign(@PathVariable Integer campaignId, @RequestBody CampaignDTO dto) {
 		this.campaignValidator.validateCampaign(dto);
@@ -54,6 +55,7 @@ public class CampaignController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getOpenedCampaigns());
 	}
 	
+	@Hidden
 	@GetMapping("/campaigns")
 	public ResponseEntity<PagedResults<CampaignDTO>> retrieveCampaigns(@RequestParam(value = "sortColumn", defaultValue = "NAME") CampaignSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
@@ -64,17 +66,20 @@ public class CampaignController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getCampaigns(sortColumn, order, pageIndex, pageSize));
 	}
 	
+	@Hidden
 	@GetMapping("/campaigns/{campaignId}")
 	public ResponseEntity<CampaignDTO> retrieveCampaign(@PathVariable Integer campaignId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getCampaign(campaignId));
 	}
 	
+	@Hidden
 	@GetMapping("/campaigns/receipts")
 	public ResponseEntity<List<CampaignReceiptDTO>> retrieveCampaignReceipts() {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.retrieveCampaignReceipts());
 		
 	}
 	
+	@Hidden
 	@GetMapping("/campaigns/all")
 	public ResponseEntity<List<MobileCampaignDTO>> retrieveAllCampaignsAndRelativeData() {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getAllCampaignsAndRelativeData());

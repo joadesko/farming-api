@@ -1,6 +1,7 @@
 package app.adi.compas.service;
 
 import app.adi.compas.dto.CreateParcelDTO;
+import app.adi.compas.dto.DashboardDTO;
 import app.adi.compas.dto.FieldDTO;
 import app.adi.compas.dto.PointDTO;
 import app.adi.compas.exception.FunctionalValidationException;
@@ -51,7 +52,25 @@ public class ProducerService {
 		return new PagedResults<>(producers.getTotalElements(), producers.stream().toList());
 	}
 	
+	public DashboardDTO dashboard() {
+		return fieldRepository.dashboard();
+	}
+
+	public PagedResults<FieldDTO> pendingParcels(int pageIndex, int pageSize) {
+		var page = fieldRepository.findByVerifiedFalse(PageRequest.of(pageIndex, pageSize, ASC, "id"));
+		return new PagedResults<>(page.getTotalElements(), page.map(FieldMapper::toFieldDTO).getContent());
+	}
+
+	public FieldDTO verifyParcel(String id, String agentId) {
+		fieldRepository.verifyParcel(id, agentId);
+		return fieldRepository.findById(id).map(FieldMapper::toFieldDTO)
+				.orElseThrow(() -> new NotFoundException("Parcelle introuvable"));
+	}
+
 	public ProducerDTO getProducer(String producerId) {
+		if (!producerRepository.existsById(producerId)) {
+			throw new NotFoundException("Producer not found");
+		}
 		log.info("Get producer with id [{}]", producerId);
 		UserEntity userEntity = this.userRepository.findById(producerId).orElseThrow(() -> new NotFoundException("Producer not found"));
 		ProducerDTO producerDTO = ProducerMapper.toProducerDTO(userEntity);

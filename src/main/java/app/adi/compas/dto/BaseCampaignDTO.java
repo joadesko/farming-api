@@ -4,6 +4,7 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -16,4 +17,5 @@ public class BaseCampaignDTO {
 	private String description;
 	private LocalDateTime startedOn;
 	private LocalDateTime endedOn;
+	private List<Integer> fertilizerTypeIds;
 }
