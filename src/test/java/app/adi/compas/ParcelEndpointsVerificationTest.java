@@ -190,8 +190,73 @@ class ParcelEndpointsVerificationTest {
 	}
 
 	@Test
+	void onlyDirectionSuperAdminCanEditProducerDetails() throws Exception {
+		String id = UUID.randomUUID().toString();
+		String field = UUID.randomUUID().toString();
+		db.update("insert into user_info(user_id,first_name,last_name,cni,created_by) values (?,?,?,?,?)",
+				id, "Test", "Test", id, "original-agent");
+		producers.save(new ProducerEntity(id));
+		db.update("insert into field(id,name,producer_id,verified,area) values (?,?,?,true,'[]')", field, "Test", id);
+		String body = """
+				{"firstName":" Awa ","lastName":"Fall","dateOfBirth":"1992-03-02","placeOfBirth":"Dakar",
+				 "cni":"%s","contact":{"mainMobilePhone":"(+221) 77-000-00-00","email":"test@example.org"},
+				 "address":{"region":"Dakar","regionCode":1},"userId":"ignored","updatedBy":"ignored",
+				 "fields":[],"accountLocked":true}
+				""".formatted(field);
+		String url = "/producers/" + id;
+		for (String role : List.of("DIRECTION_ADMIN", "AGENT", "PRODUCER", "SDDR_SUPER_ADMIN")) {
+			mvc.perform(put(url).with(user("other", role)).contentType("application/json").content(body))
+					.andExpect(status().isForbidden());
+		}
+		var editor = user("editor", "DIRECTION_SUPER_ADMIN");
+		mvc.perform(put(url).with(editor).contentType("application/json").content(body))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.updatedBy").value("editor"))
+				.andExpect(jsonPath("$.lastModified").isNotEmpty());
+		mvc.perform(get(url).with(user("reader", "DIRECTION_ADMIN")))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.userId").value(id))
+				.andExpect(jsonPath("$.firstName").value("Awa")).andExpect(jsonPath("$.lastName").value("Fall"))
+				.andExpect(jsonPath("$.cni").value(field)).andExpect(jsonPath("$.placeOfBirth").value("Dakar"))
+				.andExpect(jsonPath("$.dateOfBirth").value("1992-03-02"))
+				.andExpect(jsonPath("$.contact.email").value("test@example.org"))
+				.andExpect(jsonPath("$.address.regionCode").value(1))
+				.andExpect(jsonPath("$.createdBy").value("original-agent"))
+				.andExpect(jsonPath("$.fields[0].uuid").value(field))
+				.andExpect(jsonPath("$.fields[0].verified").value(true));
+	}
+
+	@Test
+	void producerEditRejectsInvalidChangesAndProtectsLogin() throws Exception {
+		String id = UUID.randomUUID().toString();
+		String other = UUID.randomUUID().toString();
+		for (String userId : List.of(id, other)) {
+			db.update("insert into user_info(user_id,first_name,last_name,cni) values (?,?,?,?)", userId, "Test", "Test", userId);
+		}
+		producers.save(new ProducerEntity(id));
+		db.update("""
+				insert into account(account_id,user_id,username,password,account_expired,account_locked)
+				values (nextval('account_id'),?,?,?,false,false)
+				""", id, id, encoder.encode(id));
+		var editor = user("editor", "DIRECTION_SUPER_ADMIN");
+		String body = """
+				{"firstName":"Awa","lastName":"Fall","cni":"%s","dateOfBirth":"1990-01-01","contact":{"mainMobilePhone":"%s"}}
+				""";
+		mvc.perform(put("/producers/" + other).with(editor).contentType("application/json").content(body.formatted(other, other)))
+				.andExpect(status().isNotFound());
+		for (String bad : List.of(body.formatted(other, id), body.formatted(id, other), body.formatted(" ", id),
+				body.formatted(id, id).replace("1990", "2999"), body.formatted(id, id).replace("Awa", " "))) {
+			mvc.perform(put("/producers/" + id).with(editor).contentType("application/json").content(bad))
+					.andExpect(status().isNotAcceptable());
+		}
+		assertEquals("Test", db.queryForObject("select first_name from user_info where user_id=?", String.class, id));
+		mvc.perform(put("/producers/" + id).with(editor).contentType("application/json").content(body.formatted(id, id)))
+				.andExpect(status().isOk());
+		assertEquals(id, db.queryForObject("select username from account where user_id=?", String.class, id));
+	}
+
+	@Test
 	void swaggerVisibility() throws Exception {
 		mvc.perform(get("/adi-authorization-service")).andExpect(status().isOk())
+			.andExpect(jsonPath("$.paths['/producers/{producerId}'].put").exists())
 			.andExpect(jsonPath("$.paths['/campaigns/opened'].get").exists())
 			.andExpect(jsonPath("$.paths['/grant-request'].post").exists())
 			.andExpect(jsonPath("$.paths['/grant-request'].get").exists())

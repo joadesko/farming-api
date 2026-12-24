@@ -8,6 +8,7 @@ import app.adi.compas.exception.FunctionalValidationException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -15,15 +16,19 @@ import java.util.UUID;
 import app.adi.compas.constant.UserSortedColumn;
 import app.adi.compas.dto.ProducerDTO;
 import app.adi.compas.dto.ProducerPageDTO;
+import app.adi.compas.dto.UpdateProducerDTO;
+import app.adi.compas.dto.UserDTO;
 import app.adi.compas.entity.UserEntity;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.FieldMapper;
 import app.adi.compas.mapper.ProducerMapper;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
+import app.adi.compas.repository.AccountRepository;
 import app.adi.compas.repository.FieldRepository;
 import app.adi.compas.repository.ProducerRepository;
 import app.adi.compas.repository.UserRepository;
+import app.adi.compas.validation.UserRestValidator;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -44,6 +49,9 @@ public class ProducerService {
 	private final UserRepository userRepository;
 	private final ProducerRepository producerRepository;
 	private final FieldRepository fieldRepository;
+	private final AccountRepository accountRepository;
+	private final UserRestValidator userRestValidator;
+	private final UserService userService;
 	private final ObjectMapper objectMapper;
 	
 	
@@ -76,6 +84,37 @@ public class ProducerService {
 		ProducerDTO producerDTO = ProducerMapper.toProducerDTO(userEntity);
 		producerDTO.setFields(this.fieldRepository.getFieldsByProducerId(producerDTO.getUserId()).stream().map(FieldMapper::toFieldDTO).collect(Collectors.toSet()));
 		return producerDTO;
+	}
+
+	public ProducerDTO updateProducer(String producerId, UpdateProducerDTO dto, String editorId) {
+		producerRepository.lockProducer(producerId)
+				.orElseThrow(() -> new NotFoundException("Producteur introuvable"));
+		if (dto.firstName() == null || dto.firstName().isBlank() || dto.lastName() == null || dto.lastName().isBlank()) {
+			throw new FunctionalValidationException("INVALID_NAME", "Prénom et nom obligatoires");
+		}
+		if (dto.dateOfBirth() != null && dto.dateOfBirth().isAfter(LocalDate.now())) {
+			throw new FunctionalValidationException("INVALID_BIRTH_DATE", "Date de naissance invalide");
+		}
+
+		var user = UserDTO.builder().userId(producerId).updatedBy(editorId)
+				.firstName(dto.firstName().strip()).lastName(dto.lastName().strip())
+				.dateOfBirth(dto.dateOfBirth()).placeOfBirth(dto.placeOfBirth())
+				.cni(dto.cni() == null ? null : dto.cni().strip())
+				.contact(dto.contact()).address(dto.address()).build();
+		userRestValidator.validateUserCni(user);
+
+		String mobile = dto.contact() == null ? null : dto.contact().getMainMobilePhone();
+		if (mobile == null || mobile.isBlank()) {
+			throw new FunctionalValidationException("INVALID_PHONE", "Numéro de téléphone obligatoire");
+		}
+		if (accountRepository.findByUserId(producerId).filter(a -> !mobile.equals(a.getUsername())).isPresent()) {
+			throw new FunctionalValidationException("LOGIN_PHONE_LOCKED", "Le numéro de connexion ne peut pas être modifié ici");
+		}
+		if (accountRepository.findByUsername(mobile).filter(a -> !producerId.equals(a.getUserId())).isPresent()) {
+			throw new FunctionalValidationException("PHONE_IN_USE", "Ce numéro est déjà utilisé");
+		}
+		userService.updateUser(user);
+		return getProducer(producerId);
 	}
 
 	public List<FieldDTO> listParcels(String producerId) {

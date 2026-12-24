@@ -65,6 +65,7 @@ public class WebSecurityConfiguration {
 								.hasAnyAuthority("AGENT", ADMIN, SUPER_ADMIN)
 							.requestMatchers(HttpMethod.GET, "/campaigns/opened", "/campaigns/receipts").authenticated()
 							.requestMatchers(HttpMethod.GET, "/grant-response").hasAuthority("PRODUCER")
+							.requestMatchers(HttpMethod.PUT, "/producers/*").hasAuthority(SUPER_ADMIN)
 							.requestMatchers("/dashboard", "/producers", "/producers/*", "/users/*",
 									"/campaigns/**", "/submissions/**", "/grant-response", "/grant-response/**")
 								.hasAnyAuthority(ADMIN, SUPER_ADMIN)

@@ -32,6 +32,7 @@ public class ProducerMapper {
 				.address(userEntity.getAddress())
 				.createdOn(userEntity.getCreatedOn())
 				.createdBy(userEntity.getCreatedBy())
+				.updatedBy(userEntity.getUpdatedBy())
 				.lastModified(userEntity.getLastModified())
 				.build();
 	}
