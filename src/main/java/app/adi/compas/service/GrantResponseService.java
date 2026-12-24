@@ -4,83 +4,88 @@ import app.adi.compas.constant.GrantRequestResponseConstant;
 import app.adi.compas.dto.*;
 import app.adi.compas.entity.GrantRequestEntity;
 import app.adi.compas.entity.GrantResponseEntity;
+import app.adi.compas.exception.FunctionalValidationException;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.GrantResponseMapper;
 import app.adi.compas.repository.GrantRequestRepository;
 import app.adi.compas.repository.GrantResponseRepository;
+import app.adi.compas.validation.GrantRequestValidator;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.crypto.SecretKey;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.UUID;
 
 @Service
-@Slf4j
 public class GrantResponseService {
 	public static final String GRANTED = "g";
 	public static final String GRANT_RESPONSE_ID = "r";
-	public static final String CIN = "c";
+	private final GrantRequestValidator validator;
 	private final GrantResponseRepository grantResponseRepository;
 	private final GrantRequestRepository grantRequestRepository;
 	private final String grantResponseKey;
 	
-	public GrantResponseService(GrantResponseRepository grantResponseRepository, GrantRequestRepository grantRequestRepository, @Value("${adi.grant-response-secret}") String grantResponseKey) {
+	public GrantResponseService(GrantResponseRepository grantResponseRepository, GrantRequestRepository grantRequestRepository,
+			GrantRequestValidator validator, @Value("${adi.grant-response-secret}") String grantResponseKey) {
 		this.grantResponseRepository = grantResponseRepository;
 		this.grantRequestRepository = grantRequestRepository;
 		this.grantResponseKey = grantResponseKey;
+		this.validator = validator;
 	}
 	
-	public MessageResponseDTO saveGrantRequestResponse(GrantResponseDTO grantResponseDTO) {
-		GrantRequestEntity grantRequestEntity = this.grantRequestRepository.findById(grantResponseDTO.getGrantRequestId()).orElseThrow(() -> new NotFoundException("Grant Request not found"));
-		String grantRequestResponseId = UUID.randomUUID().toString();
-		grantResponseDTO.setId(grantRequestResponseId);
-		grantResponseDTO.setDate(LocalDateTime.now());
-		log.info("Save Grant request response grantRequestResponseId : [{}]", grantResponseDTO.getId());
-		GrantResponseEntity grantResponseEntity = GrantResponseMapper.toGrantResponseEntity(grantResponseDTO);
-		grantResponseEntity.setHash(this.buildGrantRequestResponseHash(grantResponseDTO));
-		this.grantResponseRepository.save(grantResponseEntity);
-		log.info("Set validated value in grantRequest entity");
-		grantRequestEntity.setValidated(grantResponseDTO.getApproval() != null);
-		this.grantRequestRepository.save(grantRequestEntity);
-		return new MessageResponseDTO("Grant request response successful saved!");
+	@Transactional
+	public MessageResponseDTO saveGrantRequestResponse(GrantResponseDTO dto) {
+		if (dto.getGrantRequestId() == null || dto.getGrantRequestId().isBlank()) {
+			throw new FunctionalValidationException("INVALID_REQUEST", "Identifiant de demande obligatoire");
+		}
+		GrantRequestEntity request = grantRequestRepository.lockById(dto.getGrantRequestId())
+				.orElseThrow(() -> new NotFoundException("Demande introuvable"));
+		validator.validateGrantRequestResponse(dto, request);
+		dto.setId(UUID.randomUUID().toString());
+		dto.setDate(LocalDateTime.now(ZoneOffset.UTC));
+		dto.setProcessedBy(currentUserId());
+		boolean approved = dto.getApproval() != null;
+		GrantResponseEntity response = GrantResponseMapper.toGrantResponseEntity(dto);
+		response.setProvided(false);
+		if (approved) {
+			response.setHash(buildGrantRequestResponseHash(dto));
+		}
+		grantResponseRepository.save(response);
+		request.setValidated(approved);
+		return new MessageResponseDTO(approved ? "Demande approuvée" : "Demande refusée");
 	}
-	
+
 	public MobileGrantResponseDTO retrieveGrantRequestResponse(String grantRequestId) {
-		log.info("Retrieve grant response with grantRequestId [{}]", grantRequestId);
-		Optional<GrantResponseEntity> grantResponseEntity = this.grantResponseRepository.findByGrantRequestId(grantRequestId);
-		return grantResponseEntity.map(GrantResponseMapper::toMobileGrantResponseDTO).orElse(null);
+		return grantResponseRepository.findByGrantRequestId(grantRequestId)
+				.map(GrantResponseMapper::toMobileGrantResponseDTO).orElse(null);
 	}
-	
-	private String buildGrantRequestResponseHash(GrantResponseDTO grantRequestMobileDTO) {
-		Integer grantRequestResponse = GrantRequestResponseConstant.NO;
-		Set<GrantedFertilizerDTO> fertilizers = Set.of();
-		if (grantRequestMobileDTO.getApproval() != null) {
-			grantRequestResponse = GrantRequestResponseConstant.YES;
-			fertilizers = grantRequestMobileDTO.getApproval().getFertilizers();
+
+	private String buildGrantRequestResponseHash(GrantResponseDTO dto) {
+		SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(grantResponseKey));
+		// A QR code can be read by anyone. Keep personal information out of its payload.
+		var token = Jwts.builder().claim(GRANT_RESPONSE_ID, dto.getId())
+				.claim(GRANTED, GrantRequestResponseConstant.YES);
+		for (GrantedFertilizerDTO fertilizer : dto.getApproval().getFertilizers()) {
+			token.claim(fertilizer.getFertilizer().getId().toString(), fertilizer.getGrantedQuantity());
 		}
-		SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(this.grantResponseKey));
-		Map<String, Object> claims = new HashMap<>();
-		claims.put(CIN, grantRequestMobileDTO.getProducerCin());
-		claims.put(GRANT_RESPONSE_ID, grantRequestMobileDTO.getId());
-		claims.put(GRANTED, grantRequestResponse);
-		for (GrantedFertilizerDTO fertilizer : fertilizers) {
-			claims.put(String.valueOf(fertilizer.getFertilizer().getId()), fertilizer.getGrantedQuantity());
-		}
-		
-		return Jwts.builder().subject(grantRequestMobileDTO.getProducerFullName()).claims(claims).signWith(key).compact();
+		return token.signWith(key).compact();
 	}
-	
-	public List<MobileGrantResponseDTO> retrieveAllGrantResponses() {
+
+	private String currentUserId() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
-		log.info("Retrieve all grant responses for user [{}]", accountDTO.getUserId());
-		return this.grantResponseRepository.retrieveAllUserGrantResponses(accountDTO.getUserId());
+		return ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO().getUserId();
+	}
+
+	public List<MobileGrantResponseDTO> retrieveAllGrantResponses() {
+		return grantResponseRepository.retrieveAllUserGrantResponses(currentUserId());
 	}
 }

@@ -6,7 +6,6 @@ import app.adi.compas.dto.mobile.MobileCampaignDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.service.CampaignService;
-import app.adi.compas.validation.CampaignValidator;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -27,8 +26,6 @@ import java.util.List;
 @Tag(name = "campaign API")
 public class CampaignController {
 	private final CampaignService campaignService;
-	private final CampaignValidator campaignValidator;
-	@Hidden
 	@Operation(
 			summary = "Create campaign",
 			description = "This operation creates campaign",
@@ -39,14 +36,11 @@ public class CampaignController {
 	)
 	@PostMapping("/campaigns")
 	public ResponseEntity<CampaignDTO> createCampaign(@RequestBody CampaignDTO dto) {
-		this.campaignValidator.validateCampaign(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.campaignService.createCampaign(dto));
 	}
 
-	@Hidden
 	@PutMapping("/campaigns/{campaignId}")
 	public ResponseEntity<CampaignDTO> updateCampaign(@PathVariable Integer campaignId, @RequestBody CampaignDTO dto) {
-		this.campaignValidator.validateCampaign(dto);
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.updateCampaign(campaignId, dto));
 	}
 	
@@ -55,7 +49,6 @@ public class CampaignController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getOpenedCampaigns());
 	}
 	
-	@Hidden
 	@GetMapping("/campaigns")
 	public ResponseEntity<PagedResults<CampaignDTO>> retrieveCampaigns(@RequestParam(value = "sortColumn", defaultValue = "NAME") CampaignSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,
@@ -66,7 +59,6 @@ public class CampaignController {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getCampaigns(sortColumn, order, pageIndex, pageSize));
 	}
 	
-	@Hidden
 	@GetMapping("/campaigns/{campaignId}")
 	public ResponseEntity<CampaignDTO> retrieveCampaign(@PathVariable Integer campaignId) {
 		return ResponseEntity.status(HttpStatus.OK).body(this.campaignService.getCampaign(campaignId));
