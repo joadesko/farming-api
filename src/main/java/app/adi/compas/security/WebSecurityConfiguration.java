@@ -63,9 +63,10 @@ public class WebSecurityConfiguration {
 							.requestMatchers("/producers/me/parcels", "/grant-request").hasAuthority("PRODUCER")
 							.requestMatchers("/registration", "/parcels/*/verify", "/parcels/pending")
 								.hasAnyAuthority("AGENT", ADMIN, SUPER_ADMIN)
-							.requestMatchers(HttpMethod.GET, "/campaigns/opened", "/campaigns/receipts", "/grant-response").authenticated()
+							.requestMatchers(HttpMethod.GET, "/campaigns/opened", "/campaigns/receipts").authenticated()
+							.requestMatchers(HttpMethod.GET, "/grant-response").hasAuthority("PRODUCER")
 							.requestMatchers("/dashboard", "/producers", "/producers/*", "/users/*",
-									"/campaigns/**", "/submissions/**", "/grant-response/**")
+									"/campaigns/**", "/submissions/**", "/grant-response", "/grant-response/**")
 								.hasAnyAuthority(ADMIN, SUPER_ADMIN)
 							.requestMatchers("/account/new-password").authenticated()
 							.requestMatchers("/account/*", "/direction", "/directions/**").hasAnyAuthority(ADMIN, SUPER_ADMIN)

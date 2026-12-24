@@ -2,13 +2,16 @@ package app.adi.compas.repository;
 
 import app.adi.compas.dto.SubmissionDTO;
 import app.adi.compas.entity.GrantRequestEntity;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity, String> {
@@ -38,6 +41,10 @@ public interface GrantRequestRepository extends JpaRepository<GrantRequestEntity
 			+ "ORDER BY usr.firstName, usr.lastName")
 	Page<SubmissionDTO> retrieveRejectSubmissions(Integer campaignId, Pageable pageable);
 	
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT r FROM GrantRequestEntity r WHERE r.id = :id")
+	Optional<GrantRequestEntity> lockById(String id);
+
 	List<GrantRequestEntity> findByUserId(String userId);
 	
 	@Query(value = "SELECT new app.adi.compas.dto.SubmissionDTO(grq, usr, grp) "

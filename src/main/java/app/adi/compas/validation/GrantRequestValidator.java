@@ -2,25 +2,29 @@ package app.adi.compas.validation;
 
 import app.adi.compas.constant.ValidationError;
 import app.adi.compas.dto.GrantResponseDTO;
+import app.adi.compas.dto.mobile.MobileFertilizerDTO;
 import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
-import app.adi.compas.entity.GrantResponseEntity;
+import app.adi.compas.entity.GrantRequestEntity;
 import app.adi.compas.exception.FunctionalValidationException;
 import app.adi.compas.repository.CampaignGovernmentAllocationRepository;
 import app.adi.compas.repository.CampaignRepository;
 import app.adi.compas.repository.CropRepository;
+import app.adi.compas.repository.FertilizerRepository;
 import app.adi.compas.repository.GrantRequestRepository;
 import app.adi.compas.repository.GrantResponseRepository;
 import lombok.AllArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
 
 @Component
 @AllArgsConstructor
 public class GrantRequestValidator {
 	private final GrantResponseRepository grantResponseRepository;
+	private final FertilizerRepository fertilizerRepository;
 	private final GrantRequestRepository grantRequestRepository;
 	
 	private final CampaignRepository campaignRepository;
@@ -61,10 +65,48 @@ public class GrantRequestValidator {
 		}
 	}
 
-	public void validateGrantRequestResponse(GrantResponseDTO dto) {
-		Optional<GrantResponseEntity> grantResponseEntity = this.grantResponseRepository.findByGrantRequestId(dto.getGrantRequestId());
-		if (grantResponseEntity.isPresent()) {
-			throw new FunctionalValidationException(ValidationError.REQUEST_ALREADY_STUDY.getCode(), ValidationError.REQUEST_ALREADY_STUDY.getDefaultMessage());
+	public void validateGrantRequestResponse(GrantResponseDTO dto, GrantRequestEntity request) {
+		if (request.getValidated() != null || grantResponseRepository.findByGrantRequestId(request.getId()).isPresent()) {
+			throw new FunctionalValidationException(ValidationError.REQUEST_ALREADY_STUDY.getCode(),
+					ValidationError.REQUEST_ALREADY_STUDY.getDefaultMessage());
+		}
+		var approval = dto.getApproval();
+		boolean hasReason = dto.getReason() != null && !dto.getReason().isBlank();
+		if (approval == null) {
+			if (!hasReason) {
+				throw new FunctionalValidationException("MISSING_REASON", "Motif du refus obligatoire");
+			}
+			return;
+		}
+		if (hasReason || CollectionUtils.isEmpty(approval.getFertilizers())
+				|| !Float.isFinite(approval.getAcceptedArea()) || approval.getAcceptedArea() < 0
+				|| approval.getAcceptedArea() > request.getRequestData().getFieldArea()
+				|| !Float.isFinite(approval.getPaymentAmount()) || approval.getPaymentAmount() < 0) {
+			throw new FunctionalValidationException("INVALID_APPROVAL", "Approbation invalide");
+		}
+
+		var remaining = new HashMap<Integer, Float>();
+		for (var claim : request.getRequestData().getClaimedFertilizers()) {
+			remaining.merge(claim.getFertilizerType(), claim.getRequestedQuantity(), Float::sum);
+		}
+		var allowed = allocationRepository.fertilizerTypeIds(request.getCampaignId());
+		var ids = new HashSet<Integer>();
+		for (var item : approval.getFertilizers()) {
+			if (item == null || item.getFertilizer() == null || item.getFertilizer().getId() == null
+					|| !ids.add(item.getFertilizer().getId()) || !Float.isFinite(item.getGrantedQuantity())
+					|| item.getGrantedQuantity() <= 0 || !Float.isFinite(item.getGrantedPercent())
+					|| item.getGrantedPercent() < 0 || item.getGrantedPercent() > 100) {
+				throw new FunctionalValidationException("INVALID_FERTILIZER", "Engrais ou quantité invalide");
+			}
+			var fertilizer = fertilizerRepository.findById(item.getFertilizer().getId()).orElseThrow(() ->
+					new FunctionalValidationException("INVALID_FERTILIZER", "Engrais inconnu"));
+			Integer type = fertilizer.getFertilizerType().getId();
+			float available = remaining.getOrDefault(type, 0f);
+			if (!allowed.contains(type) || item.getGrantedQuantity() > available) {
+				throw new FunctionalValidationException("INVALID_QUANTITY", "Engrais non demandé ou quantité excessive");
+			}
+			remaining.put(type, available - item.getGrantedQuantity());
+			item.setFertilizer(new MobileFertilizerDTO(fertilizer.getId(), fertilizer.getName(), fertilizer.getUnit()));
 		}
 	}
 }

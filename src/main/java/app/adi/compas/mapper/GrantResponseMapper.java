@@ -9,6 +9,7 @@ public class GrantResponseMapper {
 		return GrantResponseDTO.builder()
 				.id(entity.getId())
 				.processedBy(entity.getProcessedBy())
+				.provided(entity.getProvided())
 				.date(entity.getApprovalDate())
 				.approval(entity.getApprovalData())
 				.reason(entity.getReason())
@@ -20,11 +21,12 @@ public class GrantResponseMapper {
 		return MobileGrantResponseDTO.builder()
 				.id(entity.getId())
 				.processedBy(entity.getProcessedBy())
+				.provided(entity.getProvided())
 				.date(entity.getApprovalDate())
 				.approval(entity.getApprovalData())
 				.reason(entity.getReason())
 				.grantRequestId(entity.getGrantRequestId())
-				.hash(entity.getHash())
+				.hash(entity.getApprovalData() == null ? null : entity.getHash())
 				.build();
 	}
 	

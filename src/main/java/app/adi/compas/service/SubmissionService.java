@@ -4,7 +4,10 @@ import app.adi.compas.constant.SubmissionStatusConstant;
 import app.adi.compas.dto.CampaignDTO;
 import app.adi.compas.dto.SubmissionCriteriaDTO;
 import app.adi.compas.dto.SubmissionDTO;
+import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.mapper.CampaignMapper;
+import app.adi.compas.mapper.CropMapper;
+import app.adi.compas.mapper.FertilizerMapper;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.repository.CampaignRepository;
 import app.adi.compas.repository.CropRepository;
@@ -26,7 +29,6 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 public class SubmissionService {
 	private final CampaignRepository campaignRepository;
 	private final GrantRequestRepository grantRequestRepository;
-	private final UserService userService;
 	private final CropRepository cropRepository;
 	private final FertilizerRepository fertilizerRepository;
 	
@@ -37,7 +39,7 @@ public class SubmissionService {
 	
 	public PagedResults<SubmissionDTO> retrieveSubmissions(SubmissionCriteriaDTO criteria, Integer pageIndex, Integer pageSize) {
 		PageRequest pageRequest = PageRequest.of(pageIndex, pageSize, DESC, "requestDate");
-		if (SubmissionStatusConstant.ALL.equals(criteria.getSubmissionStatus())) {
+		if (criteria.getSubmissionStatus() == null || SubmissionStatusConstant.ALL.equals(criteria.getSubmissionStatus())) {
 			Page<SubmissionDTO> submissions = this.grantRequestRepository.retrieveAllSubmissions(criteria.getCampaignId(), pageRequest);
 			return new PagedResults<>(submissions.getTotalElements(), submissions.getContent());
 		}
@@ -54,16 +56,13 @@ public class SubmissionService {
 	}
 	
 	public SubmissionDTO retrieveSubmission(String submissionId) {
-//		var suppliers = this.userService.getAllSuppliersForSubmission();
-//		var crops = this.cropRepository.findAll().stream().map(CropMapper::toCropDTO).toList();
-//		var fertilizers = this.fertilizerRepository.findAll().stream().map(FertilizerMapper::toFertilizerDTO).toList();
-//		log.info("Retrieve submission [{}]", submissionId);
-//		var data = this.grantRequestRepository.retrieveSubmission(submissionId);
-//		data.setSuppliers(suppliers);
-//		data.setCrops(crops);
-//		data.setFertilizers(fertilizers);
-//		return data;
-	return null;
+		var submission = grantRequestRepository.retrieveSubmission(submissionId);
+		if (submission == null) {
+			throw new NotFoundException("Demande introuvable");
+		}
+		submission.setCrops(cropRepository.findAll().stream().map(CropMapper::toCropDTO).toList());
+		submission.setFertilizers(fertilizerRepository.findAllWithFertilizerType().stream()
+				.map(FertilizerMapper::toFertilizerDTO).toList());
+		return submission;
 	}
 }
-

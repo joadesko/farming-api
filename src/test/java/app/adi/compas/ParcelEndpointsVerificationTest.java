@@ -169,7 +169,7 @@ class ParcelEndpointsVerificationTest {
 		db.update("insert into campaign(campaign_id,name,started_on,published) values (101010,'Demo',now()-interval '1 day',true) on conflict do nothing");
 		db.update("insert into campaign_government_allocation(campaign_id,allocation_data) values (101010,'[{\"fertilizerType\":{\"id\":27}}]') on conflict do nothing");
 		mvc.perform(get("/campaigns/opened").with(user(a,"PRODUCER"))).andExpect(status().isOk())
-			.andExpect(jsonPath("$[0].fertilizerTypeIds[0]").value(27));
+			.andExpect(jsonPath("$[?(@.campaignId == 101010)].fertilizerTypeIds[0]").value(org.hamcrest.Matchers.contains(27)));
 		String body = """
 		   {"id":"override","userId":"fake","campaignId":101010,"fieldArea":999,
 			"claimedFields":[{"cropType":101010,"area":2.5}],
@@ -195,8 +195,12 @@ class ParcelEndpointsVerificationTest {
 			.andExpect(jsonPath("$.paths['/campaigns/opened'].get").exists())
 			.andExpect(jsonPath("$.paths['/grant-request'].post").exists())
 			.andExpect(jsonPath("$.paths['/grant-request'].get").exists())
-			.andExpect(jsonPath("$.paths['/grant-response']").doesNotExist())
-			.andExpect(jsonPath("$.paths['/campaigns']").doesNotExist());
+			.andExpect(jsonPath("$.paths['/grant-response'].post").exists())
+			.andExpect(jsonPath("$.paths['/grant-response'].get").exists())
+			.andExpect(jsonPath("$.paths['/campaigns'].post").exists())
+			.andExpect(jsonPath("$.paths['/campaigns/{campaignId}'].put").exists())
+			.andExpect(jsonPath("$.paths['/campaigns/government-allocation'].post").exists())
+			.andExpect(jsonPath("$.paths['/submissions'].put").exists());
 	}
 
 	@Test
@@ -240,7 +244,7 @@ class ParcelEndpointsVerificationTest {
 		mvc.perform(get("/dashboard").with(user("agent","AGENT"))).andExpect(status().isForbidden());
 	}
 
-	private static RequestPostProcessor user(String id, String role) {
+	static RequestPostProcessor user(String id, String role) {
 		var principal = new AuthorizationUserDTO(AccountEntity.builder().userId(id).build(),
 				UserProfileDTO.builder().profile(ProfileDTO.builder().profileCode(role).build())
 						.grantedAuthorities(role.startsWith("DIRECTION_") ? Set.of() : Set.of(role)).build());

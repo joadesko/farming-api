@@ -4,8 +4,6 @@ import app.adi.compas.dto.GrantResponseDTO;
 import app.adi.compas.dto.MessageResponseDTO;
 import app.adi.compas.dto.MobileGrantResponseDTO;
 import app.adi.compas.service.GrantResponseService;
-import app.adi.compas.validation.GrantRequestValidator;
-import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,13 +19,11 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Grant request  response API")
-@Hidden
 public class GrantResponseController {
 	private final GrantResponseService grantResponseService;
-	private final GrantRequestValidator grantRequestValidator;
 	@Operation(
-			summary = "Grant request  response for campaign",
-			description = "This operation saves response for grant request",
+			summary = "Approve a request with fertilizers or reject it with a reason",
+			description = "Supply grantRequestId and either approval or reason. The server records the administrator and date.",
 			responses = {
 					@ApiResponse(responseCode = "201", description = "grant request  response saved"),
 					@ApiResponse(responseCode = "500", description = "Technical error")
@@ -35,7 +31,6 @@ public class GrantResponseController {
 	)
 	@PostMapping("/grant-response")
 	public ResponseEntity<MessageResponseDTO> saveGrantRequestResponse(@RequestBody GrantResponseDTO dto) {
-		this.grantRequestValidator.validateGrantRequestResponse(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.grantResponseService.saveGrantRequestResponse(dto));
 	}
 	

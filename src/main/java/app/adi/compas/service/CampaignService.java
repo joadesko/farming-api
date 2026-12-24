@@ -15,6 +15,7 @@ import app.adi.compas.repository.CampaignGovernmentAllocationRepository;
 import app.adi.compas.repository.CampaignRepository;
 import app.adi.compas.repository.GrantRequestRepository;
 import app.adi.compas.repository.GrantResponseRepository;
+import app.adi.compas.validation.CampaignValidator;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -22,6 +23,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -38,15 +40,21 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @AllArgsConstructor
 public class CampaignService {
 	private final CampaignRepository campaignRepository;
+	private final CampaignValidator campaignValidator;
 	private final GrantRequestRepository grantRequestRepository;
 	private final GrantResponseRepository grantResponseRepository;
 	private final CampaignGovernmentAllocationRepository campaignGovernmentAllocationRepository;
 	private final CampaignGovernmentAllocationService campaignGovernmentAllocationService;
 	private final CampaignCompanyAllocationService campaignCompanyAllocationService;
 	
+	@Transactional
 	public CampaignDTO createCampaign(CampaignDTO campaignDTO) {
+		campaignDTO.setCampaignId(null);
+		campaignDTO.setCreatedBy(getAccountDTO().getUserId());
+		campaignDTO.setUpdatedBy(null);
+		campaignValidator.validateCampaign(campaignDTO);
 		CampaignEntity entity = CampaignMapper.toCampaignEntity(campaignDTO);
-		entity.setCreatedOn(LocalDateTime.now());
+		entity.setCreatedOn(LocalDateTime.now(ZoneOffset.UTC));
 		this.campaignRepository.save(entity);
 		campaignDTO.setCampaignId(entity.getCampaignId());
 		log.info("Campaign created campaign id, name : [{}, {}]", entity.getCampaignId(), entity.getName());
@@ -105,13 +113,17 @@ public class CampaignService {
 		return list;
 	}
 	
-	public CampaignDTO updateCampaign(Integer campaignId, CampaignDTO campaignDTO)  {
+	@Transactional
+	public CampaignDTO updateCampaign(Integer campaignId, CampaignDTO campaignDTO) {
 		CampaignEntity campaign = this.campaignRepository.findById(campaignId)
 				.orElseThrow(()->new NotFoundException("Campaign not found"));
 		campaignDTO.setCampaignId(campaign.getCampaignId());
+		campaignDTO.setCreatedBy(campaign.getCreatedBy());
+		campaignDTO.setUpdatedBy(getAccountDTO().getUserId());
+		campaignValidator.validateCampaign(campaignDTO);
 		CampaignEntity updatedCampaignEntity = CampaignMapper.toCampaignEntity(campaignDTO);
 		updatedCampaignEntity.setCreatedOn(campaign.getCreatedOn());
-		updatedCampaignEntity.setLastModified(LocalDateTime.now());
+		updatedCampaignEntity.setLastModified(LocalDateTime.now(ZoneOffset.UTC));
 		this.campaignRepository.save(updatedCampaignEntity);
 		log.info("Campaign updated");
 		return campaignDTO;
