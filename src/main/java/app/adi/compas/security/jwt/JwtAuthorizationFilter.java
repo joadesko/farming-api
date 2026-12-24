@@ -43,6 +43,10 @@ public class JwtAuthorizationFilter extends OncePerRequestFilter {
 				username = jwtUtil.getUsername(jwt);
 
 				UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+				if (!userDetails.isAccountNonLocked() || !userDetails.isAccountNonExpired()) {
+					response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+					return;
+				}
 				UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
 						userDetails, null, userDetails.getAuthorities());
 				authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));

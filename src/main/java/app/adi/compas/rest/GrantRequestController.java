@@ -3,7 +3,6 @@ package app.adi.compas.rest;
 import app.adi.compas.dto.MessageResponseDTO;
 import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
 import app.adi.compas.service.GrantRequestService;
-import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,7 +18,6 @@ import java.util.List;
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "Grant request API")
-@Hidden
 public class GrantRequestController {
 	private final GrantRequestService grantRequestService;
 	@Operation(

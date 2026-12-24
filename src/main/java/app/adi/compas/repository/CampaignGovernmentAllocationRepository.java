@@ -11,6 +11,13 @@ import java.util.List;
 @Repository
 public interface CampaignGovernmentAllocationRepository extends JpaRepository<CampaignGovernmentAllocationEntity, Integer> {
 	
+	default List<Integer> fertilizerTypeIds(Integer campaignId) {
+		return findById(campaignId).stream()
+				.flatMap(allocation -> allocation.getAllocationData().stream())
+				.map(item -> item.getFertilizerType().getId())
+				.distinct().toList();
+	}
+
 	@Query(value = """
 
 			SELECT

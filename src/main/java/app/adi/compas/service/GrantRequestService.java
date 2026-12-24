@@ -1,41 +1,51 @@
 package app.adi.compas.service;
 
-import app.adi.compas.dto.AccountDTO;
 import app.adi.compas.dto.AuthorizationUserDTO;
 import app.adi.compas.dto.MessageResponseDTO;
 import app.adi.compas.dto.mobile.MobileGrantRequestDTO;
+import app.adi.compas.exception.FunctionalValidationException;
 import app.adi.compas.mapper.GrantRequestMapper;
 import app.adi.compas.repository.GrantRequestRepository;
+import app.adi.compas.repository.ProducerRepository;
 import app.adi.compas.validation.GrantRequestValidator;
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
+import java.util.UUID;
 
 @Service
-@Slf4j
 @AllArgsConstructor
 public class GrantRequestService {
+	private final ProducerRepository producerRepository;
 	private final GrantRequestRepository grantRequestRepository;
 	private final GrantRequestValidator grantRequestValidator;
 	
-	public MessageResponseDTO saveGrantRequest(MobileGrantRequestDTO mobileGrantRequestDTO) {
-		log.info("Validate grant request : [{}]", mobileGrantRequestDTO.getId());
-		this.grantRequestValidator.validateGrantRequest(mobileGrantRequestDTO);
-		log.info("Save Grant request from mobile grantRequestId : [{}]", mobileGrantRequestDTO.getId());
-		this.grantRequestRepository.save(GrantRequestMapper.toGrantRequestEntity(mobileGrantRequestDTO));
-		return new MessageResponseDTO("Grant request successful saved!");
-		
+	@Transactional
+	public MessageResponseDTO saveGrantRequest(MobileGrantRequestDTO dto) {
+		dto.setId(UUID.randomUUID().toString());
+		dto.setUserId(currentUserId());
+		dto.setDate(LocalDateTime.now(ZoneOffset.UTC));
+		// Serialize submissions for this producer so simultaneous retries cannot both pass validation.
+		producerRepository.lockProducer(dto.getUserId()).orElseThrow(() ->
+				new FunctionalValidationException("INVALID_PRODUCER", "Producteur introuvable"));
+		grantRequestValidator.validateGrantRequest(dto);
+		grantRequestRepository.save(GrantRequestMapper.toGrantRequestEntity(dto));
+		return new MessageResponseDTO("Demande envoyée avec succès");
 	}
-	public List<MobileGrantRequestDTO> retrieveAllGrantRequest() {
+
+	private String currentUserId() {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		AccountDTO accountDTO = ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO();
-		log.info("Retrieve all grant requests for user [{}]", accountDTO.getUserId());
-		return this.grantRequestRepository.findByUserId(accountDTO.getUserId()).stream()
+		return ((AuthorizationUserDTO) authentication.getPrincipal()).getAccountDTO().getUserId();
+	}
+
+	public List<MobileGrantRequestDTO> retrieveAllGrantRequest() {
+		return grantRequestRepository.findByUserId(currentUserId()).stream()
 				.map(GrantRequestMapper::toGrantRequestMobileDTO).toList();
 	}
-	
 }

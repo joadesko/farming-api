@@ -6,6 +6,7 @@ import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.time.Instant;
 import java.util.Set;
 
 @Entity
@@ -23,4 +24,8 @@ public class FieldEntity {
 	@JdbcTypeCode(SqlTypes.JSON)
 	private Set<PointDTO> area;
 	private String producerId;
+	@Column(name = "created_at", insertable = false, updatable = false)
+	private Instant createdAt;
+	private Instant verifiedAt;
+	private String verifiedBy;
 }

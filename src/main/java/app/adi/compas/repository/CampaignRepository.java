@@ -12,7 +12,13 @@ import java.util.Optional;
 
 @Repository
 public interface CampaignRepository extends JpaRepository<CampaignEntity, Integer> {
-	List<CampaignEntity> findCampaignEntitiesByEndedOnIsNull();
+	@Query("""
+			SELECT c FROM CampaignEntity c
+			WHERE c.published = true AND c.startedOn <= :now
+			  AND (c.endedOn IS NULL OR c.endedOn > :now)
+			ORDER BY c.startedOn DESC
+			""")
+	List<CampaignEntity> findOpenCampaigns(LocalDateTime now);
 	
 	Optional<CampaignEntity> findCampaignEntityByEndedOnIsNullOrEndedOnBefore(LocalDateTime endedOn);
 	

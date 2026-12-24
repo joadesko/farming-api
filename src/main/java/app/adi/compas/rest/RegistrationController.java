@@ -1,5 +1,6 @@
 package app.adi.compas.rest;
 
+import app.adi.compas.dto.AuthorizationUserDTO;
 import app.adi.compas.dto.RegistrationDTO;
 import app.adi.compas.service.RegistrationService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -9,7 +10,10 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+
 
 @RestController
 @Slf4j
@@ -26,7 +30,9 @@ public class RegistrationController {
 			}
 	)
 	@PostMapping("/registration")
-	public ResponseEntity<RegistrationDTO> handleRegistration(@RequestBody RegistrationDTO dto) {
+	public ResponseEntity<RegistrationDTO> handleRegistration(@RequestBody RegistrationDTO dto,
+			@AuthenticationPrincipal AuthorizationUserDTO user) {
+		dto.setAgentId(user.getAccountDTO().getUserId());
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.registrationService.handleRegistration(dto));
 	}
 	

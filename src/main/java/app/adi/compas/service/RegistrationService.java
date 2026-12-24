@@ -3,19 +3,22 @@ package app.adi.compas.service;
 import app.adi.compas.constant.ProfileCodeConstant;
 import app.adi.compas.constant.RegistrationTypeConstant;
 import app.adi.compas.constant.SecurityFunctionConstant;
+import app.adi.compas.dto.FieldDTO;
+import app.adi.compas.dto.PointDTO;
 import app.adi.compas.dto.RegistrationDTO;
 import app.adi.compas.dto.UserDTO;
-import app.adi.compas.entity.FieldEntity;
 import app.adi.compas.entity.ProducerEntity;
 import app.adi.compas.entity.RegistrationEntity;
 import app.adi.compas.entity.UserEntity;
+import app.adi.compas.exception.FunctionalValidationException;
 import app.adi.compas.exception.NotFoundException;
 import app.adi.compas.exception.NotSupportedRegistrationTypeException;
-import app.adi.compas.mapper.FieldMapper;
 import app.adi.compas.mapper.RegistrationMapper;
 import app.adi.compas.repository.FieldRepository;
 import app.adi.compas.repository.ProducerRepository;
 import app.adi.compas.repository.RegistrationRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
@@ -29,6 +32,7 @@ import java.util.Optional;
 @Service
 @AllArgsConstructor
 public class RegistrationService {
+	private final ObjectMapper objectMapper;
 	private final UserService userService;
 	private final FieldRepository fieldRepository;
 	private final RegistrationRepository registrationRepository;
@@ -38,6 +42,8 @@ public class RegistrationService {
 	public RegistrationDTO handleRegistration(RegistrationDTO registrationDTO)  {
 		if (RegistrationTypeConstant.PRODUCER == registrationDTO.getType()){
 			if (registrationDTO.getData() != null){
+				registrationDTO.getData().setCreatedBy(registrationDTO.getAgentId());
+				registrationDTO.getData().setUpdatedBy(registrationDTO.getAgentId());
 				Optional<RegistrationEntity> registrationEntityOptional = this.registrationRepository.findById(registrationDTO.getId());
 				return registrationEntityOptional.map(registrationEntity -> updateRegistration(registrationDTO, registrationEntity))
 						.orElseGet(() -> this.createRegistration(registrationDTO));
@@ -61,7 +67,7 @@ public class RegistrationService {
 		log.info("Producer has been created: producerId [{}]", producerEntity.getProducerId());
 		log.info("Create producer's fields");
 		if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())) {
-			this.createFields(registrationDTO, producerEntity.getProducerId());
+			this.saveFields(registrationDTO, producerEntity.getProducerId());
 		}
 
 		log.info("Create registration");
@@ -73,13 +79,15 @@ public class RegistrationService {
 	}
 	
 	private RegistrationDTO updateRegistration(RegistrationDTO registrationDTO, RegistrationEntity existingRegistrationEntity) {
+		if (!registrationDTO.getAgentId().equals(existingRegistrationEntity.getAgentId())) {
+			throw new NotFoundException("Recensement introuvable");
+		}
 		registrationDTO.getData().setUserId(existingRegistrationEntity.getRegisteredUser());
 		UserDTO producer = this.userService.updateUser(registrationDTO.getData());
 		
 		log.info("Producer has been updated: userId [{}]", producer.getUserId());
 		if (CollectionUtils.isNotEmpty(registrationDTO.getData().getFields())){
-			this.fieldRepository.deleteByProducerId(producer.getUserId());
-			this.createFields(registrationDTO, producer.getUserId());
+			this.saveFields(registrationDTO, producer.getUserId());
 		}
 		log.info("Update registration");
 		existingRegistrationEntity.setStarted(registrationDTO.getStarted());
@@ -90,11 +98,31 @@ public class RegistrationService {
 		return registrationDTO;
 	}
 	
-	private void createFields(RegistrationDTO registrationDTO, String producerId) {
-		List<FieldEntity> fieldEntities  = registrationDTO.getData().getFields()
-				.stream().map(fieldDTO -> FieldMapper.toField(fieldDTO, producerId)).toList();
-		this.fieldRepository.saveAll(fieldEntities);
-		log.info("Producer producerId [{}] has {} fields", producerId, fieldEntities.size());
+	private void saveFields(RegistrationDTO registrationDTO, String producerId) {
+		for (FieldDTO field : registrationDTO.getData().getFields()) {
+			if (field == null || field.getUuid() == null || field.getUuid().isBlank()) {
+				throw new FunctionalValidationException("INVALID_PARCEL", "Identifiant de parcelle obligatoire");
+			}
+			if (field.getName() == null || field.getName().isBlank() || field.getArea() == null
+					|| field.getArea().size() < 3 || field.getArea().stream().anyMatch(point ->
+					point == null || point.getRank() < 1 || !(Math.abs(point.getLat()) <= 90 && Math.abs(point.getLon()) <= 180))
+					|| field.getArea().stream().map(PointDTO::getRank).distinct().count() != field.getArea().size()) {
+				throw new FunctionalValidationException("INVALID_PARCEL", "Nom ou limite de parcelle invalide");
+			}
+			try {
+				int saved = fieldRepository.saveRegistrationField(field.getUuid(), field.getName(),
+						objectMapper.writeValueAsString(field.getArea()), registrationDTO.getAgentId(), producerId);
+				if (saved == 0) {
+					throw new FunctionalValidationException("PARCEL_ID_IN_USE", "Identifiant de parcelle déjà utilisé");
+				}
+				var stored = fieldRepository.findById(field.getUuid()).orElseThrow();
+				field.setProducerId(producerId);
+				field.setCreatedAt(stored.getCreatedAt());
+				field.setVerified(stored.isVerified());
+				field.setVerifiedAt(stored.getVerifiedAt());
+			} catch (JsonProcessingException e) {
+				throw new FunctionalValidationException("INVALID_PARCEL", "Limite de parcelle invalide");
+			}
+		}
 	}
-
 }

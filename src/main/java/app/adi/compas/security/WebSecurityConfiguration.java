@@ -4,6 +4,7 @@ package app.adi.compas.security;
 import app.adi.compas.security.jwt.JwtAuthenticationEntryPoint;
 import app.adi.compas.security.jwt.JwtAuthorizationFilter;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpMethod;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -29,6 +30,9 @@ import java.util.Arrays;
 @AllArgsConstructor
 public class WebSecurityConfiguration {
 	
+	private static final String ADMIN = "ROLE_DIRECTION_ADMIN";
+	private static final String SUPER_ADMIN = "ROLE_DIRECTION_SUPER_ADMIN";
+
 	private final JwtAuthorizationFilter jwtAuthorizationFilter;
 	private final JwtAuthenticationEntryPoint authenticationEntryPoint;
 	
@@ -56,7 +60,17 @@ public class WebSecurityConfiguration {
 				.cors(httpSecurityCorsConfigurer -> httpSecurityCorsConfigurer.configurationSource(corsConfigurationSource()))
 				.authorizeHttpRequests(authorizeRequests ->
 					authorizeRequests.requestMatchers(AUTH_WHITELIST).permitAll()
-							.requestMatchers("/producers/me/parcels").hasAuthority("PRODUCER").anyRequest().authenticated())
+							.requestMatchers("/producers/me/parcels", "/grant-request").hasAuthority("PRODUCER")
+							.requestMatchers("/registration", "/parcels/*/verify", "/parcels/pending")
+								.hasAnyAuthority("AGENT", ADMIN, SUPER_ADMIN)
+							.requestMatchers(HttpMethod.GET, "/campaigns/opened", "/campaigns/receipts", "/grant-response").authenticated()
+							.requestMatchers("/dashboard", "/producers", "/producers/*", "/users/*",
+									"/campaigns/**", "/submissions/**", "/grant-response/**")
+								.hasAnyAuthority(ADMIN, SUPER_ADMIN)
+							.requestMatchers("/account/new-password").authenticated()
+							.requestMatchers("/account/*", "/direction", "/directions/**").hasAnyAuthority(ADMIN, SUPER_ADMIN)
+							.requestMatchers("/sddr", "/sddrs/**").hasAnyAuthority(ADMIN, SUPER_ADMIN, "ROLE_SDDR_ADMIN", "ROLE_SDDR_SUPER_ADMIN")
+							.anyRequest().authenticated())
 				.exceptionHandling(exception -> exception.authenticationEntryPoint(this.authenticationEntryPoint))
 				.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 		httpSecurity.addFilterBefore(jwtAuthorizationFilter, UsernamePasswordAuthenticationFilter.class);

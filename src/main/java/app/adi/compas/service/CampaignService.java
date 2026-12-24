@@ -24,6 +24,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -67,8 +68,13 @@ public class CampaignService {
 	
 	public List<BaseCampaignDTO> getOpenedCampaigns() {
 		log.info("Retrieve all opened campaigns for mobile needs");
-		List<CampaignEntity> campaignEntities = this.campaignRepository.findCampaignEntitiesByEndedOnIsNull();
-		return campaignEntities.stream().map(CampaignMapper::toBaseCampaignDTO).toList();
+		return campaignRepository.findOpenCampaigns(LocalDateTime.now(ZoneOffset.UTC)).stream()
+				.map(CampaignMapper::toBaseCampaignDTO)
+				.map(campaign -> {
+					campaign.setFertilizerTypeIds(campaignGovernmentAllocationRepository
+							.fertilizerTypeIds(campaign.getCampaignId()));
+					return campaign;
+				}).filter(campaign -> !campaign.getFertilizerTypeIds().isEmpty()).toList();
 	}
 	
 	public List<MobileCampaignDTO> getAllCampaignsAndRelativeData() {
