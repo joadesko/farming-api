@@ -18,6 +18,10 @@ public enum SecurityFunctionConstant {
 	ALLOCATE_FERTILIZER,
 	VALIDATE_FERTILIZER_REQUEST,
 	APPROVE_FERTILIZER_REQUEST,
+	VIEW_PRODUCERS,
+	EDIT_PRODUCERS,
+	EDIT_PARCELS,
+	VERIFY_PARCELS,
 	VIEW_STATISTICS;
 	
 	public static SecurityFunctionConstant getSecurityFunctionConstant(String code) {

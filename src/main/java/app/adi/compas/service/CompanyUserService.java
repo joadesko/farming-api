@@ -8,6 +8,7 @@ import app.adi.compas.entity.CompanyEntity;
 import app.adi.compas.entity.CompanyUserEntity;
 import app.adi.compas.entity.UserEntity;
 import app.adi.compas.exception.NotFoundException;
+import app.adi.compas.exception.FunctionalValidationException;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
 import app.adi.compas.repository.CompanyRepository;
@@ -37,10 +38,18 @@ public class CompanyUserService {
 	private final UserService userService;
 	private static final Map<ProfileCodeConstant, List<String>> COMPANY_USER_ROLES = Map.of(ProfileCodeConstant.SUPPLIER_ADMIN, List.of(CREATE_SUPPLIER.name(), CREATE_COMPANY_SERVICE_POINT.name()), ProfileCodeConstant.SUPPLIER, List.of(SUPPLIER.name()));
 	
+	private ProfileCodeConstant supplierProfile(CompanyUserDTO dto) {
+		var profile = ProfileCodeConstant.getProfileCodeConstant(dto.getProfileCode());
+		if (!COMPANY_USER_ROLES.containsKey(profile)) {
+			throw new FunctionalValidationException("INVALID_PROFILE", "Invalid supplier profile");
+		}
+		return profile;
+	}
+
 	public CompanyUserDTO createSupplier(CompanyUserDTO companyUserDTO) {
 		Optional<CompanyEntity> companyEntity = this.companyRepository.findById(companyUserDTO.getCompanyId());
 		if (companyEntity.isPresent()) {
-			ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(companyUserDTO.getProfileCode());
+			ProfileCodeConstant profileCodeConstant = supplierProfile(companyUserDTO);
 			UserEntity userEntity = this.userService.createUser(companyUserDTO, profileCodeConstant, COMPANY_USER_ROLES.get(profileCodeConstant));
 			CompanyUserEntity companyUserEntity = CompanyUserEntity.builder().companyId(companyUserDTO.getCompanyId()).userId(userEntity.getUserId()).build();
 			this.companyUserRepository.save(companyUserEntity);
@@ -56,7 +65,7 @@ public class CompanyUserService {
 		companyUserDTO.setUserId(supplierId);
 		Optional<CompanyUserEntity> companyUserEntity = this.companyUserRepository.findById(supplierId);
 		if (companyUserEntity.isPresent()) {
-			ProfileCodeConstant profileCodeConstant = ProfileCodeConstant.getProfileCodeConstant(companyUserDTO.getProfileCode());
+			ProfileCodeConstant profileCodeConstant = supplierProfile(companyUserDTO);
 			this.userService.updateUserAndRoles(companyUserDTO, profileCodeConstant, COMPANY_USER_ROLES.get(profileCodeConstant));
 			log.info("Supplier has been updated: userId [{}]", supplierId);
 			return companyUserDTO;

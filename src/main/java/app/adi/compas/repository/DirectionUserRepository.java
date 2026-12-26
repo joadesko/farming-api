@@ -22,7 +22,6 @@ public interface DirectionUserRepository extends JpaRepository<DirectionUserEnti
 					"WHERE du.directionId = :directionId AND us.userId = :userId")
 	DirectionUserDTO retrieveDirectionUser(Integer directionId, String userId);
 
-	boolean existsByUserIdAndDirectionId(String userId, Integer directionId);
 	
 	@Query(value =
 			"SELECT new app.adi.compas.dto.DirectionUserDTO(us.userId, us.firstName, us.lastName, us.dateOfBirth, us.placeOfBirth, us.cni, " +

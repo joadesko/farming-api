@@ -14,7 +14,6 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,30 +31,28 @@ public class SddrUserController {
 	private final UserRestValidator userRestValidator;
 
 	@PostMapping("/sddrs/{sddrId}/users")
-	@PreAuthorize("hasAuthority('CREATE_SDDR_USER')")
 	public ResponseEntity<SddrUserDTO> createSddrUser(@PathVariable Integer sddrId,
 			@RequestBody SddrUserDTO sddrUserDTO) {
+		sddrUserDTO.setUserId(null);
 		this.userRestValidator.validateUserCni(sddrUserDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.sddrService.createSddrAdmin(sddrId, sddrUserDTO));
 	}
 
 	@PutMapping("/sddrs/{sddrId}/users/{sddrUserId}")
-	@PreAuthorize("hasAuthority('CREATE_SDDR_USER')")
 	public ResponseEntity<SddrUserDTO> updateSddrUser(@PathVariable Integer sddrId,
 			@PathVariable String sddrUserId, @RequestBody SddrUserDTO sddrUserDTO) {
+		sddrUserDTO.setUserId(sddrUserId);
 		this.userRestValidator.validateUserCni(sddrUserDTO);
 		return ResponseEntity.ok(this.sddrService.updateSddrAdmin(sddrId, sddrUserId, sddrUserDTO));
 	}
 
 	@GetMapping("/sddrs/{sddrId}/users/{sddrUserId}")
-	@PreAuthorize("hasAuthority('CREATE_SDDR_USER')")
 	public ResponseEntity<SddrUserDTO> retrieveSddrUser(@PathVariable Integer sddrId,
 			@PathVariable String sddrUserId) {
 		return ResponseEntity.ok(this.sddrService.retrieveSddrUSer(sddrId, sddrUserId));
 	}
 
 	@PutMapping("/sddrs/{sddrId}/users")
-	@PreAuthorize("hasAuthority('CREATE_SDDR_USER')")
 	public ResponseEntity<PagedResults<SddrUserDTO>> retrieveSddrUsers(@PathVariable Integer sddrId,
 			@RequestParam(value = "sortColumn", defaultValue = "FIRST_NAME") UserSortedColumn sortColumn,
 			@RequestParam(value = "order", defaultValue = "ASC") Order order,

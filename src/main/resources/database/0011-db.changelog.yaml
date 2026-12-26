@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 0011-admin-permissions
+      author: ADI
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO security_function (id, role)
+              SELECT nextval('security_function_id'), permission
+              FROM (VALUES ('VIEW_PRODUCERS'), ('EDIT_PRODUCERS'), ('EDIT_PARCELS'), ('VERIFY_PARCELS')) AS roles(permission)
+              WHERE NOT EXISTS (SELECT 1 FROM security_function WHERE role = permission);
+
+              INSERT INTO user_profile_security_function (user_profile_id, security_function_id)
+              SELECT up.user_profile_id, sf.id
+              FROM user_profile up JOIN profile p ON p.profile_id = up.profile_id
+              CROSS JOIN security_function sf
+              WHERE p.profile_code = 'DIRECTION_ADMIN'
+              AND sf.role IN ('VIEW_STATISTICS', 'VIEW_PRODUCERS', 'EDIT_PRODUCERS', 'EDIT_PARCELS', 'VERIFY_PARCELS')
+              ON CONFLICT DO NOTHING;

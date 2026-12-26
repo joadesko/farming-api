@@ -19,6 +19,8 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Set;
+
 
 
 @RestController
@@ -49,6 +51,11 @@ public class AccountController {
 		return ResponseEntity.ok(new SessionDTO(token, authorizationUserDTO));
 	}
 	
+	@GetMapping("/account/permissions")
+	public ResponseEntity<Set<String>> permissions(@AuthenticationPrincipal AuthorizationUserDTO user) {
+		return ResponseEntity.ok(user.getUserProfileDTO().getGrantedAuthorities());
+	}
+
 	@PutMapping("/account/new-password")
 	public ResponseEntity<MessageResponseDTO> changePassword(@RequestBody ChangePasswordDTO dto,
 			@AuthenticationPrincipal AuthorizationUserDTO user) {

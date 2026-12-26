@@ -49,9 +49,10 @@ public class UserService {
 		UserProfileEntity userProfileEntity = this.userProfileRepository.findByUserId(userDTO.getUserId()).orElseThrow(() -> new NotFoundException("User profile not found"));
 		if (!profileCode.name().equals(userProfileEntity.getProfile().getProfileCode())) {
 			userProfileEntity.setProfile(this.getProfile(profileCode.name()));
-			userProfileEntity.setSecurityFunctions(this.securityFunctionRepository.findByRoleIn(roles));
-			this.userProfileRepository.save(userProfileEntity);
 		}
+		userProfileEntity.getSecurityFunctions().clear();
+		userProfileEntity.getSecurityFunctions().addAll(this.securityFunctionRepository.findByRoleIn(roles));
+		this.userProfileRepository.save(userProfileEntity);
 	}
 	
 	public UserDTO updateUser(UserDTO userDTO) {
