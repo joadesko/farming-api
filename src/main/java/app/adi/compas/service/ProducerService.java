@@ -8,7 +8,9 @@ import app.adi.compas.exception.FunctionalValidationException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.LinkedHashSet;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -16,6 +18,7 @@ import java.util.UUID;
 import app.adi.compas.constant.UserSortedColumn;
 import app.adi.compas.dto.ProducerDTO;
 import app.adi.compas.dto.ProducerPageDTO;
+import app.adi.compas.dto.UpdateParcelDTO;
 import app.adi.compas.dto.UpdateProducerDTO;
 import app.adi.compas.dto.UserDTO;
 import app.adi.compas.entity.UserEntity;
@@ -28,6 +31,7 @@ import app.adi.compas.repository.AccountRepository;
 import app.adi.compas.repository.FieldRepository;
 import app.adi.compas.repository.ProducerRepository;
 import app.adi.compas.repository.UserRepository;
+import app.adi.compas.validation.ParcelValidator;
 import app.adi.compas.validation.UserRestValidator;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -67,6 +71,31 @@ public class ProducerService {
 	public PagedResults<FieldDTO> pendingParcels(int pageIndex, int pageSize) {
 		var page = fieldRepository.findByVerifiedFalse(PageRequest.of(pageIndex, pageSize, ASC, "id"));
 		return new PagedResults<>(page.getTotalElements(), page.map(FieldMapper::toFieldDTO).getContent());
+	}
+
+	public FieldDTO updateParcel(String id, UpdateParcelDTO dto, String editorId) {
+		var field = fieldRepository.lockParcel(id).orElseThrow(() -> new NotFoundException("Parcelle introuvable"));
+		if (dto.name() == null || dto.name().isBlank()) {
+			throw new FunctionalValidationException("INVALID_PARCEL", "Nom de parcelle obligatoire");
+		}
+		boolean changed = !dto.name().strip().equals(field.getName());
+		if (dto.area() != null) {
+			var points = ParcelValidator.boundary(dto.area());
+			var current = field.getArea() == null ? List.<PointDTO>of() : field.getArea().stream().sorted(Comparator.comparingInt(PointDTO::getRank)).toList();
+			if (!objectMapper.valueToTree(current).equals(objectMapper.valueToTree(points))) {
+				field.setArea(new LinkedHashSet<>(points));
+				field.setVerified(false);
+				field.setVerifiedAt(null);
+				field.setVerifiedBy(null);
+				changed = true;
+			}
+		}
+		if (changed) {
+			field.setName(dto.name().strip());
+			field.setUpdatedBy(editorId);
+			field.setUpdatedAt(Instant.now());
+		}
+		return FieldMapper.toFieldDTO(field);
 	}
 
 	public FieldDTO verifyParcel(String id, String agentId) {

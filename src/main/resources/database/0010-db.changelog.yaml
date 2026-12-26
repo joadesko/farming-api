@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1705804800010-1
+      author: compas
+      changes:
+        - addColumn:
+            tableName: field
+            columns:
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP WITH TIME ZONE
+              - column:
+                  name: updated_by
+                  type: VARCHAR
+      rollback:
+        - dropColumn:
+            tableName: field
+            columnName: updated_at
+        - dropColumn:
+            tableName: field
+            columnName: updated_by
