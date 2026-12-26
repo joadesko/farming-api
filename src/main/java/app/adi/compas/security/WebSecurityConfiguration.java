@@ -22,7 +22,15 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import org.springframework.security.authorization.AuthorizationManager;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
+
 import java.util.Arrays;
+
+import static org.springframework.security.authorization.AuthorityAuthorizationManager.hasAnyAuthority;
+import static org.springframework.security.authorization.AuthorityAuthorizationManager.hasAuthority;
+import static org.springframework.security.authorization.AuthorizationManagers.allOf;
+import static org.springframework.security.authorization.AuthorizationManagers.anyOf;
 
 @Configuration
 @EnableWebSecurity
@@ -53,6 +61,10 @@ public class WebSecurityConfiguration {
 		return new BCryptPasswordEncoder();
 	}
 	
+	private static AuthorizationManager<RequestAuthorizationContext> admin(String... permissions) {
+		return anyOf(hasAuthority(SUPER_ADMIN), allOf(hasAuthority(ADMIN), hasAnyAuthority(permissions)));
+	}
+
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception  {
 		httpSecurity
@@ -61,17 +73,28 @@ public class WebSecurityConfiguration {
 				.authorizeHttpRequests(authorizeRequests ->
 					authorizeRequests.requestMatchers(AUTH_WHITELIST).permitAll()
 							.requestMatchers("/producers/me/parcels", "/grant-request").hasAuthority("PRODUCER")
-							.requestMatchers(HttpMethod.PUT, "/parcels/*").hasAnyAuthority(ADMIN, SUPER_ADMIN)
-							.requestMatchers("/registration", "/parcels/*/verify", "/parcels/pending")
-								.hasAnyAuthority("AGENT", ADMIN, SUPER_ADMIN)
+							.requestMatchers("/registration").hasAnyAuthority("AGENT", SUPER_ADMIN)
+							.requestMatchers("/parcels/*/verify", "/parcels/pending")
+								.access(anyOf(hasAuthority("AGENT"), admin("VERIFY_PARCELS")))
+							.requestMatchers(HttpMethod.PUT, "/parcels/*").access(admin("EDIT_PARCELS"))
+							.requestMatchers("/dashboard").access(admin("VIEW_STATISTICS"))
+							.requestMatchers(HttpMethod.PUT, "/producers/*").access(admin("EDIT_PRODUCERS"))
+							.requestMatchers("/producers", "/producers/*").access(admin("VIEW_PRODUCERS"))
 							.requestMatchers(HttpMethod.GET, "/campaigns/opened", "/campaigns/receipts").authenticated()
 							.requestMatchers(HttpMethod.GET, "/grant-response").hasAuthority("PRODUCER")
-							.requestMatchers("/dashboard", "/producers", "/producers/*", "/users/*",
-									"/campaigns/**", "/submissions/**", "/grant-response", "/grant-response/**")
-								.hasAnyAuthority(ADMIN, SUPER_ADMIN)
+							.requestMatchers(HttpMethod.GET, "/campaigns/*/government-allocation")
+								.access(admin("CREATE_CAMPAIGN", "APPROVE_FERTILIZER_REQUEST"))
+							.requestMatchers("/campaigns/**").access(admin("CREATE_CAMPAIGN"))
+							.requestMatchers("/submissions/**", "/grant-response/**").access(admin("APPROVE_FERTILIZER_REQUEST"))
+							.requestMatchers("/account/permissions").hasAnyAuthority(ADMIN, SUPER_ADMIN)
 							.requestMatchers("/account/new-password").authenticated()
-							.requestMatchers("/account/*", "/direction", "/directions/**").hasAnyAuthority(ADMIN, SUPER_ADMIN)
-							.requestMatchers("/sddr", "/sddrs/**").hasAnyAuthority(ADMIN, SUPER_ADMIN, "ROLE_SDDR_ADMIN", "ROLE_SDDR_SUPER_ADMIN")
+							.requestMatchers("/direction", "/directions/*/agents/**", "/sddrs/*/agents/**").access(admin("CREATE_AGENT"))
+							.requestMatchers("/sddrs").access(admin("CREATE_AGENT", "CREATE_SDDR"))
+							.requestMatchers("/sddrs/*").access(admin("CREATE_SDDR"))
+							.requestMatchers("/suppliers/**").hasAnyAuthority(SUPER_ADMIN, "ROLE_SUPPLIER_COMPANY_ADMIN")
+							.requestMatchers("/account/*", "/users/*", "/directions/**", "/sddrs/**",
+									"/suppliers-companies-admin/**").hasAuthority(SUPER_ADMIN)
+							.requestMatchers("/sddr").hasAnyAuthority(SUPER_ADMIN, "ROLE_SDDR_ADMIN", "ROLE_SDDR_SUPER_ADMIN")
 							.anyRequest().authenticated())
 				.exceptionHandling(exception -> exception.authenticationEntryPoint(this.authenticationEntryPoint))
 				.sessionManagement(sessionManagement -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS));

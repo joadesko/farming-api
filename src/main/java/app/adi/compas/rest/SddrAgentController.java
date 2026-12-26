@@ -12,7 +12,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,17 +30,17 @@ public class SddrAgentController {
 	private final UserRestValidator userRestValidator;
 
 	@PostMapping("/sddrs/{sddrId}/agents")
-	@PreAuthorize("hasAuthority('CREATE_AGENT')")
 	public ResponseEntity<SddrAgentDTO> createSddrAgent(@PathVariable Integer sddrId,
 			@RequestBody SddrAgentDTO dto) {
+		dto.setUserId(null);
 		userRestValidator.validateUserCni(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(sddrAgentService.createSddrAgent(sddrId, dto));
 	}
 
 	@PutMapping("/sddrs/{sddrId}/agents/{agentId}")
-	@PreAuthorize("hasAuthority('CREATE_AGENT')")
 	public ResponseEntity<SddrAgentDTO> updateSddrAgent(@PathVariable Integer sddrId,
 			@PathVariable String agentId, @RequestBody SddrAgentDTO dto) {
+		dto.setUserId(agentId);
 		userRestValidator.validateUserCni(dto);
 		return ResponseEntity.ok(sddrAgentService.updateSddrAgent(sddrId, agentId, dto));
 	}

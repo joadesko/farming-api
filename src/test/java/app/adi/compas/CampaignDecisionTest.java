@@ -38,7 +38,7 @@ class CampaignDecisionTest {
 	@Autowired JdbcTemplate db;
 	@Autowired ObjectMapper json;
 	@Value("${adi.grant-response-secret}") String signingKey;
-	private final RequestPostProcessor admin = user("admin", "DIRECTION_ADMIN");
+	private final RequestPostProcessor admin = user("admin", "DIRECTION_ADMIN", java.util.Set.of("CREATE_CAMPAIGN", "APPROVE_FERTILIZER_REQUEST"));
 	private final String owner = UUID.randomUUID().toString();
 
 	@Test

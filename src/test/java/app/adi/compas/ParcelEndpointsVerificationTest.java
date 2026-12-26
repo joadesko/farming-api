@@ -51,7 +51,7 @@ class ParcelEndpointsVerificationTest {
 	@Autowired ObjectMapper json;
 
 	@Test
-	void directionAdminLoginWorksWithoutExtraAuthorities() throws Exception {
+	void adminPermissionsAreCheckedOnEveryRequest() throws Exception {
 		String id = UUID.randomUUID().toString();
 		String password = UUID.randomUUID().toString();
 		db.update("insert into user_info(user_id,first_name,last_name,cni) values (?,?,?,?)", id, "Admin", "Test", id);
@@ -64,7 +64,17 @@ class ParcelEndpointsVerificationTest {
 		var result = mvc.perform(post("/login").contentType("application/json").content(credentials))
 				.andExpect(status().isOk()).andReturn();
 		String token = json.readTree(result.getResponse().getContentAsString()).get("accessToken").asText();
+		mvc.perform(get("/dashboard").header("Authorization", "Bearer " + token)).andExpect(status().isForbidden());
+		db.update("""
+				insert into user_profile_security_function
+				select user_profile_id, id from user_profile cross join security_function
+				where user_id=? and role='VIEW_STATISTICS'
+				""", id);
 		mvc.perform(get("/dashboard").header("Authorization", "Bearer " + token)).andExpect(status().isOk());
+		mvc.perform(get("/account/permissions").header("Authorization", "Bearer " + token))
+				.andExpect(jsonPath("$[0]").value("VIEW_STATISTICS"));
+		db.update("delete from user_profile_security_function where user_profile_id in (select user_profile_id from user_profile where user_id=?)", id);
+		mvc.perform(get("/dashboard").header("Authorization", "Bearer " + token)).andExpect(status().isForbidden());
 		db.update("update account set account_locked=true where user_id=?", id);
 		mvc.perform(get("/dashboard").header("Authorization", "Bearer " + token)).andExpect(status().isUnauthorized());
 	}
@@ -363,10 +373,60 @@ class ParcelEndpointsVerificationTest {
 		mvc.perform(get("/dashboard").with(user("agent","AGENT"))).andExpect(status().isForbidden());
 	}
 
+	@Test
+	void onlySuperAdminManagesPermissionsAndSameProfileCanBeRevoked() throws Exception {
+		var root = user("root", "DIRECTION_SUPER_ADMIN");
+		var admin = user("admin", "DIRECTION_ADMIN", Set.of("CREATE_AGENT", "CREATE_SDDR", "CREATE_DIRECTION_USER"));
+		String path = "/directions/1/users";
+		String body = """
+				{"firstName":"Test","lastName":"Admin","cni":"%s","profileCode":"DIRECTION_ADMIN"}
+				""".formatted(UUID.randomUUID());
+		mvc.perform(post(path).with(admin).contentType("application/json").content(body)).andExpect(status().isForbidden());
+		mvc.perform(post("/suppliers").with(admin)).andExpect(status().isForbidden());
+		mvc.perform(post("/sddrs/1/admins").with(admin)).andExpect(status().isForbidden());
+		mvc.perform(post(path).with(root).contentType("application/json").content(body.replace("DIRECTION_ADMIN", "DIRECTION_SUPER_ADMIN")))
+				.andExpect(status().isNotAcceptable());
+		var result = mvc.perform(post(path).with(root).contentType("application/json").content(body))
+				.andExpect(status().isCreated()).andExpect(jsonPath("$.roles.length()").value(5)).andReturn();
+		var dto = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(result.getResponse().getContentAsString());
+		String url = path + "/" + dto.get("userId").asText();
+		dto.putArray("roles").add("AGENT");
+		mvc.perform(put(url).with(root).contentType("application/json").content(dto.toString())).andExpect(status().isNotAcceptable());
+		dto.putArray("roles").add("CREATE_AGENT");
+		mvc.perform(put(url).with(root).contentType("application/json").content(dto.toString())).andExpect(status().isOk());
+		mvc.perform(get(url).with(root)).andExpect(jsonPath("$.roles.length()").value(1))
+				.andExpect(jsonPath("$.roles[0]").value("CREATE_AGENT"));
+		dto.putArray("roles");
+		mvc.perform(put(url).with(root).contentType("application/json").content(dto.toString())).andExpect(status().isOk());
+		mvc.perform(get(url).with(root)).andExpect(jsonPath("$.roles").isEmpty());
+	}
+
+	@Test
+	void adminPermissionsAreIndependent() throws Exception {
+		var reader = user("reader", "DIRECTION_ADMIN", Set.of("VIEW_PRODUCERS"));
+		mvc.perform(get("/producers").with(reader)).andExpect(status().isOk());
+		for (String url : List.of("/producers/id", "/parcels/id", "/parcels/id/verify", "/directions/1/agents", "/sddrs/1", "/submissions")) {
+			mvc.perform(put(url).with(reader)).andExpect(status().isForbidden());
+		}
+		mvc.perform(get("/campaigns").with(reader)).andExpect(status().isForbidden());
+		mvc.perform(get("/producers").with(user("other", "PRODUCER", Set.of("VIEW_PRODUCERS"))))
+				.andExpect(status().isForbidden());
+		var agents = user("manager", "DIRECTION_ADMIN", Set.of("CREATE_AGENT"));
+		mvc.perform(put("/directions/1/agents").with(agents)).andExpect(status().isOk());
+		mvc.perform(put("/sddrs/1/agents").with(agents)).andExpect(status().isOk());
+		mvc.perform(put("/sddrs/1").with(agents)).andExpect(status().isForbidden());
+	}
+
 	static RequestPostProcessor user(String id, String role) {
+		return user(id, role, role.equals("DIRECTION_ADMIN") ?
+				Set.of("VIEW_STATISTICS", "VIEW_PRODUCERS", "EDIT_PRODUCERS", "EDIT_PARCELS", "VERIFY_PARCELS") :
+				role.startsWith("DIRECTION_") ? Set.of() : Set.of(role));
+	}
+
+	static RequestPostProcessor user(String id, String role, Set<String> permissions) {
 		var principal = new AuthorizationUserDTO(AccountEntity.builder().userId(id).build(),
 				UserProfileDTO.builder().profile(ProfileDTO.builder().profileCode(role).build())
-						.grantedAuthorities(role.startsWith("DIRECTION_") ? Set.of() : Set.of(role)).build());
+						.grantedAuthorities(permissions).build());
 		return SecurityMockMvcRequestPostProcessors.authentication(
 				new UsernamePasswordAuthenticationToken(principal, null, principal.getAuthorities()));
 	}

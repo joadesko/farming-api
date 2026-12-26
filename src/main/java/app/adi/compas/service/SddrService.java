@@ -76,9 +76,9 @@ public class SddrService {
 	}
 
 	public SddrUserDTO retrieveSddrAdmin(Integer sddrId, String userId) {
-		SddrUserDTO sddrUser = this.sddrRepository.retrieveSddrAdminUser(sddrId, userId);
-		if (sddrUser == null) {
-			throw new NotFoundException("User not found");
+		SddrUserDTO sddrUser = this.retrieveSddrUSer(sddrId, userId);
+		if (!ProfileCodeConstant.SDDR_ADMIN.name().equals(sddrUser.getProfileCode())) {
+			throw new NotFoundException("Sddr admin not found");
 		}
 		return sddrUser;
 	}
@@ -91,10 +91,7 @@ public class SddrService {
 	}
 
 	public SddrUserDTO updateSddrAdmin(Integer sddrId, String userId, SddrUserDTO dto) {
-		SddrUserDTO existingAdmin = this.retrieveSddrAdmin(sddrId, userId);
-		if (existingAdmin == null) {
-			throw new NotFoundException("Sddr admin not found");
-		}
+		this.retrieveSddrAdmin(sddrId, userId);
 		dto.setUserId(userId);
 		dto.setProfileCode(ProfileCodeConstant.SDDR_ADMIN.name());
 		this.userService.updateUser(dto);

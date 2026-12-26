@@ -1,6 +1,8 @@
 package app.adi.compas.rest;
 
 import app.adi.compas.dto.DirectionDTO;
+import app.adi.compas.dto.AuthorizationUserDTO;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import app.adi.compas.service.DirectionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -22,7 +24,7 @@ public class DirectionController {
 	}
 	
 	@GetMapping("/direction")
-	public ResponseEntity<DirectionDTO> retrieveDirection(@RequestHeader String userId) {
-		return ResponseEntity.status(HttpStatus.OK).body(this.directionService.retrieveDirection(userId));
+	public ResponseEntity<DirectionDTO> retrieveDirection(@AuthenticationPrincipal AuthorizationUserDTO user) {
+		return ResponseEntity.status(HttpStatus.OK).body(this.directionService.retrieveDirection(user.getAccountDTO().getUserId()));
 	}
 }

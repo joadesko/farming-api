@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import org.springframework.security.access.prepost.PreAuthorize;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -36,15 +35,15 @@ public class DirectionAgentController {
 			}
 	)
 	@PostMapping("/directions/{directionId}/agents")
-	@PreAuthorize("hasAuthority('CREATE_AGENT')")
 	public ResponseEntity<DirectionAgentDTO> createDirectionAgent(@PathVariable Integer directionId, @RequestBody DirectionAgentDTO directionAgentDTO) {
+		directionAgentDTO.setUserId(null);
 		this.userRestValidator.validateUserCni(directionAgentDTO);
 		return ResponseEntity.status(HttpStatus.CREATED).body(this.directionAgentService.createDirectionAgent(directionId, directionAgentDTO));
 	}
 	
 	@PutMapping("/directions/{directionId}/agents/{directionAgentId}")
-	@PreAuthorize("hasAuthority('CREATE_AGENT')")
 	public ResponseEntity<DirectionAgentDTO> updateDirectionAgent(@PathVariable Integer directionId, @PathVariable String directionAgentId, @RequestBody DirectionAgentDTO directionAgentDTO) {
+		directionAgentDTO.setUserId(directionAgentId);
 		this.userRestValidator.validateUserCni(directionAgentDTO);
 		return ResponseEntity.status(HttpStatus.OK).body(this.directionAgentService.updateDirectionAgent(directionId, directionAgentId, directionAgentDTO));
 	}

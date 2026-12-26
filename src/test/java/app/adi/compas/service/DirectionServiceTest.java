@@ -44,7 +44,7 @@ class DirectionServiceTest {
 
 	@Test
 	void updateDirectionUserRejectsUserFromAnotherDirection() {
-		when(directionUserRepository.existsByUserIdAndDirectionId("user-id", 7)).thenReturn(false);
+		when(directionUserRepository.retrieveDirectionUser(7, "user-id")).thenReturn(null);
 
 		assertThrows(NotFoundException.class,
 				() -> directionService.updateDirectionUser(7, "user-id", new DirectionUserDTO()));
