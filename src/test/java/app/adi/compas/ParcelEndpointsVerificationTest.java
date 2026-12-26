@@ -190,7 +190,7 @@ class ParcelEndpointsVerificationTest {
 	}
 
 	@Test
-	void onlyDirectionSuperAdminCanEditProducerDetails() throws Exception {
+	void onlyDirectionAdminsCanEditProducerDetails() throws Exception {
 		String id = UUID.randomUUID().toString();
 		String field = UUID.randomUUID().toString();
 		db.update("insert into user_info(user_id,first_name,last_name,cni,created_by) values (?,?,?,?,?)",
@@ -204,10 +204,12 @@ class ParcelEndpointsVerificationTest {
 				 "fields":[],"accountLocked":true}
 				""".formatted(field);
 		String url = "/producers/" + id;
-		for (String role : List.of("DIRECTION_ADMIN", "AGENT", "PRODUCER", "SDDR_SUPER_ADMIN")) {
+		for (String role : List.of("AGENT", "PRODUCER", "SDDR_ADMIN", "SDDR_SUPER_ADMIN")) {
 			mvc.perform(put(url).with(user("other", role)).contentType("application/json").content(body))
 					.andExpect(status().isForbidden());
 		}
+		mvc.perform(put(url).with(user("admin", "DIRECTION_ADMIN")).contentType("application/json").content(body))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.updatedBy").value("admin"));
 		var editor = user("editor", "DIRECTION_SUPER_ADMIN");
 		mvc.perform(put(url).with(editor).contentType("application/json").content(body))
 				.andExpect(status().isOk()).andExpect(jsonPath("$.updatedBy").value("editor"))
@@ -254,8 +256,60 @@ class ParcelEndpointsVerificationTest {
 	}
 
 	@Test
+	void adminEditsPreserveOwnerAndOnlyBoundaryChangesResetVerification() throws Exception {
+		String id = UUID.randomUUID().toString(), owner = UUID.randomUUID().toString();
+		producers.save(new ProducerEntity(owner));
+		String area = """
+				[{"rank":1,"lat":14,"lon":-17},{"rank":2,"lat":14,"lon":-16},
+				 {"rank":3,"lat":15,"lon":-16},{"rank":4,"lat":15,"lon":-17}]
+				""";
+		db.update("""
+				insert into field(id,producer_id,name,area,verified,verified_at,verified_by)
+				values(?,?, 'Nord',cast(? as jsonb),true,now(),'agent')
+				""", id, owner, area);
+		String url = "/parcels/" + id;
+		String rename = """
+				{"name":"Sud","producerId":"other","verified":false,"updatedBy":"other"}
+				""";
+		for (String role : List.of("PRODUCER","AGENT","SDDR_ADMIN","SDDR_SUPER_ADMIN")) {
+			mvc.perform(put(url).with(user("other",role)).contentType("application/json").content(rename))
+					.andExpect(status().isForbidden());
+		}
+		var admin = user("admin","DIRECTION_ADMIN");
+		var superAdmin = user("super","DIRECTION_SUPER_ADMIN");
+		mvc.perform(put("/parcels/unknown").with(admin).contentType("application/json").content(rename))
+				.andExpect(status().isNotFound());
+		mvc.perform(put(url).with(admin).contentType("application/json").content(rename))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Sud"))
+				.andExpect(jsonPath("$.producerId").value(owner)).andExpect(jsonPath("$.verified").value(true))
+				.andExpect(jsonPath("$.verifiedAt").isNotEmpty()).andExpect(jsonPath("$.updatedAt").isNotEmpty());
+		assertEquals("admin", db.queryForObject("select updated_by from field where id=?", String.class, id));
+		assertEquals("agent", db.queryForObject("select verified_by from field where id=?", String.class, id));
+		String update = """
+				{"name":"Sud","verified":true,"area":%s}
+				""";
+		mvc.perform(put(url).with(admin).contentType("application/json").content(update.formatted(area)))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.verified").value(true));
+		for (String bad : List.of("[]", area.replace("14","120"), area.replace("3,","1,"),
+				area.replace("2,","9,"), area.replace("15","14"), area.replace("\"lat\":14,",""))) {
+			mvc.perform(put(url).with(admin).contentType("application/json").content(update.formatted(bad)))
+					.andExpect(status().isNotAcceptable());
+		}
+		mvc.perform(put(url).with(superAdmin).contentType("application/json").content(update.formatted(area.replace("15","16"))))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.verified").value(false));
+		assertEquals("super", db.queryForObject("""
+				select updated_by from field where id=? and verified_at is null and verified_by is null
+				""", String.class, id));
+		mvc.perform(get(URL).with(user(owner, "PRODUCER"))).andExpect(jsonPath("$[0].verified").value(false))
+				.andExpect(jsonPath("$[0].area[?(@.rank == 3)].lat").value(org.hamcrest.Matchers.contains(16.0)));
+		mvc.perform(put(url + "/verify").with(user("agent","AGENT"))).andExpect(status().isOk())
+				.andExpect(jsonPath("$.verified").value(true));
+	}
+
+	@Test
 	void swaggerVisibility() throws Exception {
 		mvc.perform(get("/adi-authorization-service")).andExpect(status().isOk())
+			.andExpect(jsonPath("$.paths['/parcels/{id}'].put").exists())
 			.andExpect(jsonPath("$.paths['/producers/{producerId}'].put").exists())
 			.andExpect(jsonPath("$.paths['/campaigns/opened'].get").exists())
 			.andExpect(jsonPath("$.paths['/grant-request'].post").exists())

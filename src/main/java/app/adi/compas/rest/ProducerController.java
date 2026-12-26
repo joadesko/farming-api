@@ -7,6 +7,7 @@ import app.adi.compas.dto.DashboardDTO;
 import app.adi.compas.dto.FieldDTO;
 import app.adi.compas.dto.ProducerDTO;
 import app.adi.compas.dto.ProducerPageDTO;
+import app.adi.compas.dto.UpdateParcelDTO;
 import app.adi.compas.dto.UpdateProducerDTO;
 import app.adi.compas.pagination.Order;
 import app.adi.compas.pagination.PagedResults;
@@ -58,7 +59,7 @@ public class ProducerController {
 	}
 
 	@PutMapping("/producers/{producerId}")
-	@Operation(summary = "Replace producer details (direction super admin only)",
+	@Operation(summary = "Replace producer details (direction admins and super admins)",
 			description = "Send the complete profile including contact and address. An activated account's login number cannot be changed here.")
 	public ResponseEntity<ProducerDTO> updateProducer(@PathVariable String producerId,
 			@RequestBody UpdateProducerDTO dto, @AuthenticationPrincipal AuthorizationUserDTO user) {
@@ -70,6 +71,14 @@ public class ProducerController {
 			@RequestParam(defaultValue = "0") @Min(0) Integer pageIndex,
 			@RequestParam(defaultValue = "10") @Min(1) @Max(100) Integer pageSize) {
 		return ResponseEntity.ok(producerService.pendingParcels(pageIndex, pageSize));
+	}
+
+	@PutMapping("/parcels/{id}")
+	@Operation(summary = "Edit a parcel (direction admins and super admins)",
+			description = "Omit area to rename only. A changed boundary requires verification again.")
+	public ResponseEntity<FieldDTO> updateParcel(@PathVariable String id, @RequestBody UpdateParcelDTO dto,
+			@AuthenticationPrincipal AuthorizationUserDTO user) {
+		return ResponseEntity.ok(producerService.updateParcel(id, dto, user.getAccountDTO().getUserId()));
 	}
 
 	@PutMapping("/parcels/{id}/verify")

@@ -28,4 +28,6 @@ public class FieldEntity {
 	private Instant createdAt;
 	private Instant verifiedAt;
 	private String verifiedBy;
+	private Instant updatedAt;
+	private String updatedBy;
 }

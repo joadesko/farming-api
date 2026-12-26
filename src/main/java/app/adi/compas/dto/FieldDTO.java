@@ -29,4 +29,7 @@ public class FieldDTO implements Serializable {
 	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	@JsonSerialize(using = ToStringSerializer.class)
 	private Instant verifiedAt;
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
+	@JsonSerialize(using = ToStringSerializer.class)
+	private Instant updatedAt;
 }

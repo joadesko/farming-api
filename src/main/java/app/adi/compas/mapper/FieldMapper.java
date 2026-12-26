@@ -22,6 +22,7 @@ public class FieldMapper {
 				.verified(fieldEntity.isVerified())
 				.createdAt(fieldEntity.getCreatedAt())
 				.verifiedAt(fieldEntity.getVerifiedAt())
+				.updatedAt(fieldEntity.getUpdatedAt())
 				.build();
 	}
 }

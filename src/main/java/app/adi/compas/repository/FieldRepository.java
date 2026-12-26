@@ -10,6 +10,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
+import java.util.Optional;
 import java.util.Set;
 
 @Repository
@@ -22,6 +25,10 @@ public interface FieldRepository extends JpaRepository<FieldEntity, String> {
 			FROM FieldEntity f
 			""")
 	DashboardDTO dashboard();
+
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT f FROM FieldEntity f WHERE f.id = :id")
+	Optional<FieldEntity> lockParcel(String id);
 
 	Page<FieldEntity> findByVerifiedFalse(Pageable pageable);
 
